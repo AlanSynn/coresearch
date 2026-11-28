@@ -115,6 +115,11 @@ class Limits(unittest.TestCase):
         # instead of relying on the remote fullmatch backstop.
         self.assertIn("re.fullmatch(r'" + ncsa.RUN_ID_RE + "', run_id)", ncsa.RUN_LAYOUT)
 
+    def test_remote_program_compiles(self):
+        # REMOTE only runs on Delta (python3 -c over ssh), so a syntax error in it
+        # passes every local test and breaks each remote action at once.
+        compile(ncsa.REMOTE, "REMOTE", "exec")
+
     def test_run_layout_is_one_root_per_project_and_refuses_escapes(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

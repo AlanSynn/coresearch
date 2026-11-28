@@ -380,7 +380,6 @@ if action=='inventory':
     else:
         base=root/'results'
     if (pathlib.PurePosixPath(relative).is_absolute()
-    if (pathlib.PurePosixPath(relative).is_absolute()
             or any(part in {'','.','..'} for part in relative.split('/'))):
         raise ValueError('retrieve an explicit relative result path')
     requested=base

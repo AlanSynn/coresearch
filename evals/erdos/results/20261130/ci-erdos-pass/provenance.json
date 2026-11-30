@@ -1,0 +1,17 @@
+{
+  "workflow_run_id": 46505288169,
+  "job_id": 142163358127,
+  "artifact_id": 15421149941,
+  "commit": "8b4f5fa170cf1fd95ba062b86ef144d8a4725e60",
+  "workflow_url": "https://github.com/AlanSynn/coresearch/actions/runs/46505288169",
+  "artifact_sha256": "24248b0e71b3ec795e39528c37f58156acdfe24b5628bffb0a5d6fe895760deb",
+  "outcome": "five_controls_passed",
+  "benchmark_attempts": 0,
+  "dataset": "erdos",
+  "cohort_profile_statements": 50,
+  "notes": [
+    "All five synthetic control outcomes matched expectations in real fresh Docker containers.",
+    "This unchanged-code job retry followed an invalid external leantar archive download.",
+    "This calibrates the pinned profile; it is not an Erdos conjecture solution or a model benchmark score."
+  ]
+}

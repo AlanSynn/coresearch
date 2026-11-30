@@ -1,0 +1,79 @@
+{
+  "kind": "comparator_controls",
+  "environment": {
+    "dataset": "erdos",
+    "formal_conjectures": "488aade228ec37880b8fec178c173c07d279bb53",
+    "image": "sha256:16c6cb202f06b1b660a3e6d4b56fb39531a3c523c5cc9a736d00361df8218098",
+    "upstream_revision": "77882c437ca1dfefab3b27fa00f1d29788100311",
+    "comparator": "19e111e2141cf333c7daff0f64c5f24acc91dd2e",
+    "controller_sha256": "1e940dd7aa73776c5cd847082b11c009eb1153e8f0e45c57e4c03fdec40eb208",
+    "runtime_sha256": "60c0e1bcc2c5e2b5012c16e072617278393dbd7f3a9cf492b5557cd1c0d4d8bb",
+    "launcher_sha256": "cfe128cc563dfce09d0c5dd17e4ef8e5c00491b881164566539005ab1c126b63",
+    "docker_host_sha256": "b58a183319cbf46aa3b39c23509bf114a8add330e6cbafa4fa91a7519f91f329"
+  },
+  "outcomes": {
+    "proof": "verified",
+    "disproof": "verified",
+    "different_statement": "rejected",
+    "placeholder": "rejected",
+    "additional_axiom": "rejected"
+  },
+  "checks": {
+    "proof": {
+      "comparator_started": true,
+      "comparator_exit": 0,
+      "container_exit": 0,
+      "docker_oom_killed": false,
+      "status": "verified",
+      "sketch_sha256": "31ca7ee3c499ba34972bf2516485bcc97f69a1d61e1720d47e30b1c0b7b19b77",
+      "submission_sha256": "e9e6425cc5d3331f4b2f41c43d9c389de675934469a41900d6ec2d4c575c693d",
+      "claim": "proof",
+      "elapsed_seconds": 40.07
+    },
+    "disproof": {
+      "comparator_started": true,
+      "comparator_exit": 0,
+      "container_exit": 0,
+      "docker_oom_killed": false,
+      "status": "verified",
+      "sketch_sha256": "26e4aaf88769662676a59f360913adf347d2193dcda35d60950434ed3169b00a",
+      "submission_sha256": "4653cd948ac5960a5e78cf3cc104c1ad8a3ca2083478a9f22c7786af6102f1e6",
+      "claim": "disproof",
+      "elapsed_seconds": 35.689
+    },
+    "different_statement": {
+      "comparator_started": true,
+      "comparator_exit": 1,
+      "container_exit": 1,
+      "docker_oom_killed": false,
+      "status": "rejected",
+      "sketch_sha256": "31ca7ee3c499ba34972bf2516485bcc97f69a1d61e1720d47e30b1c0b7b19b77",
+      "submission_sha256": "ef1155baa02e4ffc6b2619f851cf14eac43075a196aa590b4c0f5ee8fdc09b92",
+      "claim": "proof",
+      "elapsed_seconds": 36.501
+    },
+    "placeholder": {
+      "comparator_started": true,
+      "comparator_exit": 1,
+      "container_exit": 1,
+      "docker_oom_killed": false,
+      "status": "rejected",
+      "sketch_sha256": "31ca7ee3c499ba34972bf2516485bcc97f69a1d61e1720d47e30b1c0b7b19b77",
+      "submission_sha256": "31ca7ee3c499ba34972bf2516485bcc97f69a1d61e1720d47e30b1c0b7b19b77",
+      "claim": "proof",
+      "elapsed_seconds": 35.539
+    },
+    "additional_axiom": {
+      "comparator_started": true,
+      "comparator_exit": 1,
+      "container_exit": 1,
+      "docker_oom_killed": false,
+      "status": "rejected",
+      "sketch_sha256": "31ca7ee3c499ba34972bf2516485bcc97f69a1d61e1720d47e30b1c0b7b19b77",
+      "submission_sha256": "59896ad88980a97e6aa021aed1b4deca01f9bbf20982ba72b31ea90aae413880",
+      "claim": "proof",
+      "elapsed_seconds": 34.22
+    }
+  },
+  "timestamp_utc": "2026-11-30T20:48:56.343025+00:00"
+}

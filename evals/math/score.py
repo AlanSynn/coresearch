@@ -74,7 +74,7 @@ def call_costs(row):
             'usage': totals or None}
 
 
-def score_arm(records, ids, key):
+def score_arm(records, ids, key, *, grade_submission=grade, normalize_key=integer):
     by_id = {}
     for row in records:
         identifier = row['id']
@@ -83,11 +83,11 @@ def score_arm(records, ids, key):
         by_id[identifier] = row
     items = {}
     for identifier in ids:
-        reference = integer(key[identifier])
+        reference = normalize_key(key[identifier])
         if reference is None:
             raise ValueError(f'invalid reference for {identifier}')
         row = by_id.get(identifier)
-        items[identifier] = {'outcome': grade(row, reference), **call_costs(row)}
+        items[identifier] = {'outcome': grade_submission(row, reference), **call_costs(row)}
     counts = Counter(item['outcome'] for item in items.values())
     scored = sum(counts[s] for s in SCORED)
     correct = counts['correct']

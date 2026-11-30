@@ -1,6 +1,22 @@
-# ArXivMath integer pilot
+# Mathematics evaluation
 
-This experiment measures exact final answers on a frozen slice of research mathematics. The development set calibrates GPT-6.2 Sol on the actual interface. The primary comparison is native GPT-6.2 Astra versus a core research episode with Astra as owner and Sol as driver. It evaluates these complete configurations. Additional calls and heterogeneous models can contribute to a difference.
+## Public FrontierMath high-tier cohort
+
+Native Sol answered all eight ArXivMath development questions correctly under the exact-integer metric (Wilson 95% interval 67.6% to 100%). The original integer holdout was suspended before its scores were opened. Its frozen manifest and selection rule remain available below. The revised comparison takes all five publicly released Tier 3 and Tier 4 examples from [Epoch AI's sample page](https://epoch.ai/frontiermath/tiers-1-4/benchmark-problems). Three examples are Tier 3 and two are Tier 4. They provide five paired case studies with an externally assigned difficulty level. They cannot establish accuracy on Epoch's private benchmark or a stable population success rate.
+
+The questions and published results are credited to Epoch AI and its contributing mathematicians under the [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/). The BMO problem is credited by Epoch to Paata Ivanisvili. The original Artin problem thanks David Matolcsi for pointing out a typo. This editorial acknowledgment is preserved in the manifest and removed from solver input. The mathematical statements retain their published wording. The [pinned transcription](https://github.com/AnyEvalOrg/eval-frontiermath-public/tree/356143df9ecc151519a1231705143a4847cefde9) supplies the machine-readable content. The loader verifies compressed and uncompressed SHA-256 digests before emitting statement-only JSONL. Run data preparation outside solving sessions.
+
+~~~sh
+python3 -B evals/math/frontier.py --output /path/to/solver-inputs/frontier.jsonl --manifest /path/to/frontier-manifest.json
+diff evals/math/frontier-manifest.json /path/to/frontier-manifest.json
+python3 -B evals/math/frontier_score.py --arm sol=/path/to/sol.json --arm native=/path/to/astra.json --arm core=/path/to/core.json --compare native core
+~~~
+
+For offline use, both commands accept <code>--archive FILE</code> or <code>--archive -</code> for the original gzip stream on stdin. The archive contains the public keys and belongs with the evaluator. Subjects receive one question at a time. The grader reports each tier and all five items. Four references are exact integers. The symbolic reference is compared with exact rational and quadratic-field arithmetic over finite sums of exponentials. Numerical proximity never certifies equivalence. An unrecognized but potentially meaningful formula is recorded for blinded mathematical adjudication and excluded from scored pairs until that adjudication is documented. The standard-library evaluator is specific to these published final answers. No model-generated Python is evaluated.
+
+## Original ArXivMath integer pilot
+
+The original experiment measured exact final answers on a frozen slice of research mathematics. Its development set calibrated GPT-6.2 Sol on the actual interface. The planned primary comparison was native GPT-6.2 Astra versus a core research episode with Astra as owner and Sol as driver. These configurations can differ in both calls and model composition.
 
 ## Frozen inputs and credit
 

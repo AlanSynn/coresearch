@@ -1,0 +1,133 @@
+{
+  "split": "dev",
+  "arms": {
+    "native-sol": {
+      "planned": 8,
+      "scored": 8,
+      "counts": {
+        "correct": 8
+      },
+      "correct_over_planned": [
+        8,
+        8
+      ],
+      "accuracy_on_scored": 1.0,
+      "wilson95_on_scored": [
+        0.6755924351161198,
+        1.0
+      ],
+      "items": {
+        "dev-01": {
+          "outcome": "correct",
+          "calls": 1,
+          "calls_by_model": {
+            "gpt-6.2-sol": 1
+          },
+          "calls_with_wall": 1,
+          "calls_with_usage": 0,
+          "sum_call_wall_seconds": 514.458377122879,
+          "usage": null
+        },
+        "dev-02": {
+          "outcome": "correct",
+          "calls": 1,
+          "calls_by_model": {
+            "gpt-6.2-sol": 1
+          },
+          "calls_with_wall": 1,
+          "calls_with_usage": 0,
+          "sum_call_wall_seconds": 31.763458013534546,
+          "usage": null
+        },
+        "dev-03": {
+          "outcome": "correct",
+          "calls": 1,
+          "calls_by_model": {
+            "gpt-6.2-sol": 1
+          },
+          "calls_with_wall": 1,
+          "calls_with_usage": 0,
+          "sum_call_wall_seconds": 209.1991446018219,
+          "usage": null
+        },
+        "dev-04": {
+          "outcome": "correct",
+          "calls": 1,
+          "calls_by_model": {
+            "gpt-6.2-sol": 1
+          },
+          "calls_with_wall": 1,
+          "calls_with_usage": 0,
+          "sum_call_wall_seconds": 165.12621593475342,
+          "usage": null
+        },
+        "dev-05": {
+          "outcome": "correct",
+          "calls": 1,
+          "calls_by_model": {
+            "gpt-6.2-sol": 1
+          },
+          "calls_with_wall": 1,
+          "calls_with_usage": 0,
+          "sum_call_wall_seconds": 542.5395932197571,
+          "usage": null
+        },
+        "dev-06": {
+          "outcome": "correct",
+          "calls": 1,
+          "calls_by_model": {
+            "gpt-6.2-sol": 1
+          },
+          "calls_with_wall": 1,
+          "calls_with_usage": 0,
+          "sum_call_wall_seconds": 465.78489899635315,
+          "usage": null
+        },
+        "dev-07": {
+          "outcome": "correct",
+          "calls": 1,
+          "calls_by_model": {
+            "gpt-6.2-sol": 1
+          },
+          "calls_with_wall": 1,
+          "calls_with_usage": 0,
+          "sum_call_wall_seconds": 59.085981607437134,
+          "usage": null
+        },
+        "dev-08": {
+          "outcome": "correct",
+          "calls": 1,
+          "calls_by_model": {
+            "gpt-6.2-sol": 1
+          },
+          "calls_with_wall": 1,
+          "calls_with_usage": 0,
+          "sum_call_wall_seconds": 553.0032618045807,
+          "usage": null
+        }
+      }
+    }
+  },
+  "protocol": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "max",
+    "transport": "session-hosted",
+    "comparison": "single-model native agent, one fresh context per problem",
+    "tools": "offline Python permitted",
+    "soft_wall_target_seconds_per_item": 540,
+    "timing": "Observed dispatch-to-receipt durations include host preparation and relay overhead. The wall target was soft.",
+    "token_usage": null,
+    "answer_metric": "exact final integer only; proof validity ungraded",
+    "manifest_split_sha256": "02e75b8e8c8b45c48cd4787a17dec3dc077471656816cd0cbff94e4ccb2ba5c1",
+    "sealed_export_sha256": "e8939f4ab62a0f33687d7bbd74470731c853ebc333422dfcf29d0850ae71ed43"
+  },
+  "observed_resources": {
+    "provider_assignments": 8,
+    "sum_call_wall_seconds": 2540.960931301117,
+    "median_call_wall_seconds": 337.4920217990875,
+    "min_call_wall_seconds": 31.763458013534546,
+    "max_call_wall_seconds": 553.0032618045807,
+    "over_soft_wall_target": 2,
+    "calls_with_token_usage": 0
+  }
+}

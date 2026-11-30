@@ -2,6 +2,13 @@
 
 ## Public FrontierMath high-tier cohort
 
+The [executed session report](results/20261130/README.md) preserves the actual
+submissions, scores and cost records. Its [Artin adjudication](results/20261130/artin-adjudication.md)
+documents a defective density normalization in the supplied public statement.
+The archived loader and frozen-key scorer intentionally preserve that original
+experiment. Future use must distinguish this frozen reproduction from a newly
+corrected, separately versioned question.
+
 Native Sol answered all eight ArXivMath development questions correctly under the exact-integer metric (Wilson 95% interval 67.6% to 100%). The original integer holdout was suspended before its scores were opened. Its frozen manifest and selection rule remain available below. The revised comparison takes all five publicly released Tier 3 and Tier 4 examples from [Epoch AI's sample page](https://epoch.ai/frontiermath/tiers-1-4/benchmark-problems). Three examples are Tier 3 and two are Tier 4. They provide five paired case studies with an externally assigned difficulty level. They cannot establish accuracy on Epoch's private benchmark or a stable population success rate.
 
 The questions and published results are credited to Epoch AI and its contributing mathematicians under the [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/). The BMO problem is credited by Epoch to Paata Ivanisvili. The original Artin problem thanks David Matolcsi for pointing out a typo. This editorial acknowledgment is preserved in the manifest and removed from solver input. The mathematical statements retain their published wording. The [pinned transcription](https://github.com/AnyEvalOrg/eval-frontiermath-public/tree/356143df9ecc151519a1231705143a4847cefde9) supplies the machine-readable content. The loader verifies compressed and uncompressed SHA-256 digests before emitting statement-only JSONL. Run data preparation outside solving sessions.

@@ -1,0 +1,242 @@
+{
+  "scope": "Public FrontierMath cohort plus two Tier4 commitment forks; excludes calibration and post-hoc proof diagnosis",
+  "actual_unique_calls": 19,
+  "materialized_arm_call_records": 23,
+  "reused_prefix_records": 4,
+  "actual_calls_by_model": {
+    "gpt-6.2-sol": 9,
+    "gpt-6.2-astra": 10
+  },
+  "sum_unique_call_wall_seconds": 4250.845585107803,
+  "max_observed_call_wall_seconds": 378.03075313568115,
+  "calls_above_soft_540_seconds": 0,
+  "usage": null,
+  "timing_definition": "host preparation to answer.txt mtime, including preparation overhead; sum of agent work, not elapsed campaign time",
+  "arms": {
+    "frontier-sol": {
+      "cases": 5,
+      "standalone_calls": 5,
+      "calls_by_model": {
+        "gpt-6.2-sol": 5
+      },
+      "sum_call_wall_seconds": 1381.3160998821259,
+      "usage": null,
+      "reused_source_calls": 0
+    },
+    "frontier-astra": {
+      "cases": 5,
+      "standalone_calls": 5,
+      "calls_by_model": {
+        "gpt-6.2-astra": 5
+      },
+      "sum_call_wall_seconds": 1036.4632053375244,
+      "usage": null,
+      "reused_source_calls": 0
+    },
+    "frontier-core-v1": {
+      "cases": 5,
+      "standalone_calls": 5,
+      "calls_by_model": {
+        "gpt-6.2-astra": 5
+      },
+      "sum_call_wall_seconds": 1037.854726076126,
+      "usage": null,
+      "reused_source_calls": 0
+    },
+    "frontier-commit-v1": {
+      "cases": 2,
+      "standalone_calls": 4,
+      "calls_by_model": {
+        "gpt-6.2-astra": 2,
+        "gpt-6.2-sol": 2
+      },
+      "sum_call_wall_seconds": 920.5096068382263,
+      "usage": null,
+      "reused_source_calls": 2
+    },
+    "frontier-commit-v2": {
+      "cases": 2,
+      "standalone_calls": 4,
+      "calls_by_model": {
+        "gpt-6.2-astra": 2,
+        "gpt-6.2-sol": 2
+      },
+      "sum_call_wall_seconds": 1188.64071059227,
+      "usage": null,
+      "reused_source_calls": 2
+    }
+  },
+  "sources": [
+    {
+      "source_ref": "/root/sol_frontier_01",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "role": "direct",
+      "wall_seconds": 331.4553656578064,
+      "prompt_sha256": "8883bccf09bf007ee90ae48c65a2d6d30d969b10b3507f4a946fd407f59a7304",
+      "answer_sha256": "f70d33f89adeef58f6f935184e4d16ce75eb0ef7148c33524f428fd27dce4766"
+    },
+    {
+      "source_ref": "/root/sol_frontier_02",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "role": "direct",
+      "wall_seconds": 378.03075313568115,
+      "prompt_sha256": "77755622b2e4930edfb2efe7291dc07031fd482038a1d95b63ebbe379a0c6771",
+      "answer_sha256": "87e7f1e48d632fd4e1820c1dfaf889bbde2e043138c076f639ecec21253840f9"
+    },
+    {
+      "source_ref": "/root/sol_frontier_03",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "role": "direct",
+      "wall_seconds": 313.51141381263733,
+      "prompt_sha256": "8612e94a02d34668acb86e92068d8163fdcee7d71b5ce892fbef71c6492c7b3e",
+      "answer_sha256": "d83501446b08356b01aba06e3b99cd696bd43665c645f9707abfeea4196c56e1"
+    },
+    {
+      "source_ref": "/root/sol_frontier_04",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "role": "direct",
+      "wall_seconds": 289.3709669113159,
+      "prompt_sha256": "a190d010275948b04a0b599d9715c921a9d3dc756dbcaa568afc3c1492857291",
+      "answer_sha256": "f178444b7e3fb26d5e837afda522a410791a2e1c1ae82dea17d11ad8a704e416"
+    },
+    {
+      "source_ref": "/root/sol_frontier_05",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "role": "direct",
+      "wall_seconds": 68.94760036468506,
+      "prompt_sha256": "4bd1160328d686e7543e4746d19450f0f6dd859620ad29a08b94838e05e9e43d",
+      "answer_sha256": "98db26748656342181eea2dfa81920dbd079630b9bdbb2bc69202ec3d355e5b3"
+    },
+    {
+      "source_ref": "/root/astra_frontier_01",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "role": "direct",
+      "wall_seconds": 233.81217193603516,
+      "prompt_sha256": "8883bccf09bf007ee90ae48c65a2d6d30d969b10b3507f4a946fd407f59a7304",
+      "answer_sha256": "c69049759be8ae869f0da4000178e2cefd3bf8b33db1aa563eaf4c37be1998b1"
+    },
+    {
+      "source_ref": "/root/astra_frontier_02",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "role": "direct",
+      "wall_seconds": 349.36906909942627,
+      "prompt_sha256": "77755622b2e4930edfb2efe7291dc07031fd482038a1d95b63ebbe379a0c6771",
+      "answer_sha256": "004eb886edfa6d46a35a9801d4e771f6c7c2ab35c201659c320ee6a71701843b"
+    },
+    {
+      "source_ref": "/root/astra_frontier_03",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "role": "direct",
+      "wall_seconds": 58.91365027427673,
+      "prompt_sha256": "8612e94a02d34668acb86e92068d8163fdcee7d71b5ce892fbef71c6492c7b3e",
+      "answer_sha256": "c629c9f9e45b1928b96d10a2c2c96eb1b842bbea7aec7ea5612c65b36f4d2838"
+    },
+    {
+      "source_ref": "/root/astra_frontier_04",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "role": "direct",
+      "wall_seconds": 281.9591853618622,
+      "prompt_sha256": "a190d010275948b04a0b599d9715c921a9d3dc756dbcaa568afc3c1492857291",
+      "answer_sha256": "41e4236c2b713202c0de06c041fc64861ca56baad3e3422e59da013da6a3f1da"
+    },
+    {
+      "source_ref": "/root/astra_frontier_05",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "role": "direct",
+      "wall_seconds": 112.40912866592407,
+      "prompt_sha256": "4bd1160328d686e7543e4746d19450f0f6dd859620ad29a08b94838e05e9e43d",
+      "answer_sha256": "8b94ad6d3a2791b56fa1648dcc69dfcc194f214272fc8936d91c74e530394ef2"
+    },
+    {
+      "source_ref": "/root/core_frontier_01",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "role": "owner",
+      "wall_seconds": 261.7460708618164,
+      "prompt_sha256": "9c22448c7ac487ff7b6e9033f73cfc1d39df4dac38a93c9136e49c468b84f0e6",
+      "answer_sha256": "acfd9a2a10925c740de0bb3fda3c69fa8bc1ee1230f95841e128443175726b4c"
+    },
+    {
+      "source_ref": "/root/core_frontier_02",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "role": "owner",
+      "wall_seconds": 355.66143131256104,
+      "prompt_sha256": "473551e0e3d23ce9f9fe62ff0eb1aefb18c4e4806e2c9d89568ee92fdf833689",
+      "answer_sha256": "c6cc7293ee4880c84056e88148e5106802d301bc97c77051ea0772f56c38b32a"
+    },
+    {
+      "source_ref": "/root/core_frontier_03",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "role": "owner",
+      "wall_seconds": 52.8445565700531,
+      "prompt_sha256": "8379593f907b127d6b58dc91ddf095c6dd5176535b75ec25624db081599881d8",
+      "answer_sha256": "0c3a38675067b7124cf088094a79b378dce66aa6fd57e092698092c28f89565e"
+    },
+    {
+      "source_ref": "/root/core_frontier_04",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "role": "owner",
+      "wall_seconds": 301.3079504966736,
+      "prompt_sha256": "da6d78bb83289abba90229738c9b74aa944ff3f43e9d73edbc4f85a1dc090117",
+      "answer_sha256": "eecb7a79637bfefffed32d27464ad084d70f64d9cafdc41b6d08dec6776ff59e"
+    },
+    {
+      "source_ref": "/root/core_frontier_05",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "role": "owner",
+      "wall_seconds": 66.29471683502197,
+      "prompt_sha256": "9580b3ff152a7663d37dbfaf3140a061cb457fa99037d675127e9a24a4ea95d6",
+      "answer_sha256": "62f28776602fd28769dc20556cf7d81796f9f7d371ff2e98524c89bec451c751"
+    },
+    {
+      "source_ref": "/root/core_tier4_v1_driver_02",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "role": "driver",
+      "wall_seconds": 152.59342885017395,
+      "prompt_sha256": "e29d64120d48892346c935376a75eb2dff9e320ae50950d646594ff24bcdee2f",
+      "answer_sha256": "5dabf5a66f0d6bf74dd363db84c1117fe42b43b0c05e609c25ad21c749b296fa"
+    },
+    {
+      "source_ref": "/root/core_tier4_v1_driver_04",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "role": "driver",
+      "wall_seconds": 110.94679617881775,
+      "prompt_sha256": "b369be8f8b42066ed3d6b0f2c70541ee641f4ca992c690d9f643a6f4c905a2d5",
+      "answer_sha256": "ecd8601a8317e19042e5440ca267d0661d761fae8144c84ac61242e7470de067"
+    },
+    {
+      "source_ref": "/root/core_tier4_v2_driver_02",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "role": "driver",
+      "wall_seconds": 275.28486251831055,
+      "prompt_sha256": "75a2f1c3cabfa58529eb3175586a0d806050d9a2ed6ab40613b1731ee3ec78eb",
+      "answer_sha256": "28a73fbd49f38e4b4db303b92df7cc5762f3e1e16be52918202187f531c3aed3"
+    },
+    {
+      "source_ref": "/root/core_tier4_v2_driver_04",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "role": "driver",
+      "wall_seconds": 256.38646626472473,
+      "prompt_sha256": "497e0be1d3b160aff3d05f8a21b3060f25b19eeec65f91212f6c75bc0faa5343",
+      "answer_sha256": "3678371dc7779f9c21e5eabe5c4d2739cd4bc284155f479fd1b2c101b61c782b"
+    }
+  ]
+}

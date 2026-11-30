@@ -61,3 +61,11 @@ The session-hosted route relies on the bridge's assignment record. It does not i
 ## Interpreting a math comparison
 
 The scorer consumes original submissions, frozen problem IDs, and separate evaluator keys. Show paired case outcomes, missing/invalid submissions, model roles, call counts, and observable resource usage. Direct and reviewed runs can spend different amounts. Compare direct to research with zero probes to isolate the wrapper, and compare reviewed variants to test the value of additional investigation. The procedure and dataset selection are in [the math evaluation](../evals/math/README.md).
+
+The [first executed comparison](../evals/math/results/20261130/README.md) and
+[architecture findings](core-findings.md) report observed behavior and its limits.
+An episode marked `complete` has finished its dispatch protocol; that state does
+not mean its scientific argument has been certified. A retrospective proof audit
+can cite a sealed owner submission as evidence and record new verifier calls
+without pretending that the old response was produced under a new prompt.
+See `python evals/math/proof_audit.py --help` for this evaluation-only utility.

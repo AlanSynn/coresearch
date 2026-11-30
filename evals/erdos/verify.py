@@ -168,7 +168,7 @@ def check(image, challenge, solution, decl, claim):
         (files / 'state' / 'progress').write_text('pending\n', encoding='ascii')
         container = docker(['create', '--pull', 'never', '--network', 'none', '--memory', '32g',
                             '--init', '--log-driver', 'local', '--log-opt', 'max-size=1m',
-                            '--log-opt', 'max-file=1', '--entrypoint', '/bin/sh',
+                            '--log-opt', 'max-file=1', '--log-opt', 'compress=false', '--entrypoint', '/bin/sh',
                             image, '-c', START], timeout=30)
         startup_failure = None
         try:

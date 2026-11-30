@@ -16,8 +16,13 @@ permissions:
 jobs:
   verifier-controls:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[erdos-controls]')
+    name: Verifier controls (${{ matrix.dataset }})
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [erdos, erdos_autoformalized]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,16 +32,17 @@ jobs:
         run: |
           sudo rm -rf -- /usr/share/dotnet /usr/local/lib/android /usr/local/.ghcup /opt/ghc
           df -h /
-      - name: Build and exercise the Formal Conjectures profile
+      - name: Build and exercise the pinned verifier profile
         env:
           DOCKER_BUILDKIT: '1'
           BUILDKIT_PROGRESS: plain
-        run: bash evals/erdos/ci-controls "$RUNNER_TEMP/erdos-verifier"
+          ERDOS_DATASET: ${{ matrix.dataset }}
+        run: bash evals/erdos/ci-controls "$RUNNER_TEMP/erdos-verifier" "$ERDOS_DATASET"
       - name: Preserve the readiness and control receipts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: erdos-verifier-controls
+          name: erdos-verifier-controls-${{ matrix.dataset }}
           path: ${{ runner.temp }}/erdos-verifier/
           if-no-files-found: warn
           retention-days: 7

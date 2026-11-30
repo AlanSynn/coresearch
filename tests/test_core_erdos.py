@@ -72,6 +72,9 @@ class ErdosCases(unittest.TestCase):
                 if args[0] == 'create':
                     self.assertIn('--network', args)
                     self.assertEqual(args[args.index('--network') + 1], 'none')
+                    self.assertEqual(args[args.index('--log-driver') + 1], 'local')
+                    log_options = [args[i + 1] for i, arg in enumerate(args) if arg == '--log-opt']
+                    self.assertCountEqual(log_options, ['max-size=1m', 'max-file=1', 'compress=false'])
                     return 'container-id'
                 if args[0] == 'inspect':
                     return json.dumps({'ExitCode': exit_code, 'OOMKilled': False, 'Running': False})

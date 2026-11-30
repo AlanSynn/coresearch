@@ -313,7 +313,7 @@ def run_request(request: dict, *, workspace: Path, on_started: Callable[[dict], 
                   "config": {"model_reasoning_effort": effort, "web_search": "disabled",
                              "mcp_servers": {}, "features": {
                                  "multi_agent": False, "apps": False, "plugins": False,
-                                 "hooks": False, "memories": False, "browser_use": False,
+                                 "memories": False, "browser_use": False,
                                  "computer_use": False}}}
         if resume:
             params["threadId"] = resume

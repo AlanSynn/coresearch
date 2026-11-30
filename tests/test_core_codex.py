@@ -42,6 +42,7 @@ for line in sys.stdin:
     elif method in ("thread/start", "thread/resume"):
         cfg = p["config"]
         assert not cfg["features"]["multi_agent"] and cfg["web_search"] == "disabled"
+        assert "hooks" not in cfg["features"]  # Preserve the host's authorization hooks.
         answer(id, {"model": p["model"], "modelProvider": "openai",
                     "reasoningEffort": "high" if mode == "mismatch" else cfg["model_reasoning_effort"],
                     "thread": {"id": "th"}})

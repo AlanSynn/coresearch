@@ -56,7 +56,7 @@ an observed wrong answer. This does not justify a mandatory review on every task
 or a winning prompt choice. It also does not show that checking has no value on
 harder or less justified claims.
 
-This comparison used **19 actual model invocations**: 10 Astra and 9 Sol. The
+This comparison used **19 actual worker requests**: 10 Astra and 9 Sol. The
 per-arm ledgers contain 23 completed records because four owner-prefix records
 were explicitly reused in the commitment forks. Each reused prompt, model,
 effort, original source identity and unedited response agrees. Shared owners
@@ -64,6 +64,9 @@ count once in the campaign total and once in each policy's standalone cost.
 The unique calls sum to 70.85 observed agent-minutes; calls overlapped, so this
 is not elapsed campaign duration. No FrontierMath call exceeded 540 observed
 seconds. Token counts were unavailable and remain `null`.
+These counts identify logical host requests, not inaccessible internal model/tool
+round trips. Design work and independent source/proof adjudication are outside
+the trial dispatch counts.
 
 ## Earlier calibration and proof-gap diagnosis
 
@@ -86,8 +89,42 @@ repeating the already admitted gap is not new mathematical evidence.
 `proof_audit.py` records the original owner as cited evidence, with its real
 source identity and hashes, not as a new invocation under a different prompt.
 Only newly executed reviewer and conditional continuation calls count as
-diagnostic cost. The diagnosis is running; its sealed results will be added
-before this report is finalized.
+diagnostic cost. All three additional requests are now sealed.
+
+| Diagnostic branch | Additional requests | Observed time | Result |
+| --- | --- | --- | --- |
+| v1 | 1 Sol review, 1 Astra continuation | 22.14 min | New partition identity and finite computation; global exhaustiveness remains explicitly unproved |
+| v2 | 1 Sol review, no owner continuation | 8.87 min | New global sign argument; returned ACCEPT; limited independent Astra inspection found no decisive error |
+
+The v1 driver supplied a partition-sum identity and a finite check modulo
+1,000,000,007. An operator replay of its archived C++ program reproduced exactly
+the five zero residues through one million. Nonzero residues certify the other
+coefficients in that finite range. The Astra continuation retained `45` as a
+candidate for the unrestricted sum and explicitly left the global obligation open.
+
+The v2 driver supplied major- and minor-arc estimates covering all indices at
+least one million. The separate [proof adjudication](proof-audit-adjudication.md)
+checks the generating-function transformation, eta phase, main-arc margin and
+the numerical constants in its complementary-arc bounds. It found no decisive
+error in that bounded inspection. This is credible additional global-scope
+support in the review artifact, not a formal certificate or an external
+verification of every step. `ACCEPT` scheduled no owner continuation and did not
+replace the original owner's qualified answer. No new mathematical discovery
+or improvement in frozen answer accuracy is claimed.
+
+The v1 continuation took 860.25 observed seconds, exceeding the 540-second soft
+allowance. The host subsequently reported `pending_init`; the operator
+interrupted it and requested only preservation of existing work. The receipt
+records that seal-only continuation. Its timing includes delay and cannot serve
+as a resource-matched comparison. The other diagnostic durations were 467.98
+and 532.44 seconds. All **34 logical trial requests** across calibration (12),
+the public comparison (19), and this diagnosis (3) are accounted for. This does
+not include hidden backend round trips, design work or the independent adjudication.
+
+The concrete design lesson is to return materially new justification to the
+strong owner before adopting it. A reviewer saying `ACCEPT` can contribute a
+new proof while the stored owner conclusion still correctly says that the proof
+is missing. Answer preservation and evidence adoption need distinct decisions.
 
 ## Execution and interpretation
 
@@ -135,6 +172,9 @@ host did not expose token counters.
 - [frontier-commit-v1.json](frontier-commit-v1.json) and
   [frontier-commit-v2.json](frontier-commit-v2.json): shared-prefix provenance
   and unedited verifier outputs.
+- [proof-audit](proof-audit): original source evidence, exact retrospective
+  request packets, all three new receipts, interruption metadata, status, costs,
+  and the finite-check program with its operator replay output.
 
 Recompute the frozen result from the repository root:
 

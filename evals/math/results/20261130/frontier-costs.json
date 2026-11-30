@@ -238,5 +238,7 @@
       "prompt_sha256": "497e0be1d3b160aff3d05f8a21b3060f25b19eeec65f91212f6c75bc0faa5343",
       "answer_sha256": "3678371dc7779f9c21e5eabe5c4d2739cd4bc284155f479fd1b2c101b61c782b"
     }
-  ]
+  ],
+  "call_count_unit": "logical host worker requests, not hidden internal model/tool round trips",
+  "backend_model_round_trips": null
 }

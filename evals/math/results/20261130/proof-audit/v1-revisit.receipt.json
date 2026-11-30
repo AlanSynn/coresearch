@@ -1,0 +1,21 @@
+{
+  "answer_sha256": "279d5a4ecedae92f10ac16fbffe7bdb125446a0a974665bbc0406fe1184c9b39",
+  "effort": "max",
+  "model": "gpt-6.2-astra",
+  "operator_interruption": {
+    "additional_solve_requested": false,
+    "followup": "seal-only; no new mathematical investigation authorized",
+    "interrupted_after_approx_seconds": 822,
+    "observed_previous_status": "pending_init"
+  },
+  "prompt_sha256": "49f40bd8297b1860e23aef5c13825ba885d844fd61ccd01379847c458b434baf",
+  "request_id": "3f07d9e810041a8ec5a2ed45bcc7b23c6f5e3c0256c09b0b4158f5dc716d3161",
+  "route_evidence": "explicit_collaboration_spawn_assignment",
+  "soft_allowance_seconds": 540,
+  "source_ref": "/root/proof_audit_v1_revisit",
+  "text": "The candidate sum is 45. The five indices 2, 4, 8, 11, and 20 are exact zeros. Using \\(1/(1+x+x^2)=(1-x)/(1-x^3)\\), the defining series through degree 20 is\n\\[\n\\frac{1-q}{1-q^3}+\\frac{q^4(1-q)}{1-q^9}+\\frac{q^{12}(1-q)(1-q^5)}{(1-q^9)(1-q^{15})}\\pmod{q^{21}}.\n\\]\nIts coefficient vector is \\((1,-1,0,1,0,-1,1,-1,0,1,-1,0,2,-1,-1,1,-1,-1,2,-1,0)\\).\n\nThe reported finite checks exclude every other index through \\(10^6\\). One check starts with \\(v_{-1}(k)=[k=0]\\), sets all negative-index entries to zero, and computes \\(v_m(k)=v_{m-1}(k)-v_m(k-2m-1)-v_m(k-4m-2)\\) in increasing \\(k\\). Multiplying the reciprocal denominator by its last factor proves the recurrence. Summing the entries at \\(k=n-2m(m+1)\\) gives \\(r(n)\\) modulo the chosen modulus. A nonzero residue proves integer nonvanishing. Both reported computations, modulo \\(2^{64}\\) and modulo \\(1{,}000{,}000{,}007\\), found only the five zero residues in that range.\n\nThe partition formula in the supplied evidence still has terms of both signs. I have no bound or sign argument excluding cancellation at indices beyond the finite check. Thus 45 is the verified sum through \\(10^6\\) and a candidate for the full sum. Global exhaustiveness remains unproved.\n\nFINAL: 45\n",
+  "transport": "session-hosted",
+  "usage": null,
+  "wall_measurement": "host_prepare_to_answer_file",
+  "wall_seconds": 860.2545454502106
+}

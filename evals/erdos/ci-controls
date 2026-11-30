@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Uses one disposable evaluator workspace, without a model, account, or solver.
+set -euo pipefail
+receipt_dir=$1
+mkdir -p "$receipt_dir"
+audit_dir=$(mktemp -d)
+build_log="$audit_dir/build.log"
+retain_log() {
+    if [[ -f "$build_log" ]]; then
+        tail -c 65536 "$build_log" > "$receipt_dir/build-tail.log"
+    fi
+    rm -rf -- "$audit_dir"
+}
+trap retain_log EXIT
+python3 -B -m evals.erdos.verify preflight | tee "$receipt_dir/preflight.json"
+revision=$(python3 -Bc 'from evals.erdos.cohort import REVISION; print(REVISION)')
+git init --quiet "$audit_dir/epoch"
+git -C "$audit_dir/epoch" fetch --quiet --depth=1 https://github.com/epoch-research/LeanOpenProblems.git "$revision"
+python3 -B -m evals.erdos.cohort audit --upstream "$audit_dir/epoch" | tee "$receipt_dir/cohort.txt"
+if timeout --kill-after=20s 45m python3 -B -u -m evals.erdos.verify build --dataset erdos \
+        --upstream "$audit_dir/epoch" > "$build_log" 2>&1; then
+    echo '{"stage":"build","dataset":"erdos","completed":true}' > "$receipt_dir/build.json"
+else
+    code=$?
+    echo "{\"stage\":\"build\",\"dataset\":\"erdos\",\"completed\":false,\"exit\":$code}" > "$receipt_dir/build.json"
+    tail -c 6000 "$build_log"
+    exit "$code"
+fi
+timeout --kill-after=20s 8m python3 -B -u -m evals.erdos.verify controls --dataset erdos \
+    | tee "$receipt_dir/controls.json"

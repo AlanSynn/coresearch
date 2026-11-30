@@ -1,0 +1,41 @@
+name: Erdős verifier controls
+
+on:
+  push:
+    branches: [feat/core-research-math]
+    paths:
+      - '.github/workflows/erdos-verifier.yml'
+      - 'evals/erdos/*.py'
+      - 'evals/erdos/ci-controls'
+      - 'evals/erdos/manifest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Free space on the disposable GitHub-hosted VM
+        if: runner.environment == 'github-hosted'
+        run: |
+          sudo rm -rf -- /usr/share/dotnet /usr/local/lib/android /usr/local/.ghcup /opt/ghc
+          df -h /
+      - name: Build and exercise the Formal Conjectures profile
+        env:
+          DOCKER_BUILDKIT: '1'
+          BUILDKIT_PROGRESS: plain
+        run: bash evals/erdos/ci-controls "$RUNNER_TEMP/erdos-verifier"
+      - name: Preserve the readiness and control receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: erdos-verifier-controls
+          path: ${{ runner.temp }}/erdos-verifier/
+          if-no-files-found: warn
+          retention-days: 7

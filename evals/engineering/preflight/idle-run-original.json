@@ -1,0 +1,171 @@
+{
+  "task": "idle-run",
+  "base": "9982d2155819101dac930f4052cfbbe51228a20e",
+  "checked_out_commit": "802313c4f561dabaffe1ef20c9a409d9602dc62b",
+  "base_tree": "cb07e9ed08f725585cd768a61038aebc76561a45",
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "accepted": false,
+  "syntax_errors": [],
+  "hidden": {
+    "available_authorized": {
+      "expected": [
+        0,
+        "finished",
+        1,
+        1
+      ],
+      "observed": [
+        0,
+        "finished",
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "available_signed_out": {
+      "expected": [
+        true,
+        true,
+        0
+      ],
+      "observed": [
+        true,
+        true,
+        0
+      ],
+      "passed": true
+    },
+    "budget_exhausted": {
+      "expected": [
+        1,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        2,
+        false,
+        true,
+        [
+          "process_started",
+          "initialize",
+          "initialized",
+          "account/read",
+          "model/list"
+        ]
+      ],
+      "passed": false
+    },
+    "finished": {
+      "expected": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        2,
+        false,
+        true,
+        [
+          "process_started",
+          "initialize",
+          "initialized",
+          "account/read",
+          "model/list"
+        ]
+      ],
+      "passed": false
+    },
+    "in_flight": {
+      "expected": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        2,
+        false,
+        true,
+        [
+          "process_started",
+          "initialize",
+          "initialized",
+          "account/read",
+          "model/list"
+        ]
+      ],
+      "passed": false
+    },
+    "in_flight_at_cap": {
+      "expected": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        2,
+        false,
+        true,
+        [
+          "process_started",
+          "initialize",
+          "initialized",
+          "account/read",
+          "model/list"
+        ]
+      ],
+      "passed": false
+    },
+    "paused": {
+      "expected": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        2,
+        false,
+        true,
+        [
+          "process_started",
+          "initialize",
+          "initialized",
+          "account/read",
+          "model/list"
+        ]
+      ],
+      "passed": false
+    },
+    "stopped": {
+      "expected": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        2,
+        false,
+        true,
+        [
+          "process_started",
+          "initialize",
+          "initialized",
+          "account/read",
+          "model/list"
+        ]
+      ],
+      "passed": false
+    }
+  },
+  "hidden_error": null,
+  "regressions": {
+    "passed": true,
+    "tests": 116,
+    "failure": null
+  }
+}

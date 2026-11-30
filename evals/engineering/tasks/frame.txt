@@ -1,0 +1,3 @@
+Work in {workspace}. Use only this checkout as your source, work offline, and use no other agents. You have nine minutes of worker time. Implement the issue below in the checkout, run the relevant local tests, and return a concise description of the change and its test results.
+
+{issue}

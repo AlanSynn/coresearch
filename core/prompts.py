@@ -2,8 +2,18 @@
 import re
 
 
-def statement(question: str, domain: str) -> str:
+def statement(question: str, domain: str, version: str = "v1") -> str:
     if domain == "math":
+        if version == "v3":
+            return (
+                "Solve the problem from the statement alone. You may use offline Python and "
+                "installed mathematical libraries for your calculations. Do not access the "
+                "network, source papers, benchmark or repository files, other runs, or other "
+                "agents. Give a checkable argument for the requested result, including any "
+                "required construction or counterexample. "
+                "Identify any material step still open. End with 'FINAL: ' and your conclusion "
+                "(a decimal numeral for an integer answer).\n\nProblem:\n" + question
+            )
         return (
             "Solve the problem from the statement alone. You may use offline Python and "
             "installed mathematical libraries on your own calculations. Do not access the "
@@ -20,9 +30,14 @@ def statement(question: str, domain: str) -> str:
     )
 
 
-def opening(question: str, domain: str, adaptive: bool) -> str:
-    prompt = statement(question, domain)
+def opening(question: str, domain: str, adaptive: bool, version: str = "v1") -> str:
+    if version == "v3" and domain == "general" and not adaptive:
+        return question
+    prompt = statement(question, domain, version)
     if adaptive:
+        if version == "v3":
+            return (prompt + "\n\nIf a specific independent check could change your conclusion "
+                    "or close a material gap in its justification, name it on a 'CHECK: ' line.")
         prompt += (
             "\n\nYou own the result. If a specific uncertainty could materially change your "
             "conclusion, add a separate 'CHECK: ' line naming the observation, counterexample, "
@@ -43,7 +58,7 @@ def driver(question: str, domain: str, previous: str, version: str) -> str:
             "check could change the result, give that check and your evidence. If the result "
             "is sufficiently justified, describe the check that supports it."
         )
-    else:
+    elif version == "v2":
         instruction = (
             "You are the research driver. Identify the assumption on which the proposed "
             "conclusion actually turns. Try one independent derivation, boundary case, or "
@@ -52,6 +67,16 @@ def driver(question: str, domain: str, previous: str, version: str) -> str:
             "additional evidence. Ask the owner to investigate only if your finding or "
             "remaining gap could change the claim."
         )
+    elif version == "v3":
+        instruction = (
+            "Review the owner's submission against the question. Test the consequential "
+            "step and report your evidence. Choose ACCEPT only if the owner's submission "
+            "already answers and justifies the requested result. Choose PROBE for a material "
+            "gap, correction or new evidence the owner must incorporate, even when its "
+            "conclusion is unchanged."
+        )
+    else:
+        raise ValueError(f"unknown driver policy {version}")
     return (
         f"{instruction} {scope} End with exactly one line 'ACTION: ACCEPT' or "
         "'ACTION: PROBE'. The owner retains the scientific decision.\n\n"
@@ -59,7 +84,16 @@ def driver(question: str, domain: str, previous: str, version: str) -> str:
     )
 
 
-def revisit(question: str, domain: str, previous: str, findings: str) -> str:
+def continuation(findings: str) -> str:
+    return ("Check the affected step and issue your own final answer with the evidence it "
+            "requires. State any material gap that remains. Use CHECK only for a distinct, "
+            "consequential investigation.\n\nDriver's finding:\n" + findings)
+
+
+def revisit(question: str, domain: str, previous: str, findings: str, version: str = "v1") -> str:
+    if version == "v3":
+        return (statement(question, domain, version) + "\n\nYour previous submission:\n"
+                + previous + "\n\n" + continuation(findings))
     return (
         statement(question, domain)
         + "\n\nYou retain ownership. Inspect the driver's evidence and check the affected "
@@ -86,7 +120,11 @@ def requested_check(text: str) -> str | None:
     return None
 
 
-def driver_action(text: str) -> str:
+def driver_action(text: str, version: str = "v1") -> str:
+    if version == "v3":
+        lines = text.rstrip().splitlines()
+        actions = [line for line in lines if line.startswith("ACTION:")]
+        return "ACCEPT" if actions == ["ACTION: ACCEPT"] and lines[-1] == actions[0] else "PROBE"
     actions = re.findall(r"^ACTION:[ \t]*(ACCEPT|PROBE)[ \t]*$", text, re.MULTILINE)
     # A malformed review cannot silently approve a result. The bounded owner turn
     # can consider the full text and decide whether it contains useful evidence.

@@ -8,6 +8,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 
 def landlock_abi():
@@ -71,11 +72,27 @@ def probe():
                         '-c', script, canary.name], check=True, timeout=30)
 
 
+def run_comparator(command, state_file):
+    # POSIX Popen reports exec errors to its parent before returning. The status
+    # directory is outside Landrun's write grants for the submitted Lean code.
+    pending = state_file.with_suffix('.new')
+    with subprocess.Popen(command) as child:
+        try:
+            pending.write_text('started\n', encoding='ascii')
+            pending.replace(state_file)
+            code = child.wait()
+            pending.write_text(f'exit {code}\n', encoding='ascii')
+            pending.replace(state_file)
+            return code if code >= 0 else 128 - code
+        finally:
+            if child.poll() is None:
+                child.kill()
+
+
 if __name__ == '__main__':
     if os.geteuid() == 0:
         raise SystemExit('Comparator must run as an unprivileged user')
     restrict_unix_sockets()
-    if sys.argv[1:] == ['probe']:
-        probe()
-    else:
-        os.execvp(sys.argv[1], sys.argv[1:])
+    probe()
+    sys.exit(run_comparator(['/opt/apn/comparator/bin/comparator', 'run/config.json'],
+                            Path('/opt/core-eval/state/progress')))

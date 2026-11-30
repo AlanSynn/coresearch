@@ -1,4 +1,6 @@
 """Research transitions, cost boundaries and session-hosted receipts without live accounts."""
+import hashlib
+import json
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -97,9 +99,22 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(other["item_id"], "b")
         engine.submit(db, self.receipt(other, "FINAL: 2"))
         self.assertEqual(engine.status(db)["state"], "blocked")
-        engine.submit(db, self.receipt(old, "FINAL: 1"))
+        late = self.receipt(old, "FINAL: 1")
+        with self.assertRaisesRegex(engine.EpisodeError, "native reservation"):
+            engine.submit(db, late)  # Legacy native handles bind the route even without a transport field.
+        engine.submit(db, {**late, "transport": "codex-app-server", "thread_id": "t", "turn_id": "u",
+                           "route_evidence": "thread_configuration_and_unbroken_turn_stream"})
         self.assertEqual(engine.status(db)["state"], "finished")
         self.assertEqual(engine.status(db)["calls_reserved"], 2)
+
+    def test_known_failure_resolves_an_uncertain_reservation_without_replay(self):
+        db = self.run_db()
+        request = engine.claim(db)
+        engine.failure(db, request["id"], "lost connection", uncertain=True)
+        engine.failure(db, request["id"], "host confirms termination")
+        self.assertIsNone(engine.claim(db))
+        self.assertEqual(engine.status(db)["state"], "failed")
+        self.assertEqual(engine.status(db)["calls_reserved"], 1)
 
     def test_reopen_and_parallel_claim_do_not_dispatch_twice(self):
         self.run_db()
@@ -121,6 +136,103 @@ class CoreTests(unittest.TestCase):
         record = engine.results(db)[0]
         self.assertEqual(record["initial_answer"], "1")
         self.assertIsNone(record["answer"])
+
+    def test_opt_in_general_solo_forwards_exact_task_and_keeps_unformatted_response(self):
+        task = "Fix café.py.\r\nKeep the CLI output.\n"
+        for mode, probes in (("direct", 4), ("research", 0)):
+            db = self.run_db(mode, questions=[{"id": "code", "question": task}], mode=mode,
+                             max_probes=probes, policy="v3", domain="general")
+            request = engine.claim(db)
+            self.assertEqual(request["prompt"], task)
+            self.assertEqual(request["prompt_sha256"], hashlib.sha256(task.encode()).hexdigest())
+            engine.submit(db, self.receipt(request, "Fixed the parser. Tests passed."))
+            self.assertEqual(engine.results(db)[0]["final_text"], "Fixed the parser. Tests passed.")
+            self.assertEqual(engine.status(db)["calls_reserved"], 1)
+            self.assertIsNone(engine.next_ready(db))
+
+    def test_material_proof_repair_requires_owner_adoption_even_with_same_scalar(self):
+        db = self.run_db(policy="v3", review="commitment")
+        draft = "Checked only through one million.\nFINAL: 45"
+        engine.submit(db, self.receipt(engine.claim(db), draft))
+        driver = engine.claim(db)
+        self.assertIn("new evidence the owner must incorporate", driver["prompt"])
+        repair = "The following induction excludes the tail.\nACTION: PROBE"
+        engine.submit(db, self.receipt(driver, repair))
+        self.assertIsNone(engine.results(db)[0]["answer"])
+        revisit = engine.claim(db)
+        self.assertIn(repair, revisit["prompt"])
+        adopted = "The finite check and induction cover all indices.\nFINAL: 45"
+        engine.submit(db, self.receipt(revisit, adopted))
+        result = engine.results(db, traces=True)[0]
+        self.assertEqual(result["final_text"], adopted)
+        self.assertEqual(result["calls"][1]["response"]["text"], repair)
+        self.assertEqual(result["answer"], result["initial_answer"])
+        for invalid in ("ACTION: ACCEPT\nplease verify", "ACTION: broken\nACTION: ACCEPT", ""):
+            self.assertEqual(prompts.driver_action(invalid, "v3"), "PROBE")
+
+    def test_v3_preserves_a_pending_check_at_each_cap(self):
+        for cap in ("max_calls", "max_probes"):
+            opts = {cap: 2} if cap == "max_calls" else {cap: 1}
+            db = self.run_db(cap, policy="v3", review="commitment", **opts)
+            engine.submit(db, self.receipt(engine.claim(db), "Candidate.\nFINAL: 45"))
+            engine.submit(db, self.receipt(engine.claim(db), "A substantive gap.\nACTION: PROBE"))
+            if cap == "max_probes":
+                engine.submit(db, self.receipt(engine.claim(db), "FINAL: 46\nCHECK: the other endpoint"))
+                self.assertEqual(engine.results(db)[0]["reason"], "probe_limit")
+                self.assertEqual(engine.status(db)["state"], "blocked")
+            else:
+                self.assertEqual(engine.status(db)["state"], "budget_exhausted")
+            self.assertIsNone(engine.claim(db))
+            self.assertIsNone(engine.results(db)[0]["answer"])
+
+    def test_only_v3_on_a_known_native_owner_thread_sends_a_continuation(self):
+        question = "Describe the boundary uniquely."
+        draft = "Previously established material.\nFINAL: 17"
+        finding = "A missing witness.\nACTION: PROBE"
+        for name, version, native_owner, native_revisit in [
+                ("compact", "v3", True, True), ("old", "v2", True, True),
+                ("fresh", "v3", False, True), ("mailbox", "v3", True, False)]:
+            db = self.run_db(name, questions=[{"id": "q", "question": question}],
+                             review="commitment", policy=version)
+            owner = engine.claim(db)
+            response = self.receipt(owner, draft)
+            if native_owner:
+                handle = {"thread_id": "native", "turn_id": "prior"}
+                engine.attach(db, owner["id"], handle)
+                response.update(transport="codex-app-server", **handle,
+                                route_evidence="thread_configuration_and_unbroken_turn_stream")
+            engine.submit(db, response)
+            engine.submit(db, self.receipt(engine.claim(db), finding))
+            self.assertIsNone(engine.claim(db, expected_id="stale", native=native_revisit))
+            request = engine.claim(db, native=native_revisit)
+            self.assertEqual(question in request["prompt"], name != "compact")
+            self.assertEqual(draft in request["prompt"], name != "compact")
+            self.assertIn(finding, request["prompt"])
+            self.assertEqual(hashlib.sha256(request["prompt"].encode()).hexdigest(), request["prompt_sha256"])
+            self.assertEqual(engine.results(db, traces=True)[0]["calls"][-1]["prompt"], request["prompt"])
+            dispatched = db.execute("SELECT detail FROM event WHERE kind='dispatched' AND request=?",
+                                    (request["id"],)).fetchone()[0]
+            self.assertEqual(json.loads(dispatched)["prompt_sha256"], request["prompt_sha256"])
+            if native_owner and native_revisit:
+                self.assertEqual(request["workspace_request_id"], owner["id"])
+                self.assertEqual(request["parent_turn_id"], "prior")
+            if native_revisit:
+                with self.assertRaisesRegex(engine.EpisodeError, "native reservation"):
+                    engine.submit(db, self.receipt(request, "FINAL: 17"))
+                self.assertEqual(engine.get_request(db, request["id"])["state"], "dispatched")
+
+    def test_native_reservation_is_bound_before_any_handle_or_driver_response(self):
+        db = self.run_db(mode="direct")
+        request = engine.claim(db, native=True)
+        with closing(engine.connect(self.base / "run")) as reopened:
+            row = engine.get_request(reopened, request["id"])
+            self.assertEqual(json.loads(row["receipt"]), {"transport": "codex-app-server"})
+            with self.assertRaisesRegex(engine.EpisodeError, "conflicting native transport"):
+                engine.failure(reopened, request["id"], "unconfirmed", uncertain=True,
+                               observation={"transport": "session-hosted"})
+            with self.assertRaisesRegex(engine.EpisodeError, "native reservation"):
+                engine.submit(reopened, self.receipt(request, "An attestation from a different host."))
+            self.assertIsNone(engine.results(reopened)[0]["final_text"])
 
     def test_invalid_input_can_never_put_gold_into_a_request(self):
         with self.assertRaisesRegex(engine.EpisodeError, "keep grading keys separate"):

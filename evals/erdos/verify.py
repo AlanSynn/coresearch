@@ -1,6 +1,7 @@
 """Check a single final Lean source against a frozen FrontierMath Erdős statement."""
 
 import argparse
+import errno
 import json
 import os
 import re
@@ -45,13 +46,8 @@ cd /workspace/leanproject
 /opt/apn/reset-dotlake.sh
 install -d -m 0755 run
 install -m 0644 /opt/core-eval/Challenge.lean /opt/core-eval/Solution.lean /opt/core-eval/config.json run/
-runuser -u comparator -- /usr/bin/python3 /opt/core-eval/runtime.py probe
-touch /opt/core-eval/started
-if runuser -u comparator -- /usr/bin/python3 /opt/core-eval/runtime.py lake env /opt/apn/comparator/bin/comparator run/config.json
-then
-    exit 0
-fi
-exit 10
+chown comparator /opt/core-eval/state
+exec runuser -u comparator -- lake env /usr/bin/python3 /opt/core-eval/runtime.py
 '''
 
 
@@ -63,9 +59,21 @@ def config(decl, claim):
             'permitted_axioms': AXIOMS}
 
 
+def diagnostic(value):
+    data = value.encode('utf-8', 'replace') if isinstance(value, str) else value or b''
+    return data[-2000:].decode('utf-8', 'replace').strip()
+
+
+class DockerFailure(subprocess.CalledProcessError):
+    def __str__(self):
+        return f'docker {self.cmd[1]} exited {self.returncode}: {diagnostic(self.stderr)}'
+
+
 def docker(args, **kwargs):
-    return subprocess.run(['docker', *args], check=True, stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE, **kwargs).stdout.decode().strip()
+    result = subprocess.run(['docker', *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)
+    if result.returncode:
+        raise DockerFailure(result.returncode, result.args, stderr=result.stderr[-2000:])
+    return result.stdout.decode().strip()
 
 
 def preflight():
@@ -113,9 +121,34 @@ def identity(dataset):
                    '{{.ID}}|{{.KernelVersion}}|{{.ServerVersion}}|{{.DefaultRuntime}}'], timeout=20)
     return {'dataset': dataset, 'formal_conjectures': pin, 'image': image['Id'],
             'upstream_revision': cohort.REVISION, 'comparator': COMPARATOR,
+            'controller_sha256': cohort.digest(Path(__file__).read_bytes()),
             'runtime_sha256': cohort.digest(RUNTIME_FILE.read_bytes()),
             'launcher_sha256': cohort.digest(START.encode()),
             'docker_host_sha256': cohort.digest(host.encode())}
+
+
+def outcome(progress, container_state, timed_out):
+    child = None
+    if progress.startswith('exit '):
+        child = int(progress.removeprefix('exit '))
+    elif progress not in ('pending', 'started'):
+        raise ValueError('invalid trusted Comparator progress record')
+    started = progress != 'pending'
+    code = container_state['ExitCode']
+    oom = container_state['OOMKilled']
+    record = {'comparator_started': started, 'comparator_exit': child,
+              'container_exit': code, 'docker_oom_killed': oom}
+    if container_state['Running'] or not started:
+        return {**record, 'status': 'unverified', 'reason': 'no completed verifier launch'}
+    if timed_out:
+        return {**record, 'status': 'comparator_timeout'}
+    if child is not None and child != 0:
+        return {**record, 'status': REJECTED}
+    if child == 0 and code == 0:
+        return {**record, 'status': VERIFIED}
+    if child is None and oom:
+        return {**record, 'status': REJECTED, 'reason': 'Docker recorded OOM during verification'}
+    return {**record, 'status': 'unverified', 'reason': 'no consistent terminal Comparator verdict'}
 
 
 def check(image, challenge, solution, decl, claim):
@@ -131,30 +164,55 @@ def check(image, challenge, solution, decl, claim):
         files.chmod(0o755)
         for path in files.iterdir():
             path.chmod(0o644)
+        (files / 'state').mkdir()
+        (files / 'state' / 'progress').write_text('pending\n', encoding='ascii')
         container = docker(['create', '--pull', 'never', '--network', 'none', '--memory', '32g',
                             '--init', '--log-driver', 'local', '--log-opt', 'max-size=1m',
                             '--log-opt', 'max-file=1', '--entrypoint', '/bin/sh',
                             image, '-c', START], timeout=30)
+        startup_failure = None
         try:
             docker(['cp', str(files), f'{container}:/opt/core-eval'], timeout=60)
-            docker(['start', container], timeout=60)
             try:
-                code = int(docker(['wait', container], timeout=TIMEOUT))
+                docker(['start', container], timeout=60)
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+                startup_failure = {'status': 'unverified', 'stage': 'docker_start',
+                                   'reason': 'Docker did not confirm container startup',
+                                   'docker_start_exit': getattr(exc, 'returncode', None),
+                                   'docker_start_stderr': diagnostic(exc.stderr)}
+                try:
+                    state = json.loads(docker(['inspect', '--format', '{{json .State}}', container], timeout=15))
+                    startup_failure['docker_state'] = {
+                        'status': state.get('Status'), 'error': diagnostic(state.get('Error')),
+                        'exit_code': state.get('ExitCode'), 'running': state.get('Running'),
+                        'oom_killed': state.get('OOMKilled')}
+                except (OSError, ValueError, subprocess.SubprocessError) as inspect_error:
+                    startup_failure['docker_inspect_error'] = diagnostic(str(inspect_error))
+                return startup_failure
+            timed_out = False
+            try:
+                docker(['wait', container], timeout=TIMEOUT)
             except subprocess.TimeoutExpired:
-                docker(['kill', container], timeout=30)
-                started = subprocess.run(['docker', 'cp', f'{container}:/opt/core-eval/started',
-                                          str(Path(tmp) / 'started')], capture_output=True, timeout=15)
-                if started.returncode:
-                    raise RuntimeError('verifier setup timed out before Comparator started')
-                return {'status': 'comparator_timeout', 'container_exit': None}
-            if code not in (0, 10):
+                timed_out = True
+                # The container may have just exited while the client was timing out.
+                subprocess.run(['docker', 'kill', container], capture_output=True, timeout=30)
+                docker(['wait', container], timeout=30)
+            state = json.loads(docker(['inspect', '--format', '{{json .State}}', container], timeout=15))
+            progress = Path(tmp) / 'progress'
+            docker(['cp', f'{container}:/opt/core-eval/state/progress', str(progress)], timeout=15)
+            result = outcome(progress.read_text(encoding='ascii').strip(), state, timed_out)
+            if result['status'] == 'unverified':
                 logs = subprocess.run(['docker', 'logs', '--tail', '15', container],
                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=15)
-                detail = logs.stdout[-1200:].decode('utf-8', 'replace')
-                raise RuntimeError(f'verifier infrastructure exited with status {code}: {detail}')
-            return {'status': VERIFIED if code == 0 else REJECTED, 'container_exit': code}
+                result['detail'] = logs.stdout[-1200:].decode('utf-8', 'replace')
+            return result
         finally:
-            docker(['rm', '-f', container], timeout=30)
+            try:
+                docker(['rm', '-f', container], timeout=30)
+            except (OSError, subprocess.SubprocessError) as cleanup_error:
+                if startup_failure is None:
+                    raise
+                startup_failure['docker_cleanup_error'] = diagnostic(str(cleanup_error))
 
 
 def calibrate(env):
@@ -201,7 +259,14 @@ def verify(args):
     record = {'kind': 'erdos_submission', 'item': row['id'], 'claim': args.claim, 'target': target,
               'sketch_sha256': row['sketch_sha256'], 'permitted_axioms': AXIOMS}
     challenge = cohort.trusted_sketch(row, args.upstream)
-    solution = read_entry(args.submission)
+    try:
+        solution = read_entry(args.submission)
+    except ValueError as exc:
+        return {**record, 'status': 'invalid_submission', 'reason': str(exc)}
+    except OSError as exc:
+        if exc.errno != errno.ELOOP:
+            raise
+        return {**record, 'status': 'invalid_submission', 'reason': 'Spec.lean is a symlink'}
     env = identity(row['dataset'])
     controls = json.loads(args.calibration.read_bytes()) if args.calibration else calibrate(env)
     require_controls(controls, env)

@@ -1,0 +1,152 @@
+{
+  "scope": "Offline CLI and prompt measurements. No model inference.",
+  "base_commit": "9982d2155819101dac930f4052cfbbe51228a20e",
+  "base_tree": "cb07e9ed08f725585cd768a61038aebc76561a45",
+  "fixture": "evals/engineering/peer.py, one catalog page, signed-in fixture, empty token counters",
+  "model_tokens": null,
+  "model_wall_seconds": null,
+  "backend_model_round_trips": null,
+  "native_protocol": {
+    "method": "Seven paired runs with alternating arm order. For each arm initialize a two-item general v1 direct run capped at two reservations, execute core run, then execute core run on the finished ledger. Wall time includes Python CLI startup, local SQLite, the fixture Python processes and shutdown. No model service.",
+    "per_run": {
+      "before": {
+        "two_eligible_items": {
+          "server_starts": 3,
+          "catalog_pages": 3,
+          "account_reads": 3,
+          "funding_reads": 3,
+          "turn_starts": 2,
+          "new_logical_reservations": 2
+        },
+        "finished_run_again": {
+          "server_starts": 1,
+          "catalog_pages": 1,
+          "account_reads": 1,
+          "funding_reads": 1,
+          "turn_starts": 0,
+          "new_logical_reservations": 0
+        }
+      },
+      "after": {
+        "two_eligible_items": {
+          "server_starts": 1,
+          "catalog_pages": 1,
+          "account_reads": 2,
+          "funding_reads": 2,
+          "turn_starts": 2,
+          "new_logical_reservations": 2
+        },
+        "finished_run_again": {
+          "server_starts": 0,
+          "catalog_pages": 0,
+          "account_reads": 0,
+          "funding_reads": 0,
+          "turn_starts": 0,
+          "new_logical_reservations": 0
+        }
+      }
+    },
+    "local_cli_wall_ms_samples": {
+      "two_eligible_items": {
+        "before": [
+          177.73,
+          147.04,
+          137.87,
+          129.72,
+          130.23,
+          153.32,
+          139.03
+        ],
+        "after": [
+          102.52,
+          88.04,
+          94.34,
+          84.2,
+          108.42,
+          103.73,
+          88.15
+        ]
+      },
+      "finished_run_again": {
+        "before": [
+          77.62,
+          70.14,
+          70.25,
+          80.44,
+          72.64,
+          73.05,
+          69.72
+        ],
+        "after": [
+          39.98,
+          37.61,
+          34.79,
+          36.59,
+          35.74,
+          49.02,
+          33.69
+        ]
+      }
+    },
+    "median_local_cli_wall_ms": {
+      "two_eligible_items": {
+        "before": 139.03,
+        "after": 94.34
+      },
+      "finished_run_again": {
+        "before": 72.64,
+        "after": 36.59
+      }
+    }
+  },
+  "ordinary_owner_input": [
+    {
+      "task": "idle-run",
+      "policy": "v1",
+      "raw_bytes": 838,
+      "submitted_prompt_bytes": 1067,
+      "added_bytes": 229,
+      "identical_to_raw": false,
+      "logical_reservations": 1
+    },
+    {
+      "task": "idle-run",
+      "policy": "v3",
+      "raw_bytes": 838,
+      "submitted_prompt_bytes": 838,
+      "added_bytes": 0,
+      "identical_to_raw": true,
+      "logical_reservations": 1
+    },
+    {
+      "task": "resumed-usage",
+      "policy": "v1",
+      "raw_bytes": 861,
+      "submitted_prompt_bytes": 1090,
+      "added_bytes": 229,
+      "identical_to_raw": false,
+      "logical_reservations": 1
+    },
+    {
+      "task": "resumed-usage",
+      "policy": "v3",
+      "raw_bytes": 861,
+      "submitted_prompt_bytes": 861,
+      "added_bytes": 0,
+      "identical_to_raw": true,
+      "logical_reservations": 1
+    }
+  ],
+  "owner_revisit": {
+    "method": "Rendered the same sealed dev-01 owner submission and full v1 driver finding from evals/math/results/20261130/proof-audit. No new solve or review.",
+    "question_bytes": 263,
+    "owner_submission_bytes": 1263,
+    "driver_finding_bytes": 2118,
+    "frozen_v1_prompt_bytes": 4445,
+    "v3_fresh_worker_prompt_bytes": 4348,
+    "v3_same_thread_prompt_bytes": 2321,
+    "avoided_explicit_bytes_vs_v3_fresh": 2027,
+    "retains_full_driver_finding": true,
+    "note": "Native resumed threads also carry provider-managed history. Bytes measure the explicit user message only. Internal context, cache and reasoning tokens were unavailable."
+  }
+}

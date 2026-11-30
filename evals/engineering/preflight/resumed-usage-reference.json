@@ -1,0 +1,223 @@
+{
+  "task": "resumed-usage",
+  "base": "9982d2155819101dac930f4052cfbbe51228a20e",
+  "checked_out_commit": "802313c4f561dabaffe1ef20c9a409d9602dc62b",
+  "base_tree": "cb07e9ed08f725585cd768a61038aebc76561a45",
+  "patch_sha256": "7c07e2e4aa8e3cbdeb3e61e79511348acb6e455ebe058bfc5cbd21189dc37528",
+  "accepted": true,
+  "syntax_errors": [],
+  "hidden": {
+    "decreasing": {
+      "expected": [
+        null,
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "observed": [
+        null,
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "passed": true
+    },
+    "disjoint": {
+      "expected": [
+        null,
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "observed": [
+        null,
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "passed": true
+    },
+    "empty_snapshot": {
+      "expected": [
+        null,
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "observed": [
+        null,
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "passed": true
+    },
+    "fresh": {
+      "expected": [
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "observed": [
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "passed": true
+    },
+    "malformed": {
+      "expected": [
+        null,
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "observed": [
+        null,
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "passed": true
+    },
+    "missing_snapshot": {
+      "expected": [
+        null,
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "observed": [
+        null,
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "passed": true
+    },
+    "partial_overlap": {
+      "expected": [
+        {
+          "inputTokens": 13,
+          "outputTokens": 5,
+          "totalTokens": 18
+        },
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "observed": [
+        {
+          "inputTokens": 13,
+          "outputTokens": 5,
+          "totalTokens": 18
+        },
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "passed": true
+    },
+    "zero_delta": {
+      "expected": [
+        {
+          "totalTokens": 0
+        },
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "observed": [
+        {
+          "totalTokens": 0
+        },
+        {
+          "cachedInputTokens": 41,
+          "inputTokens": 73,
+          "outputTokens": 15,
+          "totalTokens": 88
+        },
+        "FINAL: 7"
+      ],
+      "passed": true
+    }
+  },
+  "hidden_error": null,
+  "regressions": {
+    "passed": true,
+    "tests": 116,
+    "failure": null
+  }
+}

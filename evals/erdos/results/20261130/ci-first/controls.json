@@ -1,0 +1,29 @@
+{
+  "kind": "comparator_controls",
+  "environment": {
+    "dataset": "erdos",
+    "formal_conjectures": "488aade228ec37880b8fec178c173c07d279bb53",
+    "image": "sha256:e42f88438509cb97e7f00cab1da874513f392efeb99b64b3bc361bec038aa9b8",
+    "upstream_revision": "77882c437ca1dfefab3b27fa00f1d29788100311",
+    "comparator": "19e111e2141cf333c7daff0f64c5f24acc91dd2e",
+    "runtime_sha256": "091093a23ff9c808e5d887068bc761f3862cd50d8d34a7592c9904e1cb4d1569",
+    "launcher_sha256": "4b2cdf0707a338a0a28867590b034c84a8d921f6eef68e6b91d97c9a96d9ee5f",
+    "docker_host_sha256": "b58a183319cbf46aa3b39c23509bf114a8add330e6cbafa4fa91a7519f91f329"
+  },
+  "outcomes": {
+    "proof": "unverified"
+  },
+  "checks": {
+    "proof": {
+      "status": "unverified",
+      "reason": "Command '['docker', 'start', 'fe5bd3dd9c27c0e7ed376876c5ec977141b6e25eb26a7b5de8343953f59459d4']' returned non-zero exit status 1.",
+      "sketch_sha256": "31ca7ee3c499ba34972bf2516485bcc97f69a1d61e1720d47e30b1c0b7b19b77",
+      "submission_sha256": "e9e6425cc5d3331f4b2f41c43d9c389de675934469a41900d6ec2d4c575c693d",
+      "claim": "proof",
+      "elapsed_seconds": 0.123
+    }
+  },
+  "status": "unverified",
+  "reason": "verifier calibration did not match every control and runtime identifier",
+  "timestamp_utc": "2026-11-30T19:55:09.455248+00:00"
+}

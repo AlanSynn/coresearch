@@ -29,6 +29,20 @@ It records the transport and requested model, original submissions, call counts,
 and available usage rather than treating simulated tests as live model results.
 This runner has its own explicit commands and does not install host settings.
 
+The next research comparison uses the [full 68-statement FrontierMath Erdős
+cohort](evals/erdos/README.md), pinned to its published source, with independent
+Lean proof verification. [The evaluation protocol](docs/core-next-evaluation.md)
+specifies equal resources for native Astra and core, separate evidence-adoption
+diagnostics, and ordinary engineering checks. Missing verification or model
+access is reported as missing coverage, never a successful solve. The earlier
+public math trials are development evidence, not a score on this cohort.
+
+The [ordinary coding pilot](evals/engineering/results/20261130/README.md) records
+four actual Astra attempts on two frozen regressions. The paired tasks passed
+the same hidden checks with no extra core reviewer calls. Their small sample
+does not establish a general quality or cost advantage. Separate offline
+measurements track process starts and exact prompt bytes.
+
 ## Install the shared instructions
 
 ```bash

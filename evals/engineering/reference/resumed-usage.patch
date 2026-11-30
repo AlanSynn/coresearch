@@ -1,0 +1,31 @@
+--- a/core/codex.py
++++ b/core/codex.py
+@@ -258,14 +258,14 @@
+     raise CodexError("no_final_answer")
+ 
+ 
+-def _usage_delta(total, baseline):
+-    if not isinstance(total, dict) or not isinstance(baseline, dict):
++def _usage_delta(total, baseline, *, fresh):
++    if not isinstance(total, dict) or (not fresh and not isinstance(baseline, dict)):
+         return None
+     delta = {}
+     for key in _USAGE_FIELDS:
+-        if key in total:
+-            previous = baseline.get(key, 0)
+-            if type(total[key]) is not int or type(previous) is not int or total[key] < previous:
++        if key in total and (fresh or key in baseline):
++            previous = 0 if fresh else baseline[key]
++            if type(total[key]) is not int or type(previous) is not int or not 0 <= previous <= total[key]:
+                 return None
+             delta[key] = total[key] - previous
+     return delta or None
+@@ -368,7 +368,7 @@
+                 "model": model, "effort": effort, "transport": TRANSPORT,
+                 "route_evidence": "thread_configuration_and_unbroken_turn_stream",
+                 "thread_id": thread_id, "turn_id": turn_id, "thread_usage_total": usage_total,
+-                "usage": _usage_delta(usage_total, request.get("thread_usage_total") if resume else {}),
++                "usage": _usage_delta(usage_total, request.get("thread_usage_total"), fresh=not resume),
+                 "usage_source": "last_reported_cumulative_thread_counts",
+                 "wall_seconds": time.monotonic() - started}
+ 

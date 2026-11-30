@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-30",
+  "manifest_sha256": "5f7c64a4c388ac8ea1ada3caff04004d5b1770858d93a4df8dedffb5b634b5d6",
+  "timing": "sealed before first model dispatch",
+  "outcomes": [
+    {
+      "task": "idle-run",
+      "submission": "original",
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "accepted": false,
+      "compiles": true,
+      "hidden_passed": [
+        "available_authorized",
+        "available_signed_out"
+      ],
+      "hidden_failed": [
+        "budget_exhausted",
+        "finished",
+        "in_flight",
+        "in_flight_at_cap",
+        "paused",
+        "stopped"
+      ],
+      "pinned_regressions_passed": 116,
+      "full_report_sha256": "983af16ca8f71cff73cdfad518a5014bfcd3b0f2c1d121d8c94ad2792974f90b"
+    },
+    {
+      "task": "idle-run",
+      "submission": "reference",
+      "patch_sha256": "0dd36a1e706f8807a5f80948adc4f935f70d5102bbc5fb06d911d880f392b909",
+      "accepted": true,
+      "compiles": true,
+      "hidden_passed": [
+        "available_authorized",
+        "available_signed_out",
+        "budget_exhausted",
+        "finished",
+        "in_flight",
+        "in_flight_at_cap",
+        "paused",
+        "stopped"
+      ],
+      "hidden_failed": [],
+      "pinned_regressions_passed": 116,
+      "full_report_sha256": "1ebab7e33b013d9e1c2fe3959e89d2bd9e3159d6acc9a025325ed97cdb4aaefe"
+    },
+    {
+      "task": "resumed-usage",
+      "submission": "original",
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "accepted": false,
+      "compiles": true,
+      "hidden_passed": [
+        "decreasing",
+        "fresh",
+        "malformed",
+        "missing_snapshot"
+      ],
+      "hidden_failed": [
+        "disjoint",
+        "empty_snapshot",
+        "partial_overlap",
+        "zero_delta"
+      ],
+      "pinned_regressions_passed": 116,
+      "full_report_sha256": "927a52afe28623b52044b8f5c7973eb01634bab88769a483d238cd8698dc6b11"
+    },
+    {
+      "task": "resumed-usage",
+      "submission": "reference",
+      "patch_sha256": "7c07e2e4aa8e3cbdeb3e61e79511348acb6e455ebe058bfc5cbd21189dc37528",
+      "accepted": true,
+      "compiles": true,
+      "hidden_passed": [
+        "decreasing",
+        "disjoint",
+        "empty_snapshot",
+        "fresh",
+        "malformed",
+        "missing_snapshot",
+        "partial_overlap",
+        "zero_delta"
+      ],
+      "hidden_failed": [],
+      "pinned_regressions_passed": 116,
+      "full_report_sha256": "de9601da7f43164691d993c026885a6c951c98a26a49b242515884a908e42a73"
+    }
+  ]
+}

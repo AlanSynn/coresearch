@@ -1,0 +1,3 @@
+Fixed resumed-turn receipts to charge only token counters measured in both snapshots. Valid deltas, including zero, are retained. Usage is `null` when no counters overlap or any shared counter is invalid or decreases. Fresh threads still count from zero, and each receipt keeps the full cumulative snapshot for the next resume.
+
+All 10 native transport tests passed. All 119 repository tests passed with `GIT_CEILING_DIRECTORIES="$PWD"` to isolate temporary Git fixtures created inside the checkout. `git diff --check` passed.

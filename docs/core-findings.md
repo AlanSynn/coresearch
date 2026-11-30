@@ -29,4 +29,23 @@ Both branches kept 45. The v1 reviewer independently checked the finite range us
 2. **Represent the answer and its evidential status separately.** Today's engine stores the owner text, final line and execution decision. A future proof-sensitive episode should be able to preserve a numerical candidate, the domain actually verified, and the outstanding step. An extremum may have a construction but no matching upper bound. Finite enumeration may establish a finite prefix but leave the universal statement open. A machine-checked certificate, a model's review, and an unresolved lemma should remain distinguishable.
 3. **Give a challenged problem statement a separate disposition.** A claim that a premise or definition is inconsistent should point to the served text and a counterexample or argument. Preserve the original benchmark score and record any later adjudication alongside it. Extracting an integer from anywhere in Sol's Artin discussion would silently substitute its answer to a different question.
 4. **Return consequential new evidence to the owner.** The v2 reviewer supplied an entire tail argument under `ACCEPT`, which scheduled no continuation. A future decision should carry a separate indication that the evidence supporting the claim has materially changed. Keep the reviewer artifact intact. When that evidence would promote a finite observation to a universal claim, route it to the owner or a suitable verifier before updating the claim. Routine confirmations can still close in one call. Independently sampled development audits can expose omissions that an owner never flags.
-5. **Evaluate repairs on cases with independent verification.** Use withheld or newly generated cases with validated answers and, where feasible, checkable witnesses or proofs. Include known-good and materially incomplete arguments. Measure valid repairs, spurious revisions, evidence gained, and resource use. When evaluating the benefit of another model call, include an independent native self-check using a comparable allowance. The changes in this section are recommendations for a subsequent iteration.
+5. **Evaluate repairs on cases with independent verification.** Use withheld or newly generated cases with validated answers and, where feasible, checkable witnesses or proofs. Include known-good and materially incomplete arguments. Measure valid repairs, spurious revisions, evidence gained, and resource use. When evaluating the benefit of another model call, include an independent native self-check using a comparable allowance. These recommendations were made after the first math trials; they are not retrospective changes to their protocol or scores.
+
+## Subsequent iteration
+
+The opt-in `v3` policy addresses the observed evidence-adoption defect using the
+existing two driver actions. `ACCEPT` means that the existing owner submission is
+sufficient. A material new justification, including a proof of a previously open
+tail when the numerical answer stays the same, calls for `PROBE` and an owner
+continuation. A requested investigation that reaches the per-item limit remains
+unresolved. This is an implemented routing change, not evidence of improved
+mathematical accuracy. The original `v1` and `v2` prompts and archived outcomes
+remain the historical record.
+
+The [next evaluation protocol](core-next-evaluation.md) fixes the 68-statement
+FrontierMath Erdős cohort, requires independently checked proofs or disproofs,
+and compares consultation against a strong owner's continued work under the same
+total allowance. It also separates ordinary coding overhead and interrupted-run
+recovery from mathematical success. The [Erdős integration](../evals/erdos/README.md)
+records source identity, readiness and verifier controls. None of the 136 planned
+solver attempts has run. Their resolution rates remain unmeasured.

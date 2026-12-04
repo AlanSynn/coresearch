@@ -1,0 +1,3 @@
+Resumed receipts now report deltas only for token counters present in both snapshots. They retain zero deltas, omit newly appearing counters, and report `null` when no counters overlap or a comparable count is invalid or decreases. Fresh threads still count from zero. Each receipt preserves the full cumulative snapshot for the next resume.
+
+The regression tests reproduced the overcharge before the fix. All 119 local tests passed after the fix with Git discovery isolated for temporary test directories. `git diff --check` passed.

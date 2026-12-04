@@ -1,5 +1,20 @@
 # Architecture and migration
 
+## Experimental `core` runner (2026-11-30)
+
+The user requested an executable research harness and a live comparison against
+native GPT-6.2 Astra on difficult mathematics, with GPT-6.2 Sol available as a
+driver. The opt-in `core/` package develops that path separately from the installed
+research skill and global host instructions. Its ownership, evidence, persistence,
+and transport contracts are documented in [core](core.md); its experimental
+protocol and results belong to [the math evaluation](../evals/math/README.md).
+
+The installed skill still uses its host's native lifecycle. `python -m core` is a
+separate explicit entry point. Existing installation behavior, host-policy model
+grants, and global settings are preserved. Model requests made through the current
+ChatGPT host are identified as session-hosted experiments; a signed-out local
+Codex adapter is not evidence of authenticated standalone inference.
+
 ## Version 3: one source for the agents' standing instructions (2026-11-18)
 
 **Context.** The same user works through Claude Code, Codex, pi and opencode. Their global instruction files had

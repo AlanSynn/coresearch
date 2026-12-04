@@ -1,0 +1,83 @@
+diff --git a/core/codex.py b/core/codex.py
+index 92b1292..dd94426 100644
+--- a/core/codex.py
++++ b/core/codex.py
+@@ -263,8 +263,8 @@ def _usage_delta(total, baseline):
+         return None
+     delta = {}
+     for key in _USAGE_FIELDS:
+-        if key in total:
+-            previous = baseline.get(key, 0)
++        if key in total and key in baseline:
++            previous = baseline[key]
+             if type(total[key]) is not int or type(previous) is not int or total[key] < previous:
+                 return None
+             delta[key] = total[key] - previous
+@@ -289,8 +289,8 @@ def run_request(request: dict, *, workspace: Path, on_started: Callable[[dict],
+ 
+     The native thread response attests configuration. The uninterrupted event
+     stream detects server-reported reroutes. Neither is independent model telemetry.
+-    Usage is the change in thread totals. Resumes need the saved previous
+-    thread_usage_total to attribute usage to this turn; otherwise usage is None.
++    Usage is the change in thread totals. On resume, only counters present in
++    both the saved thread_usage_total and the current snapshot can be attributed.
+     """
+     started = time.monotonic()
+     end = _deadline(timeout)
+@@ -364,11 +364,12 @@ def run_request(request: dict, *, workspace: Path, on_started: Callable[[dict],
+             if not finished:
+                 _interrupt(rpc, thread_id, turn_id)
+             raise
++        baseline = request.get("thread_usage_total") if resume else dict.fromkeys(_USAGE_FIELDS, 0)
+         return {"request_id": request_id, "text": _collect_final(list(items.values())),
+                 "model": model, "effort": effort, "transport": TRANSPORT,
+                 "route_evidence": "thread_configuration_and_unbroken_turn_stream",
+                 "thread_id": thread_id, "turn_id": turn_id, "thread_usage_total": usage_total,
+-                "usage": _usage_delta(usage_total, request.get("thread_usage_total") if resume else {}),
++                "usage": _usage_delta(usage_total, baseline),
+                 "usage_source": "last_reported_cumulative_thread_counts",
+                 "wall_seconds": time.monotonic() - started}
+ 
+diff --git a/tests/test_core_codex.py b/tests/test_core_codex.py
+index 2060aa4..0df25aa 100644
+--- a/tests/test_core_codex.py
++++ b/tests/test_core_codex.py
+@@ -127,7 +127,7 @@ class CodexTransportTests(unittest.TestCase):
+         self.assertTrue(info["ready"])
+         self.assertNotIn("private@example.com", json.dumps(info))
+         self.assertEqual(result["text"], "The proof.")
+-        self.assertEqual(result["usage"]["totalTokens"], 50)
++        self.assertEqual(result["usage"], {"inputTokens": 30, "outputTokens": 20, "totalTokens": 50})
+         self.assertEqual(result["model"], self.request["model"])
+         self.assertEqual(result["effort"], "max")
+         self.assertTrue(result["route_evidence"])
+@@ -143,6 +143,29 @@ class CodexTransportTests(unittest.TestCase):
+         self.assertEqual(res["usage"]["totalTokens"], 20)
+         self.assertIn("thread/resume", self.methods())
+ 
++    def test_resume_attributes_only_counters_present_in_both_snapshots(self):
++        self.request.update(thread_id="th", thread_usage_total={
++            "inputTokens": 30, "cachedInputTokens": 5, "totalTokens": 40,
++        })
++        with self.fake("normal"):
++            result = self.call()
++        self.assertEqual(result["usage"], {"inputTokens": 0, "totalTokens": 10})
++        self.assertEqual(result["thread_usage_total"], {"inputTokens": 30, "outputTokens": 20, "totalTokens": 50})
++
++    def test_resume_with_no_comparable_counters_reports_unknown_usage(self):
++        self.request["thread_id"] = "th"
++        for baseline in ({}, {"cachedInputTokens": 5}):
++            with self.subTest(baseline=baseline), self.fake("normal"):
++                self.request["thread_usage_total"] = baseline
++                self.assertIsNone(self.call()["usage"])
++
++    def test_resume_with_an_invalid_or_decreasing_counter_reports_unknown_usage(self):
++        self.request["thread_id"] = "th"
++        for previous in (True, 21):
++            with self.subTest(previous=previous), self.fake("normal"):
++                self.request["thread_usage_total"] = {"inputTokens": 20, "outputTokens": previous}
++                self.assertIsNone(self.call()["usage"])
++
+     def test_reroute_timeout_and_cancellation_interrupt_the_exact_turn(self):
+         for mode, reason in (("rerouted", "model_rerouted"), ("wait", "timeout"), ("wait", "cancelled")):
+             with self.subTest(reason=reason), self.fake(mode):

@@ -1,0 +1,20 @@
+{
+  "logical_host_requests": 3,
+  "original_source_calls_counted_again": 0,
+  "backend_model_round_trips": null,
+  "usage": null,
+  "sum_call_wall_seconds": 1860.6762552261353,
+  "calls_above_soft_540_seconds": 1,
+  "seal_only_followups_after_interruption": 1,
+  "timing_note": "Preparation through final answer artifact; includes observed pending_init delay and seal-only resumption for v1 continuation, not compute-matched",
+  "branches": {
+    "v1": {
+      "calls": 2,
+      "sum_call_wall_seconds": 1328.235195159912
+    },
+    "v2": {
+      "calls": 1,
+      "sum_call_wall_seconds": 532.4410600662231
+    }
+  }
+}

@@ -1,0 +1,3 @@
+`python -m core run RUN` now returns the usual JSON summary and exit code when no request can be dispatched, without starting Codex or consuming a call. When work is available, the CLI checks the account and funding before reserving it, then rechecks eligibility inside the reservation transaction.
+
+All 118 tests passed offline. New regression tests cover finished, paused, stopped, in-flight, budget-exhausted, failed, and blocked runs. A simulated Codex server also verified that rejected account and funding checks leave the request available for a subsequent successful run.

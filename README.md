@@ -1,15 +1,47 @@
 # Coresearch
 
 A research harness and the single source of the user's standing agent instructions.
-The lead model (Astra in Codex; Fable or Opus in Claude Code) frames the problem,
+In the installed research skill, the lead model (Astra in Codex; Fable or Opus in Claude Code) frames the problem,
 chooses the strategy, synthesizes worker results, and verifies the deliverable.
 Native agents and GLM handle bounded work when that helps. Coresearch does not run
-a second agent framework.
+a second agent framework as part of skill installation.
 
 It holds the shared working agreement for every agent host in [`host/`](host/core.md),
 four skills in [`skills/`](skills/), the [best practices](docs/agent-practices.md)
 behind them, and an [evaluation](evals/host-policy/README.md) that compares
 instruction changes on live agents before they are installed.
+
+## Experimental `core` runner
+
+The opt-in [`core` runner](docs/core.md) records research questions, owner decisions,
+targeted checks, and resumable model requests. It supports native Codex App Server
+and an explicit host-session mailbox transport. A strong owner can finish directly
+or ask a driver to investigate a consequential uncertainty; the owner retains the
+final scientific decision.
+
+```bash
+python3 -m core --help
+```
+
+The [math evaluation](evals/math/README.md) compares direct Astra and Sol runs with
+research episodes on frozen, answer-blinded research-level mathematics problems.
+It records the transport and requested model, original submissions, call counts,
+and available usage rather than treating simulated tests as live model results.
+This runner has its own explicit commands and does not install host settings.
+
+The next research comparison uses the [full 68-statement FrontierMath Erdős
+cohort](evals/erdos/README.md), pinned to its published source, with independent
+Lean proof verification. [The evaluation protocol](docs/core-next-evaluation.md)
+specifies equal resources for native Astra and core, separate evidence-adoption
+diagnostics, and ordinary engineering checks. Missing verification or model
+access is reported as missing coverage, never a successful solve. The earlier
+public math trials are development evidence, not a score on this cohort.
+
+The [ordinary coding pilot](evals/engineering/results/20261130/README.md) records
+four actual Astra attempts on two frozen regressions. The paired tasks passed
+the same hidden checks with no extra core reviewer calls. Their small sample
+does not establish a general quality or cost advantage. Separate offline
+measurements track process starts and exact prompt bytes.
 
 ## Install the shared instructions
 

@@ -1,0 +1,15 @@
+{
+  "workflow_run_id": 46502559397,
+  "job_id": 142144168301,
+  "artifact_id": 15419343221,
+  "commit": "205a928d9249d9855f7db08ca944656046f41856",
+  "workflow_url": "https://github.com/AlanSynn/coresearch/actions/runs/46502559397",
+  "artifact_sha256": "fb074402ca9a364b03be505830d51bbd89424b01920bc68e2aa2c2e0240e6f2f",
+  "outcome": "unverified",
+  "benchmark_attempts": 0,
+  "notes": [
+    "Pinned verifier image built successfully.",
+    "Docker local log compression is incompatible with the configured one-file limit.",
+    "No Comparator control began. This infrastructure failure supplies no benchmark score."
+  ]
+}

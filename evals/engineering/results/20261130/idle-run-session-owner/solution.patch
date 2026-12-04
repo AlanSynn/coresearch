@@ -1,0 +1,140 @@
+diff --git a/core/__main__.py b/core/__main__.py
+index 0b76a70..3d11e5c 100644
+--- a/core/__main__.py
++++ b/core/__main__.py
+@@ -65,6 +65,14 @@ def parser():
+ 
+ 
+ def run_native(db, directory, timeout):
++    if engine.next_dispatchable(db) is not None:
++        _dispatch_native(db, directory, timeout)
++    summary = engine.status(db)
++    emit(summary)
++    return 1 if summary["state"] in {"blocked", "budget_exhausted", "failed", "finished_with_failures"} else 0
++
++
++def _dispatch_native(db, directory, timeout):
+     from . import codex
+     # Inspect the account before reserving a live attempt. A catalog entry is not
+     # proof of a signed-in, included-usage route.
+@@ -104,9 +112,6 @@ def run_native(db, directory, timeout):
+                 break
+             continue
+         engine.submit(db, response)
+-    summary = engine.status(db)
+-    emit(summary)
+-    return 1 if summary["state"] in {"blocked", "budget_exhausted", "failed", "finished_with_failures"} else 0
+ 
+ 
+ def main(argv=None):
+diff --git a/core/engine.py b/core/engine.py
+index 33a8a1c..db21561 100644
+--- a/core/engine.py
++++ b/core/engine.py
+@@ -141,20 +141,25 @@ def envelope(row):
+             "prompt_sha256": row["digest"], "dispatched_at": row["dispatched"]}
+ 
+ 
++def next_dispatchable(db, *, item=None, role=None):
++    """Inspect the next eligible request without reserving a call."""
++    run = db.execute("SELECT * FROM run").fetchone()
++    if run["state"] != "active":
++        return None
++    cfg = json.loads(run["config"])
++    if cfg["max_calls"] is not None:
++        used = db.execute("SELECT count(*) FROM request WHERE dispatched IS NOT NULL").fetchone()[0]
++        if used >= cfg["max_calls"]:
++            return None
++    return db.execute("""SELECT r.* FROM request r JOIN item i ON i.id=r.item
++                         WHERE r.state='ready' AND i.state='active'
++                           AND (? IS NULL OR r.item=?) AND (? IS NULL OR r.role=?)
++                         ORDER BY i.position,r.seq LIMIT 1""", (item, item, role, role)).fetchone()
++
++
+ def claim(db, *, item=None, role=None):
+     with write(db):
+-        run = db.execute("SELECT * FROM run").fetchone()
+-        if run["state"] != "active":
+-            return None
+-        cfg = json.loads(run["config"])
+-        if cfg["max_calls"] is not None:
+-            used = db.execute("SELECT count(*) FROM request WHERE dispatched IS NOT NULL").fetchone()[0]
+-            if used >= cfg["max_calls"]:
+-                return None
+-        row = db.execute("""SELECT r.* FROM request r JOIN item i ON i.id=r.item
+-                            WHERE r.state='ready' AND i.state='active'
+-                              AND (? IS NULL OR r.item=?) AND (? IS NULL OR r.role=?)
+-                            ORDER BY i.position,r.seq LIMIT 1""", (item, item, role, role)).fetchone()
++        row = next_dispatchable(db, item=item, role=role)
+         if row is None:
+             return None
+         db.execute("UPDATE request SET state='dispatched',dispatched=? WHERE id=?", (now(), row["id"]))
+diff --git a/tests/test_core.py b/tests/test_core.py
+index 7b6f2da..634f69b 100644
+--- a/tests/test_core.py
++++ b/tests/test_core.py
+@@ -1,11 +1,15 @@
+ """Research transitions, cost boundaries and session-hosted receipts without live accounts."""
++import io
++import json
+ import tempfile
+ import unittest
+ from concurrent.futures import ThreadPoolExecutor
+-from contextlib import closing
++from contextlib import closing, redirect_stderr, redirect_stdout
+ from pathlib import Path
++from unittest.mock import patch
+ 
+ from core import engine, prompts
++from core.__main__ import main
+ 
+ 
+ class CoreTests(unittest.TestCase):
+@@ -122,6 +126,47 @@ class CoreTests(unittest.TestCase):
+         self.assertEqual(record["initial_answer"], "1")
+         self.assertIsNone(record["answer"])
+ 
++    def test_idle_native_run_reports_status_without_starting_a_process(self):
++        def check(db, name, state, exit_code):
++            with self.subTest(run=name, state=state):
++                summary = engine.status(db)
++                self.assertEqual(summary["state"], state)
++                output = io.StringIO()
++                with patch("core.codex.subprocess.Popen", side_effect=AssertionError("unexpected Codex process")), \
++                        redirect_stdout(output):
++                    self.assertEqual(main(["run", str(self.base / name)]), exit_code)
++                self.assertEqual(json.loads(output.getvalue()), summary)
++                self.assertEqual(engine.status(db), summary)
++
++        db = self.run_db("one")
++        engine.control(db, "pause")
++        check(db, "one", "paused", 0)
++        engine.control(db, "resume")
++        request = engine.claim(db)
++        check(db, "one", "active", 0)
++        engine.submit(db, self.receipt(request, "FINAL: 1"))
++        check(db, "one", "finished", 0)
++
++        db = self.run_db("stopped")
++        engine.control(db, "stop")
++        check(db, "stopped", "stopped", 0)
++
++        db = self.run_db("limited", max_calls=1, questions=[{"id": "a", "question": "A?"},
++                                                           {"id": "b", "question": "B?"}])
++        request = engine.claim(db)
++        check(db, "limited", "active", 0)
++        engine.submit(db, self.receipt(request, "FINAL: 1"))
++        check(db, "limited", "budget_exhausted", 1)
++
++    def test_unavailable_native_route_leaves_ready_work_unreserved(self):
++        db = self.run_db()
++        summary = engine.status(db)
++        with patch("core.codex.probe", return_value={"ready": False, "reason": "subscription_auth_required"}), \
++                redirect_stderr(io.StringIO()) as errors:
++            self.assertEqual(main(["run", str(self.base / "run")]), 2)
++        self.assertIn("subscription_auth_required", errors.getvalue())
++        self.assertEqual(engine.status(db), summary)
++
+     def test_invalid_input_can_never_put_gold_into_a_request(self):
+         with self.assertRaisesRegex(engine.EpisodeError, "keep grading keys separate"):
+             self.run_db(questions=[{"id": "a", "question": "Q", "answer": "42"}])

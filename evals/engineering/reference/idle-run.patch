@@ -1,0 +1,69 @@
+--- a/core/engine.py
++++ b/core/engine.py
+@@ -141,20 +141,25 @@
+             "prompt_sha256": row["digest"], "dispatched_at": row["dispatched"]}
+ 
+ 
++def next_ready(db, *, item=None, role=None):
++    run = db.execute("SELECT * FROM run").fetchone()
++    if run["state"] != "active":
++        return None
++    cfg = json.loads(run["config"])
++    if cfg["max_calls"] is not None:
++        used = db.execute("SELECT count(*) FROM request WHERE dispatched IS NOT NULL").fetchone()[0]
++        if used >= cfg["max_calls"]:
++            return None
++    row = db.execute("""SELECT r.* FROM request r JOIN item i ON i.id=r.item
++                        WHERE r.state='ready' AND i.state='active'
++                          AND (? IS NULL OR r.item=?) AND (? IS NULL OR r.role=?)
++                        ORDER BY i.position,r.seq LIMIT 1""", (item, item, role, role)).fetchone()
++    return row
++
++
+ def claim(db, *, item=None, role=None):
+     with write(db):
+-        run = db.execute("SELECT * FROM run").fetchone()
+-        if run["state"] != "active":
+-            return None
+-        cfg = json.loads(run["config"])
+-        if cfg["max_calls"] is not None:
+-            used = db.execute("SELECT count(*) FROM request WHERE dispatched IS NOT NULL").fetchone()[0]
+-            if used >= cfg["max_calls"]:
+-                return None
+-        row = db.execute("""SELECT r.* FROM request r JOIN item i ON i.id=r.item
+-                            WHERE r.state='ready' AND i.state='active'
+-                              AND (? IS NULL OR r.item=?) AND (? IS NULL OR r.role=?)
+-                            ORDER BY i.position,r.seq LIMIT 1""", (item, item, role, role)).fetchone()
++        row = next_ready(db, item=item, role=role)
+         if row is None:
+             return None
+         db.execute("UPDATE request SET state='dispatched',dispatched=? WHERE id=?", (now(), row["id"]))
+--- a/core/__main__.py
++++ b/core/__main__.py
+@@ -64,7 +64,15 @@
+     return p
+ 
+ 
++def report_run(db):
++    summary = engine.status(db)
++    emit(summary)
++    return 1 if summary["state"] in {"blocked", "budget_exhausted", "failed", "finished_with_failures"} else 0
++
++
+ def run_native(db, directory, timeout):
++    if engine.next_ready(db) is None:
++        return report_run(db)
+     from . import codex
+     # Inspect the account before reserving a live attempt. A catalog entry is not
+     # proof of a signed-in, included-usage route.
+@@ -104,9 +112,7 @@
+                 break
+             continue
+         engine.submit(db, response)
+-    summary = engine.status(db)
+-    emit(summary)
+-    return 1 if summary["state"] in {"blocked", "budget_exhausted", "failed", "finished_with_failures"} else 0
++    return report_run(db)
+ 
+ 
+ def main(argv=None):

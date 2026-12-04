@@ -1,0 +1,861 @@
+{
+  "source": "https://epoch.ai/frontiermath/tiers-1-4/benchmark-problems",
+  "archive_sha256": "98fa81438b3494d26099e20372f11a64abfe877a6d15dde36339a15e7a67c6c5",
+  "metric": "exact final mathematical answer; proof quality is a separate assessment",
+  "groups": {
+    "all": {
+      "arms": {
+        "sol": {
+          "planned": 5,
+          "scored": 5,
+          "counts": {
+            "correct": 4,
+            "malformed_final": 1
+          },
+          "correct_over_planned": [
+            4,
+            5
+          ],
+          "accuracy_on_scored": 0.8,
+          "wilson95_on_scored": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "items": {
+            "frontier-01": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 331.4553656578064,
+              "usage": null
+            },
+            "frontier-02": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 378.03075313568115,
+              "usage": null
+            },
+            "frontier-03": {
+              "outcome": "malformed_final",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 313.51141381263733,
+              "usage": null
+            },
+            "frontier-04": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 289.3709669113159,
+              "usage": null
+            },
+            "frontier-05": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 68.94760036468506,
+              "usage": null
+            }
+          }
+        },
+        "native": {
+          "planned": 5,
+          "scored": 5,
+          "counts": {
+            "correct": 4,
+            "malformed_final": 1
+          },
+          "correct_over_planned": [
+            4,
+            5
+          ],
+          "accuracy_on_scored": 0.8,
+          "wilson95_on_scored": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "items": {
+            "frontier-01": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 233.81217193603516,
+              "usage": null
+            },
+            "frontier-02": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 349.36906909942627,
+              "usage": null
+            },
+            "frontier-03": {
+              "outcome": "malformed_final",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 58.91365027427673,
+              "usage": null
+            },
+            "frontier-04": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 281.9591853618622,
+              "usage": null
+            },
+            "frontier-05": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 112.40912866592407,
+              "usage": null
+            }
+          }
+        },
+        "core": {
+          "planned": 5,
+          "scored": 5,
+          "counts": {
+            "correct": 4,
+            "malformed_final": 1
+          },
+          "correct_over_planned": [
+            4,
+            5
+          ],
+          "accuracy_on_scored": 0.8,
+          "wilson95_on_scored": [
+            0.37553462976252533,
+            0.9637758913675698
+          ],
+          "items": {
+            "frontier-01": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 261.7460708618164,
+              "usage": null
+            },
+            "frontier-02": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 355.66143131256104,
+              "usage": null
+            },
+            "frontier-03": {
+              "outcome": "malformed_final",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 52.8445565700531,
+              "usage": null
+            },
+            "frontier-04": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 301.3079504966736,
+              "usage": null
+            },
+            "frontier-05": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 66.29471683502197,
+              "usage": null
+            }
+          }
+        },
+        "commitment_v1": {
+          "planned": 5,
+          "scored": 2,
+          "counts": {
+            "unattempted": 3,
+            "correct": 2
+          },
+          "correct_over_planned": [
+            2,
+            5
+          ],
+          "accuracy_on_scored": 1.0,
+          "wilson95_on_scored": [
+            0.34238022750665303,
+            1.0
+          ],
+          "items": {
+            "frontier-01": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            },
+            "frontier-02": {
+              "outcome": "correct",
+              "calls": 2,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1,
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 2,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 508.254860162735,
+              "usage": null
+            },
+            "frontier-03": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            },
+            "frontier-04": {
+              "outcome": "correct",
+              "calls": 2,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1,
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 2,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 412.25474667549133,
+              "usage": null
+            },
+            "frontier-05": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            }
+          }
+        },
+        "commitment_v2": {
+          "planned": 5,
+          "scored": 2,
+          "counts": {
+            "unattempted": 3,
+            "correct": 2
+          },
+          "correct_over_planned": [
+            2,
+            5
+          ],
+          "accuracy_on_scored": 1.0,
+          "wilson95_on_scored": [
+            0.34238022750665303,
+            1.0
+          ],
+          "items": {
+            "frontier-01": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            },
+            "frontier-02": {
+              "outcome": "correct",
+              "calls": 2,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1,
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 2,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 630.9462938308716,
+              "usage": null
+            },
+            "frontier-03": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            },
+            "frontier-04": {
+              "outcome": "correct",
+              "calls": 2,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1,
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 2,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 557.6944167613983,
+              "usage": null
+            },
+            "frontier-05": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            }
+          }
+        }
+      },
+      "paired": {
+        "first": "native",
+        "second": "core",
+        "both_correct": 4,
+        "first_only": 0,
+        "second_only": 0,
+        "neither": 1,
+        "unpaired": 0,
+        "paired_n": 5,
+        "second_minus_first": 0.0,
+        "exact_mcnemar_two_sided_p": 1.0
+      }
+    },
+    "tier_3": {
+      "arms": {
+        "sol": {
+          "planned": 3,
+          "scored": 3,
+          "counts": {
+            "correct": 2,
+            "malformed_final": 1
+          },
+          "correct_over_planned": [
+            2,
+            3
+          ],
+          "accuracy_on_scored": 0.6666666666666666,
+          "wilson95_on_scored": [
+            0.2076596008020477,
+            0.9385080552796037
+          ],
+          "items": {
+            "frontier-01": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 331.4553656578064,
+              "usage": null
+            },
+            "frontier-03": {
+              "outcome": "malformed_final",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 313.51141381263733,
+              "usage": null
+            },
+            "frontier-05": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 68.94760036468506,
+              "usage": null
+            }
+          }
+        },
+        "native": {
+          "planned": 3,
+          "scored": 3,
+          "counts": {
+            "correct": 2,
+            "malformed_final": 1
+          },
+          "correct_over_planned": [
+            2,
+            3
+          ],
+          "accuracy_on_scored": 0.6666666666666666,
+          "wilson95_on_scored": [
+            0.2076596008020477,
+            0.9385080552796037
+          ],
+          "items": {
+            "frontier-01": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 233.81217193603516,
+              "usage": null
+            },
+            "frontier-03": {
+              "outcome": "malformed_final",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 58.91365027427673,
+              "usage": null
+            },
+            "frontier-05": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 112.40912866592407,
+              "usage": null
+            }
+          }
+        },
+        "core": {
+          "planned": 3,
+          "scored": 3,
+          "counts": {
+            "correct": 2,
+            "malformed_final": 1
+          },
+          "correct_over_planned": [
+            2,
+            3
+          ],
+          "accuracy_on_scored": 0.6666666666666666,
+          "wilson95_on_scored": [
+            0.2076596008020477,
+            0.9385080552796037
+          ],
+          "items": {
+            "frontier-01": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 261.7460708618164,
+              "usage": null
+            },
+            "frontier-03": {
+              "outcome": "malformed_final",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 52.8445565700531,
+              "usage": null
+            },
+            "frontier-05": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 66.29471683502197,
+              "usage": null
+            }
+          }
+        },
+        "commitment_v1": {
+          "planned": 3,
+          "scored": 0,
+          "counts": {
+            "unattempted": 3
+          },
+          "correct_over_planned": [
+            0,
+            3
+          ],
+          "accuracy_on_scored": null,
+          "wilson95_on_scored": null,
+          "items": {
+            "frontier-01": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            },
+            "frontier-03": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            },
+            "frontier-05": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            }
+          }
+        },
+        "commitment_v2": {
+          "planned": 3,
+          "scored": 0,
+          "counts": {
+            "unattempted": 3
+          },
+          "correct_over_planned": [
+            0,
+            3
+          ],
+          "accuracy_on_scored": null,
+          "wilson95_on_scored": null,
+          "items": {
+            "frontier-01": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            },
+            "frontier-03": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            },
+            "frontier-05": {
+              "outcome": "unattempted",
+              "calls": 0,
+              "calls_by_model": {},
+              "calls_with_wall": 0,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": null,
+              "usage": null
+            }
+          }
+        }
+      },
+      "paired": {
+        "first": "native",
+        "second": "core",
+        "both_correct": 2,
+        "first_only": 0,
+        "second_only": 0,
+        "neither": 1,
+        "unpaired": 0,
+        "paired_n": 3,
+        "second_minus_first": 0.0,
+        "exact_mcnemar_two_sided_p": 1.0
+      }
+    },
+    "tier_4": {
+      "arms": {
+        "sol": {
+          "planned": 2,
+          "scored": 2,
+          "counts": {
+            "correct": 2
+          },
+          "correct_over_planned": [
+            2,
+            2
+          ],
+          "accuracy_on_scored": 1.0,
+          "wilson95_on_scored": [
+            0.34238022750665303,
+            1.0
+          ],
+          "items": {
+            "frontier-02": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 378.03075313568115,
+              "usage": null
+            },
+            "frontier-04": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 289.3709669113159,
+              "usage": null
+            }
+          }
+        },
+        "native": {
+          "planned": 2,
+          "scored": 2,
+          "counts": {
+            "correct": 2
+          },
+          "correct_over_planned": [
+            2,
+            2
+          ],
+          "accuracy_on_scored": 1.0,
+          "wilson95_on_scored": [
+            0.34238022750665303,
+            1.0
+          ],
+          "items": {
+            "frontier-02": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 349.36906909942627,
+              "usage": null
+            },
+            "frontier-04": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 281.9591853618622,
+              "usage": null
+            }
+          }
+        },
+        "core": {
+          "planned": 2,
+          "scored": 2,
+          "counts": {
+            "correct": 2
+          },
+          "correct_over_planned": [
+            2,
+            2
+          ],
+          "accuracy_on_scored": 1.0,
+          "wilson95_on_scored": [
+            0.34238022750665303,
+            1.0
+          ],
+          "items": {
+            "frontier-02": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 355.66143131256104,
+              "usage": null
+            },
+            "frontier-04": {
+              "outcome": "correct",
+              "calls": 1,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1
+              },
+              "calls_with_wall": 1,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 301.3079504966736,
+              "usage": null
+            }
+          }
+        },
+        "commitment_v1": {
+          "planned": 2,
+          "scored": 2,
+          "counts": {
+            "correct": 2
+          },
+          "correct_over_planned": [
+            2,
+            2
+          ],
+          "accuracy_on_scored": 1.0,
+          "wilson95_on_scored": [
+            0.34238022750665303,
+            1.0
+          ],
+          "items": {
+            "frontier-02": {
+              "outcome": "correct",
+              "calls": 2,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1,
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 2,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 508.254860162735,
+              "usage": null
+            },
+            "frontier-04": {
+              "outcome": "correct",
+              "calls": 2,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1,
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 2,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 412.25474667549133,
+              "usage": null
+            }
+          }
+        },
+        "commitment_v2": {
+          "planned": 2,
+          "scored": 2,
+          "counts": {
+            "correct": 2
+          },
+          "correct_over_planned": [
+            2,
+            2
+          ],
+          "accuracy_on_scored": 1.0,
+          "wilson95_on_scored": [
+            0.34238022750665303,
+            1.0
+          ],
+          "items": {
+            "frontier-02": {
+              "outcome": "correct",
+              "calls": 2,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1,
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 2,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 630.9462938308716,
+              "usage": null
+            },
+            "frontier-04": {
+              "outcome": "correct",
+              "calls": 2,
+              "calls_by_model": {
+                "gpt-6.2-astra": 1,
+                "gpt-6.2-sol": 1
+              },
+              "calls_with_wall": 2,
+              "calls_with_usage": 0,
+              "sum_call_wall_seconds": 557.6944167613983,
+              "usage": null
+            }
+          }
+        }
+      },
+      "paired": {
+        "first": "native",
+        "second": "core",
+        "both_correct": 2,
+        "first_only": 0,
+        "second_only": 0,
+        "neither": 0,
+        "unpaired": 0,
+        "paired_n": 2,
+        "second_minus_first": 0.0,
+        "exact_mcnemar_two_sided_p": 1.0
+      }
+    }
+  }
+}

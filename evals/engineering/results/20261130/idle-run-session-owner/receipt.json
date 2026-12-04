@@ -1,0 +1,24 @@
+{
+  "task": "idle-run",
+  "arm": "session-owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "worker_name": "engineering_01",
+  "prompt_sha256": "0b5a6ed4fd049f0b607df11d1cfd75a5b3bae015e022963bc63fdaf518a90249",
+  "prompt_bytes": 838,
+  "started_utc": "2026-11-30T19:45:26.280812+00:00",
+  "started_monotonic": 11644.976090868,
+  "allowance_seconds": 540,
+  "usage": null,
+  "transport": "session-hosted",
+  "finished_observed_utc": "2026-11-30T19:49:10.581978+00:00",
+  "wall_seconds": 224.30116950000047,
+  "source_ref": "/root/engineering_01",
+  "route_evidence": "explicit_collaboration_spawn_assignment",
+  "operator_interventions": 0,
+  "timing_eligible": true,
+  "patch": {
+    "bytes": 6146,
+    "sha256": "814126ab97dfa912513a12da9797d85e604b5711767751c179ccee3d44a0a718"
+  }
+}

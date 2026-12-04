@@ -1,0 +1,3 @@
+Fixed `core run` to check dispatch eligibility before starting Codex. Finished, paused, stopped, budget-exhausted, and in-flight-only runs now print their normal episode summary and return the corresponding exit status without reserving another call. For eligible work, the CLI checks the account and funding first, then rechecks eligibility inside the reservation transaction.
+
+All **118 tests passed offline** with temporary fixtures isolated from the checkout’s Git metadata. A separate concurrency check confirmed that a competing claim during the account probe causes no duplicate dispatch.

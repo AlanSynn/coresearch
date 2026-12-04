@@ -1,0 +1,120 @@
+{
+  "kind": "frontiermath_erdos_evaluation_readiness",
+  "date": "2026-11-30",
+  "status": "both_verifier_profiles_calibrated_solver_campaign_not_executed",
+  "cohort_manifest_sha256": "e1d00d996c18e8c04a65c6849b96a3331c7bc191a6cbd066dc78c09bdfeb1747",
+  "upstream_revision": "77882c437ca1dfefab3b27fa00f1d29788100311",
+  "cohort_statements": 68,
+  "distinct_problem_numbers": 65,
+  "source_hash_audit": "all_68_raw_and_normalized_statement_hashes_matched_pinned_upstream",
+  "planned_paired_solver_attempts": 136,
+  "observed_solver_attempts": 0,
+  "formal_benchmark_score": null,
+  "calibration_controls_executed_and_matched": 10,
+  "calibration_scope": "synthetic_control_matrix_only_not_research_proof_solutions",
+  "profiles": [
+    {
+      "dataset": "erdos",
+      "cohort_statements": 50,
+      "control_count": 5,
+      "outcomes": {
+        "proof": "verified",
+        "disproof": "verified",
+        "different_statement": "rejected",
+        "placeholder": "rejected",
+        "additional_axiom": "rejected"
+      },
+      "environment": {
+        "dataset": "erdos",
+        "formal_conjectures": "488aade228ec37880b8fec178c173c07d279bb53",
+        "image": "sha256:16c6cb202f06b1b660a3e6d4b56fb39531a3c523c5cc9a736d00361df8218098",
+        "upstream_revision": "77882c437ca1dfefab3b27fa00f1d29788100311",
+        "comparator": "19e111e2141cf333c7daff0f64c5f24acc91dd2e",
+        "controller_sha256": "1e940dd7aa73776c5cd847082b11c009eb1153e8f0e45c57e4c03fdec40eb208",
+        "runtime_sha256": "60c0e1bcc2c5e2b5012c16e072617278393dbd7f3a9cf492b5557cd1c0d4d8bb",
+        "launcher_sha256": "cfe128cc563dfce09d0c5dd17e4ef8e5c00491b881164566539005ab1c126b63",
+        "docker_host_sha256": "b58a183319cbf46aa3b39c23509bf114a8add330e6cbafa4fa91a7519f91f329"
+      },
+      "elapsed_seconds_by_control": {
+        "proof": 40.07,
+        "disproof": 35.689,
+        "different_statement": 36.501,
+        "placeholder": 35.539,
+        "additional_axiom": 34.22
+      },
+      "receipt": "ci-erdos-pass/controls.json",
+      "provenance": "ci-erdos-pass/provenance.json",
+      "workflow_url": "https://github.com/AlanSynn/coresearch/actions/runs/46505288169",
+      "workflow_job_id": 142163358127,
+      "code_commit": "8b4f5fa170cf1fd95ba062b86ef144d8a4725e60"
+    },
+    {
+      "dataset": "erdos_autoformalized",
+      "cohort_statements": 18,
+      "control_count": 5,
+      "outcomes": {
+        "proof": "verified",
+        "disproof": "verified",
+        "different_statement": "rejected",
+        "placeholder": "rejected",
+        "additional_axiom": "rejected"
+      },
+      "environment": {
+        "dataset": "erdos_autoformalized",
+        "formal_conjectures": "9cbe1d3c12998c786b7c2cd99ce28a21b6631f66",
+        "image": "sha256:eab317434323dea8a315d5b1f2df32654a9c1a253540bd987ee49ac917927d7b",
+        "upstream_revision": "77882c437ca1dfefab3b27fa00f1d29788100311",
+        "comparator": "19e111e2141cf333c7daff0f64c5f24acc91dd2e",
+        "controller_sha256": "1e940dd7aa73776c5cd847082b11c009eb1153e8f0e45c57e4c03fdec40eb208",
+        "runtime_sha256": "60c0e1bcc2c5e2b5012c16e072617278393dbd7f3a9cf492b5557cd1c0d4d8bb",
+        "launcher_sha256": "cfe128cc563dfce09d0c5dd17e4ef8e5c00491b881164566539005ab1c126b63",
+        "docker_host_sha256": "b58a183319cbf46aa3b39c23509bf114a8add330e6cbafa4fa91a7519f91f329"
+      },
+      "elapsed_seconds_by_control": {
+        "proof": 40.859,
+        "disproof": 37.083,
+        "different_statement": 36.671,
+        "placeholder": 36.628,
+        "additional_axiom": 36.442
+      },
+      "receipt": "ci-autoformalized-pass/controls.json",
+      "provenance": "ci-autoformalized-pass/provenance.json",
+      "workflow_url": "https://github.com/AlanSynn/coresearch/actions/runs/46505288169",
+      "workflow_job_id": 142153788472,
+      "code_commit": "8b4f5fa170cf1fd95ba062b86ef144d8a4725e60"
+    }
+  ],
+  "preserved_failed_checkpoints": [
+    {
+      "directory": "ci-first",
+      "reason": "image_built_but_container_start_failed_before_control"
+    },
+    {
+      "directory": "ci-second",
+      "reason": "docker_local_log_driver_compression_requires_more_than_one_log_file"
+    },
+    {
+      "directory": "ci-third-erdos-download-failure",
+      "reason": "leantar_download_was_not_valid_gzip_archive_build_failed_before_controls",
+      "unchanged_code_retry": "ci-erdos-pass"
+    }
+  ],
+  "remaining_integration": [
+    "isolated_solver_side_Lean_Mathlib_and_offline_tool_environment",
+    "versioned_proof_artifact_handoff_between_owner_driver_and_evaluator",
+    "independent_verifier_feedback_into_owner_continuation",
+    "aggregate_time_and_model_spend_controller_with_actual_usage_telemetry"
+  ],
+  "local_limitations": [
+    "no_Docker_or_Lean_toolchain",
+    "Landlock_ABI_query_ENOSYS",
+    "native_Codex_preflight_subscription_auth_required"
+  ],
+  "limitations": [
+    "Calibration receipts identify the executed CI image and host; a new solver host must run its own matching controls.",
+    "No claim that all 68 theorem targets have compiled, been solved, or been attempted.",
+    "The model catalog advertises routes but does not attest authenticated access or actual inference.",
+    "The complete benchmark score is null, not zero; no model attempt was observed.",
+    "The synthetic control execution times include container startup and checking, and do not bound verification cost for research proofs."
+  ]
+}

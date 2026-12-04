@@ -1,0 +1,52 @@
+{
+  "source": "https://epoch.ai/frontiermath/tiers-1-4/benchmark-problems",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Epoch AI and contributing mathematicians",
+  "archive_url": "https://raw.githubusercontent.com/AnyEvalOrg/eval-frontiermath-public/356143df9ecc151519a1231705143a4847cefde9/frontiermath_public/data/problems.jsonl.gz",
+  "archive_sha256": "98fa81438b3494d26099e20372f11a64abfe877a6d15dde36339a15e7a67c6c5",
+  "seed": "coresearch-frontier-public-20261130-v1",
+  "question_file_sha256": "e68c5d28f4c7ed5390d5506e94b533c9489093ccd0edca55d991e7700b5ead69",
+  "editorial_credit_removed_from_solver_text": "We thank David Matolcsi for pointing out a typo in the problem statement of this problem.",
+  "items": [
+    {
+      "id": "frontier-01",
+      "source_id": "tier-3-enumerative-geometry-over-finite-fields",
+      "tier": 3,
+      "title": "Enumerative geometry over finite fields",
+      "source_statement_sha256": "6ef32c8e64dadd26cb4952d24dc30d9aadad815113b48fa8931e2eb5e9808c99",
+      "question_sha256": "6ef32c8e64dadd26cb4952d24dc30d9aadad815113b48fa8931e2eb5e9808c99"
+    },
+    {
+      "id": "frontier-02",
+      "source_id": "tier-4-elliptic-curves-and-higher-galois-theory",
+      "tier": 4,
+      "title": "Elliptic curves and higher Galois Theory",
+      "source_statement_sha256": "a850473aaabac3ab5f2d9270ff6f1659de4aa5d72b7871091b952a13531af7dc",
+      "question_sha256": "a850473aaabac3ab5f2d9270ff6f1659de4aa5d72b7871091b952a13531af7dc"
+    },
+    {
+      "id": "frontier-03",
+      "source_id": "tier-3-testing-artins-primitive-root-conjecture",
+      "tier": 3,
+      "title": "Testing Artin’s primitive root conjecture",
+      "source_statement_sha256": "6462a451fff078dd4eb795398858cb9324cb17bbb3405523573d6f5ce28ac8ff",
+      "question_sha256": "5826be450e4ff94666507dfe49ef5aa0cc365abc72742d478594b37fbbecb930"
+    },
+    {
+      "id": "frontier-04",
+      "source_id": "tier-4-an-optimization-problem-in-bmo-space",
+      "tier": 4,
+      "title": "An optimization problem in BMO space",
+      "source_statement_sha256": "2559607894d13f0e5b558e39f85cc8ce83c750860b69333acdee409a0cd12114",
+      "question_sha256": "2559607894d13f0e5b558e39f85cc8ce83c750860b69333acdee409a0cd12114"
+    },
+    {
+      "id": "frontier-05",
+      "source_id": "tier-3-combinatorics-in-the-tsirelson-space",
+      "tier": 3,
+      "title": "Combinatorics in the Tsirelson space",
+      "source_statement_sha256": "61ef664b66acac16f6c55eb567a494245d7f4593d62629c0efcec09aff51fc8d",
+      "question_sha256": "61ef664b66acac16f6c55eb567a494245d7f4593d62629c0efcec09aff51fc8d"
+    }
+  ]
+}

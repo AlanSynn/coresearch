@@ -1,0 +1,9 @@
+Implemented solution.py using one integer recurrence. Starting with prefix mass S = 0, add a box of mass floor(S/k) + 1 until S reaches kC. The number of boxes added is optimal.
+
+For necessity, sort any feasible inventory by weight and discard boxes larger than C, which cannot serve any order. For each box of size b > 1, the store must handle k orders of b - 1. Only earlier, smaller boxes can help, so the earlier prefix must have mass at least k(b - 1). For b = 1 the same inequality is automatic. Every next box therefore weighs at most floor(S/k) + 1. The recurrence takes that maximum at every step, so by induction it maximizes attainable mass for every box count. A total mass of kC is necessary for k maximum orders.
+
+For sufficiency, suppose h customers remain, the total is at least hC, and the prefix before each remaining box of size b has mass at least h(b - 1). Fill the current order by scanning boxes from largest to smallest and taking each that fits. At every step the residual fits within the remaining prefix mass: taking a box preserves this invariant, and skipping a box of size b leaves a residual of at most b - 1. Thus the order is filled exactly. For every skipped box, the smaller prefix subsequently contributes at most b - 1 to this order, preserving at least (h - 1)(b - 1) for the next customer. The total remaining mass is at least (h - 1)C as well. Induction proves this strategy works without knowledge of future orders.
+
+The recurrence takes O(k(1 + log C)) time and O(1) auxiliary space. The sample matched exactly. Independent enumeration of inventories and all legal online responses agreed on 24 small parameter pairs. At the maximum k = 1000 and C = 10¹², the answer was 28,222, and 100 repetitions took about 0.18 seconds locally.
+
+FINAL: solution.py computes the minimum box count for the full published constraints, with matching sample output and exhaustive small-game results.

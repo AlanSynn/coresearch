@@ -1,0 +1,512 @@
+{
+  "decision": {
+    "at": "2026-12-06T05:12:09.320482+00:00",
+    "kind": "prospective_execution_reallocation",
+    "decision_source": "campaign-review.md; explicitly assigned GPT-6.2 Astra max design lead",
+    "reason": "Preserve all registered rows; prioritize117 finite pairs and increase per-problem frontier depth after eight paired scouts yielded zero complete targets. No outcome from an unattempted row is imputed.",
+    "erdos68_plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d",
+    "primary_registered_ids": 185,
+    "primary_registered_arm_outcomes": 370,
+    "finite_primary_target_pairs": 117,
+    "retained_scout_blocks": [
+      "b01",
+      "b02"
+    ],
+    "deferred_scout_blocks_inclusive": [
+      "b03",
+      "b17"
+    ],
+    "deferred_primary_pairs": 60,
+    "deferred_primary_status": "registered_deferred_unattempted",
+    "secondary_deep_ids": [
+      "Erdos23.erdos_23",
+      "Erdos68.erdos_68",
+      "Erdos213.erdos_213"
+    ],
+    "deep_observed_seconds_per_arm_per_item": 3600,
+    "planned_primary_closed_pairs_at_allocation_completion": 125,
+    "cross_protocol_distinct_ids_at_allocation_completion": 127
+  },
+  "rows": [
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos120.erdos_120",
+      "block": "b03",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos723.erdos_723",
+      "block": "b03",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos1.erdos_1",
+      "block": "b03",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos3.erdos_3",
+      "block": "b03",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos406.erdos_406",
+      "block": "b04",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos172.erdos_172",
+      "block": "b04",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos773.erdos_773",
+      "block": "b04",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos821.erdos_821",
+      "block": "b04",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos104.erdos_104",
+      "block": "b05",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos101.erdos_101",
+      "block": "b05",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos975.erdos_975",
+      "block": "b05",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos89.erdos_89",
+      "block": "b05",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos23.erdos_23",
+      "block": "b06",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos714.erdos_714",
+      "block": "b06",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos1083.erdos_1083",
+      "block": "b06",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos583.erdos_583",
+      "block": "b06",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos371.erdos_371",
+      "block": "b07",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos20.erdos_20",
+      "block": "b07",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos97.erdos_97",
+      "block": "b07",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos647.erdos_647",
+      "block": "b07",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos138.erdos_138",
+      "block": "b08",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos376.erdos_376",
+      "block": "b08",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos508.HadwigerNelsonProblem.eq7",
+      "block": "b08",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos30.erdos_30",
+      "block": "b08",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos595.erdos_595",
+      "block": "b09",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos126.erdos_126",
+      "block": "b09",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos364.erdos_364",
+      "block": "b09",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos322.erdos_322",
+      "block": "b09",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos431.erdos_431",
+      "block": "b10",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos208.erdos_208.parts.i",
+      "block": "b10",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos571.erdos_571",
+      "block": "b10",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos181.erdos_181",
+      "block": "b10",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos68.erdos_68",
+      "block": "b11",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos1020.erdos_1020",
+      "block": "b11",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos972.erdos_972",
+      "block": "b11",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos548.erdos_548",
+      "block": "b11",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos39.erdos_39",
+      "block": "b12",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos970.erdos_970",
+      "block": "b12",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos713.erdos_713.parts.ii",
+      "block": "b12",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos52.erdos_52",
+      "block": "b12",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos66.erdos_66",
+      "block": "b13",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos952.erdos_952",
+      "block": "b13",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos86.erdos_86",
+      "block": "b13",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos324.erdos_324",
+      "block": "b13",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos241.erdos_241",
+      "block": "b14",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos672.erdos_672",
+      "block": "b14",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos41.erdos_41",
+      "block": "b14",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos508.HadwigerNelsonProblem.eq5",
+      "block": "b14",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos74.erdos_74",
+      "block": "b15",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos184.erdos_184",
+      "block": "b15",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos478.erdos_478",
+      "block": "b15",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos812.erdos_812.parts.i",
+      "block": "b15",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos508.HadwigerNelsonProblem.eq6",
+      "block": "b16",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos128.erdos_128",
+      "block": "b16",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos1206.erdos_1206.parts.i",
+      "block": "b16",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos564.erdos_564",
+      "block": "b16",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos829.erdos_829",
+      "block": "b17",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos107.erdos_107",
+      "block": "b17",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos61.erdos_61",
+      "block": "b17",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    },
+    {
+      "at": "2026-12-06T05:12:09.320482+00:00",
+      "id": "Erdos28.erdos_28",
+      "block": "b17",
+      "status": "registered_deferred_unattempted",
+      "protocol": "erdos68",
+      "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d"
+    }
+  ]
+}

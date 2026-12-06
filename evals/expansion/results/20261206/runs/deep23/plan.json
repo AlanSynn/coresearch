@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "frozen_at": "2026-12-06T05:13:55.757916+00:00",
+  "seed": "core-expand-20261205-deep23-v1",
+  "domain": "general",
+  "batch_size": 1,
+  "soft_seconds_per_block_arm": 3600,
+  "execution": "fresh session-hosted context per nonempty block/arm/role packet",
+  "direct_only": false,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "question_file_sha256": "b3bd2688d43600a533bb14e5817f386eb84a9b3a40c9fba14f9ffbe5c162855d",
+  "implementation_sha256": {
+    "evals/expansion/session.py": "588b7dc713edc2169493effb466b36c5c51c0e21a926f1e90dc7320bc12e7eb4",
+    "core/engine.py": "b3e1ed2b7afc30d3a8eba64822e2eb1ab34fb1cabe63cab271cb251ed9f52e8a",
+    "core/prompts.py": "39da14edfac9ae2cd00699a32ef1ecbb7596496476f2030cef37e582a2b3c51c"
+  },
+  "configs": {
+    "direct": {
+      "mode": "direct",
+      "owner": "gpt-6.2-astra",
+      "driver": "gpt-6.2-sol",
+      "effort": "max",
+      "driver_effort": "max",
+      "domain": "general",
+      "review": "adaptive",
+      "policy": "v3",
+      "max_probes": 0,
+      "max_calls": 1
+    },
+    "adaptive": {
+      "mode": "research",
+      "owner": "gpt-6.2-astra",
+      "driver": "gpt-6.2-sol",
+      "effort": "max",
+      "driver_effort": "max",
+      "domain": "general",
+      "review": "adaptive",
+      "policy": "v3",
+      "max_probes": 1,
+      "max_calls": 3
+    }
+  },
+  "items": {
+    "Erdos23.erdos_23": {
+      "review": "adaptive",
+      "direct_question_sha256": "63cb87071de1a6091dbe63f29b5fc26b9a8ea2ff5bc56c3bd64baf5377ae27e8",
+      "core_question_sha256": "27bf54fd74a1b968b3b3818668334221d82e31aa3050a818f0fb88bab2e270d4",
+      "metadata": {
+        "id": "Erdos23.erdos_23",
+        "number": 23,
+        "dataset": "erdos",
+        "declaration": "Erdos23.erdos_23",
+        "source_path": "apn/data/erdos/Isolated/Erdos23.erdos_23.lean",
+        "source_sha256": "aec311a03d57fa4538b0d65ecd05a4ec3f65ef0037751a7330e82e26006fbcee",
+        "sketch_sha256": "454508a7259ae3ed0cfd3c7d95c69f824cc38379ab886596151072c52ecaf67f",
+        "stratum": "one_hour_feasibility",
+        "not_primary_scout": true
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/erdos-deep-work/b40896bf073c7d8d320c",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/erdos-deep-work/99e3134bdccfbd01103a"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "id": "b01",
+      "items": [
+        "Erdos23.erdos_23"
+      ],
+      "initial_order": [
+        "owner",
+        "direct"
+      ]
+    }
+  ]
+}

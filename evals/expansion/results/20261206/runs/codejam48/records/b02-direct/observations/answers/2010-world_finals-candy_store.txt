@@ -1,0 +1,7 @@
+Implemented `solution.py`. Starting with total mass S = 0, it repeatedly adds a box of weight floor(S/k) + 1 and stops when S reaches kC. The number of additions is the answer.
+
+For optimality, sort any feasible inventory by weight. Boxes heavier than C are useless. Before adding a box of weight w, the preceding mass must be at least k(w - 1), since all k customers might order w - 1 and only lighter boxes could serve them. For w = 1 the bound is automatic. Thus the chosen recurrence maximizes the attainable mass after every box count. Every feasible inventory must reach kC.
+
+The construction also gives an online payment strategy. Consider any k requests of total at most S, padding with zero requests if necessary. Process boxes from largest to smallest and give each box to the earliest customer whose remaining request can accommodate it. If the current box of weight w is used, the remaining demand fits within the preceding total mass. If nobody can take it, the remaining demand is at most k(w - 1), which also fits. Induction leaves zero demand. Since each customer has priority over all later customers, they can take the largest available boxes that fit when they arrive, without seeing later orders.
+
+The solver uses O(k log(C + 1)) time and O(1) working space per case. It matched the supplied sample and the true optimum from an exhaustive online search for every pair with 1 ≤ k ≤ 4 and 1 ≤ C ≤ 5. At the published maxima, k = 1000 and C = 10¹², it returned 28,222 boxes. The recurrence covers both datasets.

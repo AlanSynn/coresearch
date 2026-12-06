@@ -1,0 +1,6 @@
+I proved the requested asymptotic for the three-vertex path P₃ and every graph isomorphic to it. A P₃-free graph has maximum degree at most one, so it has at most ⌊n/2⌋ edges. Pairing consecutive vertices attains that bound. Thus ex(n; P₃) = ⌊n/2⌋ ∼ n/2, with α = 1 and c = 1/2.
+
+I also proved that ex(n; G) ≥ ⌊n/2⌋ for every finite G with at least two edges. If G contains P₃, the matching construction is G-free. Otherwise every vertex of G has degree at most one. Two distinct edges of G are then disjoint, so a star is G-free. These bounds do not establish convergence to a positive constant after normalization by a power of n for arbitrary bipartite G.
+
+The supplied checker accepted the exact formula, the special-case asymptotic and the universal lower bound. The general target retains a sorry for graphs not isomorphic to P₃. The disproof also remains open.
+FINAL: UNRESOLVED

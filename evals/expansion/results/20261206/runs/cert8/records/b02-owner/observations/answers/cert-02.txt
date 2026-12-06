@@ -1,0 +1,13 @@
+The masks below give the neighborhoods of vertices 0 through 23 in order. The following exhaustive verification uses only their bits. It checks symmetry and the diagonal, checks all 10,626 four-vertex subsets for a missing edge, and checks all 42,504 five-vertex subsets for a present edge.
+
+    from itertools import combinations
+    assert len(M) == 24 and all(0 <= x < 2**24 for x in M)
+    def edge(i, j):
+        return (M[i] >> j) & 1
+    assert all(edge(i,i) == 0 for i in range(24))
+    assert all(edge(i,j) == edge(j,i) for i,j in combinations(range(24),2))
+    for size, forbidden in [(4,1),(5,0)]:
+        for t in combinations(range(24), size):
+            assert any(edge(i,j) != forbidden for i,j in combinations(t,2))
+
+FINAL: [13730582, 10683949, 4590683, 9181366, 1585517, 3171034, 6342068, 12684136, 8591057, 404899, 809798, 1619596, 3239192, 6478384, 12956768, 9136321, 1495427, 2990854, 5981708, 11963416, 7149617, 14299234, 11821253, 6865291]

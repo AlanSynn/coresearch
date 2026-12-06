@@ -1,0 +1,31 @@
+[
+  {
+    "id": "Erdos23.erdos_23",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "7b0a20b1deba4f0ca5c3169fe80ee5cc",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "da469380a9d5d6741bf22dab119df2230d87acc1671f632e680424d999825632",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nAttempt a complete Lean proof or disproof of the original target Erdos23.erdos_23. The exact supplied statement is below and in your assigned Submission/Spec.lean. Preserve its definitions and target. Complete either the target proof or its designated .disproof; the unselected placeholder may remain. Work in /workspace/scratch/36a70ac50998/core-scale-live/erdos-deep-work/99e3134bdccfbd01103a. You may read and use the supplied Lean 4.27.0, Mathlib and FormalConjectures support library at /workspace/scratch/36a70ac50998/core-scale-live/lean-runtime/erdos, your assigned files, and your own offline Python calculations. Do not read other problem files, other agents, evaluation keys or repository histories. Do not use the network or look up published solutions. No additional agent delegation. For local type checking run python /workspace/scratch/36a70ac50998/core-scale-live/erdos-deep-work/99e3134bdccfbd01103a/check.py; it checks your own file and is not the independent final verifier. Save your final candidate in Submission/Spec.lean and any auxiliary calculations only in your workspace. In your response state the argument, locally checked evidence, and any open obligations. End with exactly FINAL: PROOF, FINAL: DISPROOF, or FINAL: UNRESOLVED. Only a complete independent verification earns whole-problem credit; do not claim completion from finite numerical evidence or a file containing a relevant sorry.\n\nOriginal Lean statement:\nimport FormalConjecturesUtil\n\n/-!\n# Erdős Problem 23\n\n*References:*\n* [erdosproblems.com/23](https://www.erdosproblems.com/23)\n* [OEIS A389646](https://oeis.org/A389646)\n* [Balogh-Clemen-Lidicky, Max Cuts in Triangle-free Graphs](https://arxiv.org/abs/2103.14179)\n* [McKay, Extremal graphs for bipartization of triangle-free graphs](https://users.cecs.anu.edu.au/~bdm/data/graphs.html)\n-/\n\nopen SimpleGraph BigOperators\n\nnamespace Erdos23\n\n/--\nThe blow-up of the 5-cycle $C_5$: replace each vertex of $C_5$ with an independent set of $n$\nvertices, and connect two vertices iff their corresponding vertices in $C_5$ are adjacent.\nThe vertex set is $\\mathbb{Z}/5\\mathbb{Z} \\times \\{0, \\ldots, n-1\\}$, where $(i, a)$ and $(j, b)$\nare adjacent iff $j = i + 1$ or $i = j + 1$ in $\\mathbb{Z}/5\\mathbb{Z}$.\n-/\ndef blowupC5 (n : ℕ) : SimpleGraph (ZMod 5 × Fin n) :=\n  SimpleGraph.fromRel fun (i, _) (j, _) => i + 1 = j ∨ j + 1 = i\n\nopen scoped Classical in\n/--\nCan every triangle-free graph on $5n$ vertices be made bipartite by deleting at most $n^2$ edges?\n-/\ntheorem erdos_23 : \n    ∀ (n : ℕ) (V : Type) [Fintype V], Fintype.card V = 5 * n →\n      ∀ (G : SimpleGraph V), G.CliqueFree 3 →\n        ∃ (H : SimpleGraph V),\n          H ≤ G ∧ H.IsBipartite ∧ (G.edgeFinset \\ H.edgeFinset).card ≤ n^2 := by\n  sorry\n\n-- TODO: add the remaining variants/statements/comments\n\nend Erdos23\n\ntheorem Erdos23.erdos_23.disproof : ¬ (type_of% @Erdos23.erdos_23) := sorry\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  }
+]

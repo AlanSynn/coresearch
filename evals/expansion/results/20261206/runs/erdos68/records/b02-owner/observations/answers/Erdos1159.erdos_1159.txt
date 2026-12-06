@@ -1,0 +1,8 @@
+I proved in Lean that any uniform cap C must be at least 4. Write q for the plane order, N = q²+q+1, m = |S|, and rℓ = |S ∩ ℓ|. Counting incidences gives Σrℓ = m(q+1). Counting ordered pairs of selected points gives Σrℓ² = m(q+m), since distinct points lie on one common line. If 1 ≤ rℓ ≤ C, summing (rℓ−1)(rℓ−C) ≤ 0 yields
+m² − [C(q+1)+1]m + CN ≤ 0.
+For C = 3, the discriminant is −3q²+12q+4, negative for every q ≥ 5. Lean checked this obstruction and instantiated it on the projective plane over the field of five elements. This lower bound is sharp on that plane. An independent offline enumeration selected the 12 points with exactly one zero homogeneous coordinate. Of its 31 lines, 12 met the set once, 16 met it three times and 3 met it four times.
+
+There is also an order-dependent upper bound by a direct probability argument. Set μ = log(3N), and select each point independently with probability μ/(q+1), taking all points if that probability exceeds 1. In the random case, a given line's count X has mean μ. Its chance of being empty is at most exp(−μ), and E[exp(X)] ≤ exp((e−1)μ). Markov's inequality gives Pr(X ≥ 3μ) ≤ exp((e−4)μ) ≤ exp(−μ). Summing the two failure probabilities over all N lines gives at most 2/3. Thus a cap of ⌈3 log(3N)⌉ suffices in each plane. This probability argument was not formalized.
+
+The local Lean checker accepted the moment inequality and lower bound, with sorry only in the target and its designated disproof. I did not obtain a cap independent of q or a family whose least sufficient cap tends to infinity.
+FINAL: UNRESOLVED

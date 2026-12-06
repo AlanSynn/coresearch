@@ -1,0 +1,31 @@
+{
+  "archived_at": "2026-12-06T05:16:57.352294+00:00",
+  "source_run": "/workspace/scratch/36a70ac50998/core-scale-live/rescue-math-test13",
+  "sealed_or_empty_packets": [
+    "b01-direct"
+  ],
+  "provider_tokens": null,
+  "files": {
+    "grades/b01-analysis.json": "e53837dba1a7d93680f59be4622d6492f629e98f7cc4ba9dc587c89b024d48e5",
+    "plan.json": "446f866821bb7bc901b0bcba22a57c3dae74ce49951cc7fa47fa5dbca1d4e463",
+    "plan.sha256": "542788d10fb7bd17035d2003773f91641e0e44d63c7900e771646486c762153c",
+    "questions.jsonl": "7c0c263d59a1be26fad3520c301c66b6dc09c1350ceb89f86da81f17acca1899",
+    "records/b01-direct/assignment.txt": "c28c1f803dfef5cb4384a8fbc1c9cab0a1126be791870baa5ed6d9cbd0f4e5ae",
+    "records/b01-direct/launch-message.txt": "46d52231747fd1c43a7bc0897f7b584eca3bf3f10f1f9817088337f323dbf168",
+    "records/b01-direct/observations/answers/test-13.txt": "723e68fc3457202fa30b4e947e5301e6c14ff8c261490d49645806f401436727",
+    "records/b01-direct/observations/seal.json": "26ad6c391f8bb455c03b9690828645d54efc131b20f2ca9d1dbff194eb58af1a",
+    "records/b01-direct/packet.json": "de6ea7dadca9c7c8bf54ddcbd6eb30a8be31da93b8df0cd5bec61424a3fd2bfc",
+    "records/b01-direct/seal.json": "26ad6c391f8bb455c03b9690828645d54efc131b20f2ca9d1dbff194eb58af1a",
+    "records/b01-direct/short-launch.txt": "46d52231747fd1c43a7bc0897f7b584eca3bf3f10f1f9817088337f323dbf168",
+    "records/b01-direct/start.json": "21c6fcc05e26f7b3e4d1580e4e80bc4cd4a9bc6066e87b58a6564c41554d142c",
+    "records/b01-direct/timing-notices.jsonl": "da5640e0bff777d7d8e6b4c2e34235d4b4cedff55ff1de502c1e6fb12d883dff",
+    "snapshots/checkpoint-01/archive.json": "75f34091c1628efba78f700e89da1365fb51688c4bd9a41bd4e248288a2d1304",
+    "snapshots/checkpoint-01/direct.json": "102e82dfc72c71e970fd2b2bd3272ab97c15de0d40b712d59f08edf11bf3ece4",
+    "snapshots/checkpoint-01/summary.json": "925b9e4cf0b5cec07c978be7d71b9bb376db3fee6b342c9845bf7cabaafd960c",
+    "snapshots/checkpoint-02/archive.json": "3649feec80e5a8ae2423946d993458b0aa7707781bee44c0eb8e1f7191e68bf3",
+    "snapshots/checkpoint-02/direct.json": "8271ce73daf4fb5ee4be30069c2d1ecace7fe9825f6ef7373192bde39c3abb19",
+    "snapshots/checkpoint-02/summary.json": "8165433e784dd3635bf5f6aaad80a8ec53e1a426d07af2be8a1b22d107c610c9",
+    "snapshots/checkpoint-03/direct.json": "8271ce73daf4fb5ee4be30069c2d1ecace7fe9825f6ef7373192bde39c3abb19",
+    "snapshots/checkpoint-03/summary.json": "8165433e784dd3635bf5f6aaad80a8ec53e1a426d07af2be8a1b22d107c610c9"
+  }
+}

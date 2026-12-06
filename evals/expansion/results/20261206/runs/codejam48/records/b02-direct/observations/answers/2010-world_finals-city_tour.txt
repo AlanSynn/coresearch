@@ -1,0 +1,7 @@
+Implemented `solution.py` with a reverse-order dynamic program. Treat the initial triangle as vertex 3 attached to edge (1, 2). For each edge, store the maximum number of internal vertices on a path between its endpoints through already processed descendants. The direct edge has zero internal vertices.
+
+When vertex v was added to edge (a, b), it created two child edges. The longest a-to-b path through that branch contains v and the best detour on each child edge. Distinct branches attached to (a, b) meet only at a and b, so the new detour and the best previous one form a simple cycle. Its length is the sum of their internal counts plus two. The solver records that cycle length before updating the best detour on (a, b).
+
+Any cycle either lies inside one branch or uses two distinct paths between the endpoints of an attachment edge, possibly using the direct edge as one path. Inside a single branch, the two child-edge subgraphs meet only at their new vertex, so a cycle confined there lies entirely inside one child-edge subgraph. This decomposition ensures that the maximum recorded length covers every cycle. The algorithm uses O(N) expected time and O(N) space per case.
+
+The supplied sample matched exactly. Independent simple-cycle enumeration agreed on all 11,463 valid growth histories with 4 through 8 vertices and on 250 additional random graphs with 9 through 13 vertices. Two 1,000-vertex constructions returned their known answers of 4 and 1,000. The implementation covers the full published range.

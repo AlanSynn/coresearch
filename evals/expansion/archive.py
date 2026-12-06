@@ -23,7 +23,12 @@ def main():
     p.add_argument("run", type=Path)
     p.add_argument("destination", type=Path)
     p.add_argument("--snapshot", required=True)
+    p.add_argument("--runner", type=Path, help="the exact runner used by this protocol; known frozen runners are detected by default")
     a = p.parse_args()
+    if a.runner is None:
+        frozen = json.loads((a.run / "plan.json").read_text())["implementation_sha256"]
+        name = "calibration_session.py" if "evals/expansion/calibration_session.py" in frozen else "session.py"
+        a.runner = Path(__file__).with_name(name)
     for name in ["plan.json", "plan.sha256", "questions.jsonl"]:
         source = a.run / name
         if source.exists():
@@ -42,7 +47,7 @@ def main():
     if snapshot.exists():
         raise ValueError("snapshot already exists")
     result = subprocess.run(
-        [sys.executable, "-B", str(Path(__file__).with_name("session.py")),
+        [sys.executable, "-B", str(a.runner),
          "summarize", str(a.run), "--export", str(snapshot), "--traces"],
         check=True, capture_output=True, text=True)
     summary = json.loads(result.stdout)

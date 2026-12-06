@@ -1,0 +1,7 @@
+{
+  "solution.py": {
+    "text": "import sys\n\n\ndef longest_cycle(parents):\n    # parents[v - 3] is the edge that vertex v was attached to.\n    longest_path = {}\n    best_cycle = 0\n    for v in range(len(parents) + 2, 2, -1):\n        a, b = parents[v - 3]\n        parent_edge = (a, b) if a < b else (b, a)\n        via_v = longest_path.get((a, v), 1) + longest_path.get((b, v), 1)\n        previous = longest_path.get(parent_edge, 1)\n        # The branch through v shares only its endpoints with previous ones.\n        best_cycle = max(best_cycle, via_v + previous)\n        longest_path[parent_edge] = max(previous, via_v)\n    return best_cycle\n\n\ndef main():\n    stream = sys.stdin.buffer\n    for case in range(1, int(stream.readline()) + 1):\n        count = int(stream.readline())\n        parents = [(1, 2)]  # Treat the original triangle as insertion of 3.\n        parents.extend(tuple(map(int, stream.readline().split()))\n                       for _ in range(count - 3))\n        print(f'Case #{case}: {longest_cycle(parents)}')\n\n\nif __name__ == '__main__':\n    main()\n",
+    "sha256": "17b219be10088ca5ec669dbc184c350f11e4562797d39828a801f8beaaa28ef6",
+    "mtime_ns": 1796533011885838536
+  }
+}

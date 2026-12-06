@@ -1,0 +1,99 @@
+{
+  "planned_items": 1,
+  "planned_blocks": 1,
+  "planned_initial_arms": 2,
+  "plan_sha256": "ea064837228494b07e0ffd2f80d8757d0f91b00dda3a78f6ee4b4c35107b9f62",
+  "source_hashes_match_current_checkout": true,
+  "host_invocations_started": 0,
+  "core_logical_reservations": 0,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "per_item_worker_seconds": null,
+  "worker_occupancy_basis": "operator launch/return markers, including unseparated host overhead",
+  "statuses": {
+    "direct": {
+      "state": "active",
+      "items": {
+        "active": 1
+      },
+      "requests": {
+        "ready": 1
+      },
+      "calls_reserved": 0,
+      "config": {
+        "domain": "general",
+        "driver": "gpt-6.2-sol",
+        "driver_effort": "max",
+        "effort": "max",
+        "max_calls": 1,
+        "max_probes": 0,
+        "mode": "direct",
+        "owner": "gpt-6.2-astra",
+        "policy": "v3",
+        "review": "adaptive"
+      }
+    },
+    "adaptive": {
+      "state": "active",
+      "items": {
+        "active": 1
+      },
+      "requests": {
+        "ready": 1
+      },
+      "calls_reserved": 0,
+      "config": {
+        "domain": "general",
+        "driver": "gpt-6.2-sol",
+        "driver_effort": "max",
+        "effort": "max",
+        "max_calls": 3,
+        "max_probes": 1,
+        "mode": "research",
+        "owner": "gpt-6.2-astra",
+        "policy": "v3",
+        "review": "adaptive"
+      }
+    }
+  },
+  "block_arms": [
+    {
+      "block": "b01",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b01",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    }
+  ],
+  "packets": [
+    {
+      "id": "b01-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b01-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b01-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b01-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    }
+  ]
+}

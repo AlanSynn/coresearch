@@ -1,0 +1,6 @@
+I reduced the target in Lean to the following statement about consecutive primes. For every C ≥ 0, ε > 0, and N, there is an n ≥ N with |primeGap n / log n − C| < ε. First countability converts this neighborhood condition into a convergent strictly increasing subsequence.
+
+I also proved that the limit-point set is closed and contained in [0, ∞). For C = 0, I proved the conditional result that infinitely many prime gaps bounded by a fixed K suffice, since K / log n tends to zero. This does not supply the required gaps for a general positive C.
+
+The supplied checker exited successfully. The target still contains a sorry for the neighborhood condition, and the disproof is also open.
+FINAL: UNRESOLVED

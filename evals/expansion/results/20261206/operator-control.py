@@ -1,6 +1,6 @@
-import argparse,hashlib,json,pathlib,subprocess,sys,time
+import argparse,hashlib,json,os,pathlib,subprocess,sys,time
 REPO=pathlib.Path('/workspace/scratch/36a70ac50998/core-repo')
-SESSION=REPO/'evals/expansion/session.py'
+SESSION=pathlib.Path(os.environ.get('CORE_SESSION_RUNNER',str(REPO/'evals/expansion/session.py')))
 def call(*args):
  p=subprocess.run([sys.executable,'-B',str(SESSION),*map(str,args)],cwd=REPO,capture_output=True,text=True)
  if p.returncode:raise RuntimeError(p.stderr)
@@ -11,6 +11,9 @@ a=s.add_parser('seal');a.add_argument('run',type=pathlib.Path);a.add_argument('b
 a=s.add_parser('status');a.add_argument('run',type=pathlib.Path)
 a=s.add_parser('stage');a.add_argument('run',type=pathlib.Path);a.add_argument('batch')
 a=p.parse_args();run=a.run.resolve()
+if 'CORE_SESSION_RUNNER' not in os.environ and (run/'plan.json').exists():
+ frozen=json.loads((run/'plan.json').read_text())['implementation_sha256']
+ if 'evals/expansion/calibration_session.py' in frozen:SESSION=REPO/'evals/expansion/calibration_session.py'
 if a.cmd=='stage':
  r=call('stage',run,a.batch)
  print(json.dumps({k:r[k] for k in ['batch','request_count','model','effort','reason','remaining_seconds','already_sealed'] if k in r}))
@@ -22,8 +25,8 @@ elif a.cmd=='launch':
  launch=record/'short-launch.txt'
  if launch.exists():assert launch.read_text()==message
  else:launch.write_text(message)
- m=call('start',run,a.batch,'--source',a.source,'--model',r['model'],'--effort','max','--assignment-file',launch)
- print(json.dumps({'batch':a.batch,'source':a.source,'model':r['model'],'effort':'max','deadline':m['deadline_at'],'message':message,'items':r['request_count']}))
+ m=call('start',run,a.batch,'--source',a.source,'--model',r['model'],'--effort',r['effort'],'--assignment-file',launch)
+ print(json.dumps({'batch':a.batch,'source':a.source,'model':r['model'],'effort':r['effort'],'deadline':m['deadline_at'],'message':message,'items':r['request_count']}))
 elif a.cmd=='seal':
  plan=json.loads((run/'plan.json').read_text());record=run/'records'/a.batch
  packet=json.loads((record/'packet.json').read_text())

@@ -1,0 +1,6 @@
+I proved in Lean that the target is equivalent to the following arithmetic condition. For every pair of positive rationals a < b and every cutoff N, some n ≥ N satisfies a < normalizedGap n < b. In the forward direction, a subsequence converging to the midpoint eventually enters (a,b). Conversely, for each C ≥ 0 and ε > 0, choose two rationals strictly between C and C + ε. Arbitrarily late visits to their interval make C a cluster point. First countability then gives a strictly increasing subsequence converging to C.
+
+I also checked that all finite cluster points are nonnegative and that infinitely many gaps below a fixed bound would imply that 0 is a cluster point, since log n tends to infinity. That conditional result covers only C = 0. I have neither proved recurrence for all the rational intervals nor exhibited an interval avoided by a whole tail. Local check.py accepted the auxiliary proofs and reported sorry in the target and its designated disproof.
+
+CHECK: An independently verified tail bound excluding one explicit positive rational interval would settle the disproof through all_subseq_iff_rational_intervals.
+FINAL: UNRESOLVED

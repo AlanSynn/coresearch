@@ -1,0 +1,723 @@
+{
+  "planned_items": 48,
+  "planned_blocks": 16,
+  "planned_initial_arms": 96,
+  "plan_sha256": "48e5c66268ca5a8cd6b5ecfa55d0a63f45a0d82a08c5cf807159b2fa06ac2fd8",
+  "source_hashes_match_current_checkout": true,
+  "host_invocations_started": 6,
+  "core_logical_reservations": 14,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "per_item_worker_seconds": null,
+  "worker_occupancy_basis": "operator launch/return markers, including unseparated host overhead",
+  "statuses": {
+    "direct": {
+      "state": "active",
+      "items": {
+        "active": 42,
+        "complete": 6
+      },
+      "requests": {
+        "completed": 6,
+        "ready": 42
+      },
+      "calls_reserved": 6,
+      "config": {
+        "domain": "general",
+        "driver": "gpt-6.2-sol",
+        "driver_effort": "max",
+        "effort": "max",
+        "max_calls": 48,
+        "max_probes": 0,
+        "mode": "direct",
+        "owner": "gpt-6.2-astra",
+        "policy": "v3",
+        "review": "adaptive"
+      }
+    },
+    "adaptive": {
+      "state": "active",
+      "items": {
+        "active": 42,
+        "complete": 6
+      },
+      "requests": {
+        "completed": 8,
+        "ready": 42
+      },
+      "calls_reserved": 8,
+      "config": {
+        "domain": "general",
+        "driver": "gpt-6.2-sol",
+        "driver_effort": "max",
+        "effort": "max",
+        "max_calls": 144,
+        "max_probes": 1,
+        "mode": "research",
+        "owner": "gpt-6.2-astra",
+        "policy": "v3",
+        "review": "adaptive"
+      }
+    }
+  },
+  "block_arms": [
+    {
+      "block": "b01",
+      "arm": "direct",
+      "host_invocations_started": 1,
+      "observed_occupancy_seconds": 565.529491,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b01",
+      "arm": "core",
+      "host_invocations_started": 2,
+      "observed_occupancy_seconds": 526.6459560000001,
+      "between_invocation_gap_seconds": 318.083599,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b02",
+      "arm": "direct",
+      "host_invocations_started": 1,
+      "observed_occupancy_seconds": 325.041887,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b02",
+      "arm": "core",
+      "host_invocations_started": 2,
+      "observed_occupancy_seconds": 456.628114,
+      "between_invocation_gap_seconds": 4.460226,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b03",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b03",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b04",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b04",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b05",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b05",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b06",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b06",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b07",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b07",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b08",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b08",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b09",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b09",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b10",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b10",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b11",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b11",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b12",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b12",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b13",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b13",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b14",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b14",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b15",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b15",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b16",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b16",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    }
+  ],
+  "packets": [
+    {
+      "id": "b01-direct",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 3,
+      "available_seconds": 960.0,
+      "packet_sha256": "2ecf4ce95b7535977b47a7c6431b6d11244b41dc47d5d00ef3e999451eeb8653",
+      "assignment_sha256": "ca6eac757b53ab49a2f5b54a0b36e585af2faf778ed1fec58aebdad83808223c",
+      "source_ref": "/root/cj48_01_direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T04:04:51.028631+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T04:14:16.558122+00:00",
+      "observed_occupancy_seconds": 565.529491,
+      "accepted_item_responses": 3,
+      "item_reasons": {}
+    },
+    {
+      "id": "b01-owner",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 3,
+      "available_seconds": 960.0,
+      "packet_sha256": "5f7162d9aebb813052be450d8f9cd7f82efd1c42b9558f23b67fa5901d2a4f5e",
+      "assignment_sha256": "e5c12eacd3df5c6e78b777360010c89551908859383505167a1a48d2c03dab91",
+      "source_ref": "/root/cj48_01_owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T04:14:16.895023+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T04:20:59.196368+00:00",
+      "observed_occupancy_seconds": 402.301345,
+      "accepted_item_responses": 3,
+      "item_reasons": {}
+    },
+    {
+      "id": "b01-driver",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 1,
+      "available_seconds": 557.6986549999999,
+      "packet_sha256": "f8a946900b07c861c92a2d6973c975f4e56147412bf1f6a50e4355f3acdb02a9",
+      "assignment_sha256": "f18c83fc903c47d7e46c7a76fa806f9c765ee6e39b0d24c7a351d7cb37043e18",
+      "source_ref": "/root/cj48_01_driver",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "started_at": "2026-12-06T04:26:17.279967+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T04:28:21.624578+00:00",
+      "observed_occupancy_seconds": 124.344611,
+      "accepted_item_responses": 1,
+      "item_reasons": {}
+    },
+    {
+      "id": "b01-revisit",
+      "stage": "empty",
+      "host_invocations_started": 0,
+      "reason": "no_core_request"
+    },
+    {
+      "id": "b02-direct",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 3,
+      "available_seconds": 960.0,
+      "packet_sha256": "011d0767f26318e46fb4713c70d7b64dd472d400659fd45c77835ce8e1ffdad2",
+      "assignment_sha256": "2c159e3f4bec40283ae2101e8616fec1d138264694e40873ab527bc093c7ae50",
+      "source_ref": "/root/cj48_02_direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T04:59:44.151948+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T05:05:09.193835+00:00",
+      "observed_occupancy_seconds": 325.041887,
+      "accepted_item_responses": 3,
+      "item_reasons": {}
+    },
+    {
+      "id": "b02-owner",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 3,
+      "available_seconds": 960.0,
+      "packet_sha256": "b469ac461ebd88a208790972cb9efce0db95b40b40d03caf085769d70d8ca5d0",
+      "assignment_sha256": "5384a20fe1048b9c1305662830bfb7ae469b72a2e64b9bce39825159a9f8a995",
+      "source_ref": "/root/cj48_02_owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T04:52:00.401517+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T04:57:41.043743+00:00",
+      "observed_occupancy_seconds": 340.642226,
+      "accepted_item_responses": 3,
+      "item_reasons": {}
+    },
+    {
+      "id": "b02-driver",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 1,
+      "available_seconds": 619.3577740000001,
+      "packet_sha256": "faebcfa01ae9a329805679087642400221439474a0a906a4d8e34adc68f991bf",
+      "assignment_sha256": "662b181b5047dfff9cb263016c1bb619c88ca891c65ac70fab9266dc218d234c",
+      "source_ref": "/root/cj48_02_driver",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "started_at": "2026-12-06T04:57:45.503969+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T04:59:41.489857+00:00",
+      "observed_occupancy_seconds": 115.985888,
+      "accepted_item_responses": 1,
+      "item_reasons": {}
+    },
+    {
+      "id": "b02-revisit",
+      "stage": "empty",
+      "host_invocations_started": 0,
+      "reason": "no_core_request"
+    },
+    {
+      "id": "b03-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b03-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b03-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b03-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b04-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b04-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b04-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b04-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b05-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b05-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b05-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b05-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b06-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b06-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b06-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b06-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b07-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b07-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b07-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b07-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b08-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b08-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b08-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b08-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b09-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b09-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b09-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b09-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b10-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b10-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b10-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b10-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b11-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b11-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b11-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b11-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b12-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b12-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b12-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b12-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b13-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b13-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b13-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b13-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b14-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b14-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b14-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b14-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b15-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b15-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b15-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b15-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b16-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b16-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b16-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b16-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    }
+  ]
+}

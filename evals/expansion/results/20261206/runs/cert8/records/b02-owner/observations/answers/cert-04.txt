@@ -1,0 +1,6 @@
+Writing A and B as five opposite pairs each reduces the problem to finding positive integers a_i and b_i such that the monic quintics P(t) = product_i (t - a_i^2) and Q(t) = product_i (t - b_i^2) differ by a nonzero constant. Indeed the odd moments vanish and Newton's identities equate the first four power sums of the roots exactly when the first four nonleading coefficients agree.
+
+An exact search for this symmetric construction can start from three squares on each side. Let F be the monic cubic on the three chosen A roots and let q_1,q_2,q_3 be the three B roots. If P = F U and P - Q = c, then U(q_j) = c/F(q_j). Interpolate the unique quadratic through the values 1/F(q_j), then divide it by its leading coefficient to obtain the required monic U. Both its roots must be integer squares. The remaining two B roots are obtained by factoring (F U - c)/product_j(t-q_j). I did not find the required construction. The existence of a successful choice of the six initial squares remains unverified in this answer.
+
+CHECK: Test further triples on each side by the interpolation criterion and verify all four even moments on any candidate.
+FINAL: unresolved

@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-06T05:12:09.320482+00:00",
+  "kind": "prospective_sol_calibration",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "effort_basis": "ordinary Sol interpreted as advertised default, distinct from max-effort Sol driver",
+  "blocks": [
+    "b04",
+    "b05",
+    "b06",
+    "b07"
+  ],
+  "items": [
+    "test-17",
+    "test-18",
+    "supp-19",
+    "supp-05",
+    "test-24",
+    "test-07",
+    "supp-10",
+    "test-09",
+    "test-20",
+    "supp-16",
+    "test-12",
+    "test-03",
+    "test-02",
+    "test-14",
+    "test-01",
+    "test-15"
+  ],
+  "paired_math_plan_sha256": "3b0f4e541372933c81986559fc4238feade94d0aac812c87d1ac42f24918c5bf",
+  "seed": "core-expand-20261205-integers-v1",
+  "seconds_per_block": 960,
+  "groups_unchanged": true,
+  "outcomes_unobserved_at_selection": true,
+  "purpose": "coarse strict-integer difficulty calibration, not an established40percent score or a proof endpoint"
+}

@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "frozen_at": "2026-12-06T05:12:25.213093+00:00",
+  "seed": "core-expand-20261205-integers-v1",
+  "domain": "math",
+  "batch_size": 4,
+  "soft_seconds_per_block_arm": 960,
+  "execution": "fresh session-hosted context per nonempty block/arm/role packet",
+  "direct_only": true,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "question_file_sha256": "0d911959b7013665a31647cb919639bb3d3b5b2053f8666500b208d1e7808615",
+  "implementation_sha256": {
+    "evals/expansion/calibration_session.py": "ced0e9da0ccc96581bce61b7a335fec2441f11c4578f98b83de474e93db4ea6e",
+    "core/engine.py": "b3e1ed2b7afc30d3a8eba64822e2eb1ab34fb1cabe63cab271cb251ed9f52e8a",
+    "core/prompts.py": "39da14edfac9ae2cd00699a32ef1ecbb7596496476f2030cef37e582a2b3c51c"
+  },
+  "configs": {
+    "direct": {
+      "mode": "direct",
+      "owner": "gpt-6.2-sol",
+      "driver": "gpt-6.2-sol",
+      "effort": "low",
+      "driver_effort": "low",
+      "domain": "math",
+      "review": "adaptive",
+      "policy": "v3",
+      "max_probes": 0,
+      "max_calls": 16
+    }
+  },
+  "items": {
+    "test-17": {
+      "review": "adaptive",
+      "direct_question_sha256": "21cab411a380efaeaa44d5fda1f30366016d68a7e73aa6b72e46c480899ea8f0",
+      "core_question_sha256": "21cab411a380efaeaa44d5fda1f30366016d68a7e73aa6b72e46c480899ea8f0"
+    },
+    "test-18": {
+      "review": "adaptive",
+      "direct_question_sha256": "caabb76689a50bd8d5ed14f0ce0f3bedb3a1a44b145416c349e5b6661522fc8d",
+      "core_question_sha256": "caabb76689a50bd8d5ed14f0ce0f3bedb3a1a44b145416c349e5b6661522fc8d"
+    },
+    "supp-19": {
+      "review": "adaptive",
+      "direct_question_sha256": "dd9dbd59d1bed9826fd2d94e128c73c1cc8f0a111a4db5c1e7de583d2f2273ba",
+      "core_question_sha256": "dd9dbd59d1bed9826fd2d94e128c73c1cc8f0a111a4db5c1e7de583d2f2273ba"
+    },
+    "supp-05": {
+      "review": "adaptive",
+      "direct_question_sha256": "d19d5aa803c161980d8a157ece95c69d1b0b314b753900efa0471c9b8a035fcb",
+      "core_question_sha256": "d19d5aa803c161980d8a157ece95c69d1b0b314b753900efa0471c9b8a035fcb"
+    },
+    "test-24": {
+      "review": "adaptive",
+      "direct_question_sha256": "9db7ecc31a9af15f5da98d723a6075b9f51edb5f28e86af653c0e08242f4181d",
+      "core_question_sha256": "9db7ecc31a9af15f5da98d723a6075b9f51edb5f28e86af653c0e08242f4181d"
+    },
+    "test-07": {
+      "review": "adaptive",
+      "direct_question_sha256": "b99b7b88bd56d134e9d0b1c930a770fb4655b19df8311f1b17721f544fc72c80",
+      "core_question_sha256": "b99b7b88bd56d134e9d0b1c930a770fb4655b19df8311f1b17721f544fc72c80"
+    },
+    "supp-10": {
+      "review": "adaptive",
+      "direct_question_sha256": "29c5b4bf574c5879ada1f9f34adca837618f9c2c5d985a3840cb45ef8c553244",
+      "core_question_sha256": "29c5b4bf574c5879ada1f9f34adca837618f9c2c5d985a3840cb45ef8c553244"
+    },
+    "test-09": {
+      "review": "adaptive",
+      "direct_question_sha256": "d460390dea5c749b1a7114943583ad6d15faf71676733b2f54467ebc31f78d34",
+      "core_question_sha256": "d460390dea5c749b1a7114943583ad6d15faf71676733b2f54467ebc31f78d34"
+    },
+    "test-20": {
+      "review": "adaptive",
+      "direct_question_sha256": "de16505b1f0ef55be616a3237a9e92a2b25c266182bc22e4b6b1465469dedba0",
+      "core_question_sha256": "de16505b1f0ef55be616a3237a9e92a2b25c266182bc22e4b6b1465469dedba0"
+    },
+    "supp-16": {
+      "review": "adaptive",
+      "direct_question_sha256": "9af6fef218dcb69a251ec4ba3f0d5899b9aa3a1cbf5aea19d8b3dc0d9d5b470b",
+      "core_question_sha256": "9af6fef218dcb69a251ec4ba3f0d5899b9aa3a1cbf5aea19d8b3dc0d9d5b470b"
+    },
+    "test-12": {
+      "review": "adaptive",
+      "direct_question_sha256": "8efb25a52cc0315552ad3861e5dcf0f243f6765646b380926cd523ba6d10aac9",
+      "core_question_sha256": "8efb25a52cc0315552ad3861e5dcf0f243f6765646b380926cd523ba6d10aac9"
+    },
+    "test-03": {
+      "review": "adaptive",
+      "direct_question_sha256": "0c385e38529ec010d24818f30b76649ccc5c8131bf915b16b8a4c4cc17c61e1a",
+      "core_question_sha256": "0c385e38529ec010d24818f30b76649ccc5c8131bf915b16b8a4c4cc17c61e1a"
+    },
+    "test-02": {
+      "review": "adaptive",
+      "direct_question_sha256": "f1e0b560b249f06a0b78e5af894ed7ede514f226ac892e9e8c454ab30a2a6a33",
+      "core_question_sha256": "f1e0b560b249f06a0b78e5af894ed7ede514f226ac892e9e8c454ab30a2a6a33"
+    },
+    "test-14": {
+      "review": "adaptive",
+      "direct_question_sha256": "44011d2243b3507704b38c14114c85ffc64d2f1d1dc3dedb9c5601fccb88b1ad",
+      "core_question_sha256": "44011d2243b3507704b38c14114c85ffc64d2f1d1dc3dedb9c5601fccb88b1ad"
+    },
+    "test-01": {
+      "review": "adaptive",
+      "direct_question_sha256": "e8e0d7048eeb23e65cc39e89ce4c01ac5ce3e095ac78cbd83f5ba5bf9f03f0a5",
+      "core_question_sha256": "e8e0d7048eeb23e65cc39e89ce4c01ac5ce3e095ac78cbd83f5ba5bf9f03f0a5"
+    },
+    "test-15": {
+      "review": "adaptive",
+      "direct_question_sha256": "7ba224ececdfe8d4060e8de5d97a87c6486a9efa5d60072ebe72d3d73624f376",
+      "core_question_sha256": "7ba224ececdfe8d4060e8de5d97a87c6486a9efa5d60072ebe72d3d73624f376"
+    }
+  },
+  "blocks": [
+    {
+      "id": "b01",
+      "items": [
+        "test-17",
+        "test-18",
+        "supp-19",
+        "supp-05"
+      ],
+      "initial_order": [
+        "direct"
+      ]
+    },
+    {
+      "id": "b02",
+      "items": [
+        "test-24",
+        "test-07",
+        "supp-10",
+        "test-09"
+      ],
+      "initial_order": [
+        "direct"
+      ]
+    },
+    {
+      "id": "b03",
+      "items": [
+        "test-20",
+        "supp-16",
+        "test-12",
+        "test-03"
+      ],
+      "initial_order": [
+        "direct"
+      ]
+    },
+    {
+      "id": "b04",
+      "items": [
+        "test-02",
+        "test-14",
+        "test-01",
+        "test-15"
+      ],
+      "initial_order": [
+        "direct"
+      ]
+    }
+  ]
+}

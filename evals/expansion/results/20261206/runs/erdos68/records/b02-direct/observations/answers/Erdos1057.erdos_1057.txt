@@ -1,0 +1,4 @@
+I proved in Lean that the proposed limit holds if and only if, for every real s < 1, C(x) ≥ x^s for all sufficiently large x. The upper bound C(x) ≤ x follows by counting positive integers up to ⌊x⌋. For eventual positivity I verified that 561 is Carmichael: its prime factors are 3, 11 and 17, and each p − 1 divides 560. Fermat's little theorem at these primes and the Chinese remainder theorem give the required congruence for every coprime base.
+
+Consequently the logarithmic ratio is eventually at most 1, and I discharged the lower-bound condition for s ≤ 0. The unproved obligation is the eventual lower bound for each 0 < s < 1. The local checker accepted the reduction and supporting proofs. The target still contains a sorry for that obligation, and the disproof is open.
+FINAL: UNRESOLVED

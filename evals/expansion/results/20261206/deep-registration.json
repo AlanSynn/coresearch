@@ -1,0 +1,44 @@
+{
+  "problem_order": [
+    23,
+    68,
+    213
+  ],
+  "runs": [
+    {
+      "run": "deep23",
+      "id": "Erdos23.erdos_23",
+      "plan_sha256": "ea064837228494b07e0ffd2f80d8757d0f91b00dda3a78f6ee4b4c35107b9f62",
+      "order": [
+        "owner",
+        "direct"
+      ],
+      "seconds_per_arm": 3600
+    },
+    {
+      "run": "deep68",
+      "id": "Erdos68.erdos_68",
+      "plan_sha256": "722db6e276b5682f03f5b922af739e662fa6a1640e8f526eab2e4cbc0fc8d6ea",
+      "order": [
+        "owner",
+        "direct"
+      ],
+      "seconds_per_arm": 3600
+    },
+    {
+      "run": "deep213",
+      "id": "Erdos213.erdos_213",
+      "plan_sha256": "8b7222b1856ed691817e390aa3f6317989160d14e29ef8c412df822a76fa481e",
+      "order": [
+        "direct",
+        "owner"
+      ],
+      "seconds_per_arm": 3600
+    }
+  ],
+  "scope": "secondary one-hour-per-arm feasibility, distinct from 960-second four-item primary scout",
+  "provider_tokens": null,
+  "route": "fresh explicit Astra max owner/direct; optional Sol max check; Astra max adoption",
+  "source_statements_match_primary": true,
+  "check_scripts_match_original_preflight": true
+}

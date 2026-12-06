@@ -1,0 +1,291 @@
+{
+  "planned_items": 12,
+  "planned_blocks": 4,
+  "planned_initial_arms": 24,
+  "plan_sha256": "0dfe2c8a569ad580cd9d96b6779385611df7ce395f3fe8c9513a4b286ad9318d",
+  "source_hashes_match_current_checkout": true,
+  "host_invocations_started": 6,
+  "core_logical_reservations": 14,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "per_item_worker_seconds": null,
+  "worker_occupancy_basis": "operator launch/return markers, including unseparated host overhead",
+  "statuses": {
+    "direct": {
+      "state": "active",
+      "items": {
+        "active": 6,
+        "complete": 6
+      },
+      "requests": {
+        "completed": 6,
+        "ready": 6
+      },
+      "calls_reserved": 6,
+      "config": {
+        "domain": "general",
+        "driver": "gpt-6.2-sol",
+        "driver_effort": "max",
+        "effort": "max",
+        "max_calls": 12,
+        "max_probes": 0,
+        "mode": "direct",
+        "owner": "gpt-6.2-astra",
+        "policy": "v3",
+        "review": "adaptive"
+      }
+    },
+    "adaptive": {
+      "state": "active",
+      "items": {
+        "active": 6,
+        "complete": 6
+      },
+      "requests": {
+        "completed": 8,
+        "ready": 6
+      },
+      "calls_reserved": 8,
+      "config": {
+        "domain": "general",
+        "driver": "gpt-6.2-sol",
+        "driver_effort": "max",
+        "effort": "max",
+        "max_calls": 36,
+        "max_probes": 1,
+        "mode": "research",
+        "owner": "gpt-6.2-astra",
+        "policy": "v3",
+        "review": "adaptive"
+      }
+    }
+  },
+  "block_arms": [
+    {
+      "block": "b01",
+      "arm": "direct",
+      "host_invocations_started": 1,
+      "observed_occupancy_seconds": 437.335107,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b01",
+      "arm": "core",
+      "host_invocations_started": 1,
+      "observed_occupancy_seconds": 599.340973,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b02",
+      "arm": "direct",
+      "host_invocations_started": 1,
+      "observed_occupancy_seconds": 392.463203,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b02",
+      "arm": "core",
+      "host_invocations_started": 3,
+      "observed_occupancy_seconds": 945.832825,
+      "between_invocation_gap_seconds": 395.955905,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b03",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b03",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b04",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b04",
+      "arm": "core",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    }
+  ],
+  "packets": [
+    {
+      "id": "b01-direct",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 3,
+      "available_seconds": 960.0,
+      "packet_sha256": "645f2f4f85fecc61f7432b3efe8434c933399f449880653d1079089c0a853cfe",
+      "assignment_sha256": "ee87e7831bccbb92c13586c89bb0ca1798779f882e7babf17f3599e84394ff14",
+      "source_ref": "/root/eng12_01_direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T03:47:33.432862+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T03:54:50.767969+00:00",
+      "observed_occupancy_seconds": 437.335107,
+      "accepted_item_responses": 3,
+      "item_reasons": {}
+    },
+    {
+      "id": "b01-owner",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 3,
+      "available_seconds": 960.0,
+      "packet_sha256": "d0d8307336a77b4882bc7e24310219d0dadbcfb5af935e6f2e37d1d4fcde9621",
+      "assignment_sha256": "473669a4645440827fcd25f0b317113afe328e2c28d4206cfc901a57fe648f54",
+      "source_ref": "/root/eng12_01_owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T03:54:51.126226+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T04:04:50.467199+00:00",
+      "observed_occupancy_seconds": 599.340973,
+      "accepted_item_responses": 3,
+      "item_reasons": {}
+    },
+    {
+      "id": "b01-driver",
+      "stage": "empty",
+      "host_invocations_started": 0,
+      "reason": "no_core_request"
+    },
+    {
+      "id": "b01-revisit",
+      "stage": "empty",
+      "host_invocations_started": 0,
+      "reason": "no_core_request"
+    },
+    {
+      "id": "b02-direct",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 3,
+      "available_seconds": 960.0,
+      "packet_sha256": "3639cb9baf37b63a9cf3f721077eeff98540183b2325b410deeed703830c3389",
+      "assignment_sha256": "a82b1f7a830bf004460b4a17175a966ef70c5bbd3081baf109e341dc2f6b4113",
+      "source_ref": "/root/eng12_02_direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T04:28:53.954490+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T04:35:26.417693+00:00",
+      "observed_occupancy_seconds": 392.463203,
+      "accepted_item_responses": 3,
+      "item_reasons": {}
+    },
+    {
+      "id": "b02-owner",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 3,
+      "available_seconds": 960.0,
+      "packet_sha256": "45c157220b2956307acc522d9fe478d33763e155c4fa6c326e4fb5bcde732153",
+      "assignment_sha256": "55bf171d7c50d14bb4dfaaa56baee9bebc70b9e3fd539784ff386b281c450b76",
+      "source_ref": "/root/eng12_02_owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T04:20:59.566586+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T04:28:53.087097+00:00",
+      "observed_occupancy_seconds": 473.520511,
+      "accepted_item_responses": 3,
+      "item_reasons": {}
+    },
+    {
+      "id": "b02-driver",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 1,
+      "available_seconds": 486.479489,
+      "packet_sha256": "784ac9a26738c134e3e8b4c49cf982d4b992827964aa52042d2e9df8b7b51a20",
+      "assignment_sha256": "52dd986730da512840941c0d8c725a8d3960bcd3bdbcb962e7c63bcb8e0fe170",
+      "source_ref": "/root/eng12_02_driver",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "started_at": "2026-12-06T04:35:26.788046+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T04:38:05.589917+00:00",
+      "observed_occupancy_seconds": 158.801871,
+      "accepted_item_responses": 1,
+      "item_reasons": {}
+    },
+    {
+      "id": "b02-revisit",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 1,
+      "available_seconds": 327.67761799999994,
+      "packet_sha256": "6c471dc677c033a9791c5b46572471a81f5a3562e35d772dc11530951d4d4ce9",
+      "assignment_sha256": "ca3e66783cafc199c74425a66d32913397ade20d4ef0bbb1259f5e4cfc812344",
+      "source_ref": "/root/eng12_02_revisit",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T04:38:07.844873+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T04:43:21.355316+00:00",
+      "observed_occupancy_seconds": 313.510443,
+      "accepted_item_responses": 1,
+      "item_reasons": {}
+    },
+    {
+      "id": "b03-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b03-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b03-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b03-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b04-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b04-owner",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b04-driver",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b04-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    }
+  ]
+}

@@ -57,6 +57,32 @@ def main():
                 counts["closed_task_pairs"] += len(block["items"])
                 closed.append(block["id"])
         output["cohorts"][name] = {"label": label, "planned_tasks": len(plan["items"]), **counts, "closed_blocks": closed}
+    output["diagnostics"] = []
+    for run in sorted(a.root.iterdir()):
+        if run.name in COHORTS or not (run / "plan.json").is_file():
+            continue
+        plan = read(run / "plan.json")
+        diagnostic = {"run": run.name, "planned_items": len(plan["items"]),
+                      "planned_initial_arms": len(plan["items"]) * (1 if plan["direct_only"] else 2),
+                      "direct_only": plan["direct_only"], "started_packets": 0, "sealed_packets": 0}
+        for record in (run / "records").glob("*"):
+            if not (record / "start.json").exists():
+                continue
+            diagnostic["started_packets"] += 1
+            if (record / "seal.json").exists():
+                diagnostic["sealed_packets"] += 1
+            else:
+                marker = read(record / "start.json")
+                packet = read(record / "packet.json")
+                output["active"].append({"run": run.name, "batch": record.name, "source": marker["source_ref"],
+                                         "deadline": marker["deadline_at"],
+                                         "response_files": len(list(Path(packet["response_dir"]).glob("*.txt")))})
+        output["diagnostics"].append(diagnostic)
+    deferred = a.root / "deferred-primary.json"
+    if deferred.exists():
+        decision = read(deferred)
+        output["prospective_reallocation"] = decision["decision"]
+        output["cohorts"]["erdos68"]["registered_deferred_unattempted"] = len(decision["rows"])
     if a.output:
         with a.output.open("x") as f:
             json.dump(output, f, indent=2)

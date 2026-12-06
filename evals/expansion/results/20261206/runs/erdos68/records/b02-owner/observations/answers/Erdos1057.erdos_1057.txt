@@ -1,0 +1,4 @@
+I proved in Lean that the proposed limit is equivalent to the eventual lower bound C(x) > x^β for every real β < 1. The upper side follows unconditionally. In fact, I proved C(x) ≤ x/2 for x ≥ 0. If a Carmichael number n were even, the coprime base n−1 would give (−1)^(n−1) = 1 modulo n. This forces n to divide 2, contradicting compositeness. The counted integers are therefore odd and greater than one, and n ↦ ⌊n/2⌋ injects them into the integers from 1 to ⌊⌊x⌋/2⌋.
+
+I also verified 561 is Carmichael. Its prime factors are 3, 11 and 17, and 2, 10 and 16 all divide 560. The Fermat–Euler congruences for these factors combine modulo 561. Thus C(x) is positive for x ≥ 561, which justifies taking logarithms in the equivalence. The remaining obligation is a lower bound for every β < 1. Neither the explicit witness nor the upper bound supplies it. The local checker accepted these lemmas and reported sorry only at the target and its disproof.
+FINAL: UNRESOLVED

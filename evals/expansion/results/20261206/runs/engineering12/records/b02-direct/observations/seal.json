@@ -1,0 +1,68 @@
+{
+  "batch": "b02-direct",
+  "source_ref": "/root/eng12_02_direct",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T04:28:53.954490+00:00",
+  "finished_at": "2026-12-06T04:35:26.417693+00:00",
+  "deadline_at": "2026-12-06T04:44:53.954490+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 392.463203,
+  "observed_elapsed_seconds": 392.463203,
+  "assignment_sha256": "fc584982e6d9b9cdee343b24d5c2bcbed24b58211e63738b2eab307310914c20",
+  "packet_sha256": "3639cb9baf37b63a9cf3f721077eeff98540183b2325b410deeed703830c3389",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "journal-replay": {
+      "response_file": "answers/journal-replay.txt",
+      "response_sha256": "e06dad550b0237d1605a8ccceedeb9f88be89e110409c14160fa67b0b49db580",
+      "artifacts": [
+        {
+          "file": "artifacts/journal-replay/candidate.json",
+          "bytes": 2801,
+          "sha256": "a25fda99a3311e2b7382c4d4e6d9d0a45fb5a156e0feb3bb9c34f5b6021a946e",
+          "source_mtime_ns": 1796531726366940257,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 632,
+      "response_mtime_ns": 1796531514527543945,
+      "reason": null
+    },
+    "budget-reservations": {
+      "response_file": "answers/budget-reservations.txt",
+      "response_sha256": "5b7f5c92a5e6facd9d8b0518a0b03867d8c6d20213e595253a935bd992120028",
+      "artifacts": [
+        {
+          "file": "artifacts/budget-reservations/candidate.json",
+          "bytes": 2251,
+          "sha256": "c9ca672a2dfd2eaf7352c0b120dd39d43b8c4aa5b8e6454d0439d0e07593b857",
+          "source_mtime_ns": 1796531726367308143,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 596,
+      "response_mtime_ns": 1796531604150366799,
+      "reason": null
+    },
+    "json-frames": {
+      "response_file": "answers/json-frames.txt",
+      "response_sha256": "f0876d0f744db134c21183a06690a705abb0b9a48989477e1c9b497641902f74",
+      "artifacts": [
+        {
+          "file": "artifacts/json-frames/candidate.json",
+          "bytes": 2900,
+          "sha256": "c3bafac2850247b2a69b9847bc1cffc4a21a1a0a5097a1afea8821936f553951",
+          "source_mtime_ns": 1796531726367597159,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 708,
+      "response_mtime_ns": 1796531719203611438,
+      "reason": null
+    }
+  }
+}

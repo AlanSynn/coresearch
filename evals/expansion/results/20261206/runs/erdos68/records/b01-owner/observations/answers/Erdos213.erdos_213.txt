@@ -1,0 +1,20 @@
+Lean verifies Erdos213For 6 for the following integer-coordinate points, in the order displayed:
+
+    (0,0), (6000,0), (2688,2484), (3000,-5625), (-1176,-6118), (3000,-550).
+
+The upper triangular rows of their distance matrix are
+
+    6000  3660  6375  6230  3050
+          4140  6375  9430  3050
+                8115  9430  3050
+                      4205  5075
+                            6960
+
+The proof verifies the squared-distance identities and six distinct points. It checks that the signed area of every distinct triple is nonzero. For each distinct quadruple it checks a nonzero determinant with rows (1, x, y, x²+y²). A common Euclidean center and radius would make the last coordinate an affine function of the first two spatial coordinates, forcing this determinant to vanish. The Lean file proves both determinant criteria for the plane in the supplied definition and checks the numerical certificate by decision.
+
+Lean’s axiom report for the six-point result listed only propext, Classical.choice and Quot.sound. I also proved that Erdos213For passes to every smaller cardinality by taking a subset. Thus the original target is proved for n = 4, 5 and 6. The supplied checker accepted these lemmas and reported the remaining sorry in the n > 6 branch and the designated disproof placeholder. I have neither an unbounded construction nor a cardinality at which every configuration is impossible.
+
+There is also a limitation on extending one fixed example. Fix noncollinear anchors 0, b, c. For any point P at integral distances from all three, put r = |P|, u = |P-b|-r, and v = |P-c|-r. The integer differences satisfy |u| ≤ |b| and |v| ≤ |c|. Fix u and v. Subtracting squared distances gives 2P·b = |b|²-u²-2ru and the analogous equation for c. Since b and c are independent, these equations force P = P₀+rV for fixed P₀ and V. Substitution in |P|² = r² leaves a quadratic with at most two roots. If the polynomial vanished identically, its constant and quadratic terms would force P₀ = 0 and |V| = 1. The two anchor equations would then give |V·b| = |b| and |V·c| = |c|, contrary to independence by equality in Cauchy-Schwarz. Thus only finitely many points can be added while retaining any fixed noncollinear triangle. This argument is separate from the Lean certificate and gives a bound dependent on the anchors.
+
+CHECK: An unbounded sequence of finite configurations satisfying these geometric conditions would suffice for the full target by the verified subset lemma.
+FINAL: UNRESOLVED

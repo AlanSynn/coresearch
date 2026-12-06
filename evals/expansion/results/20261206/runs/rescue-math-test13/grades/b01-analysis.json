@@ -1,0 +1,29 @@
+{
+  "plan_sha256": "446f866821bb7bc901b0bcba22a57c3dae74ce49951cc7fa47fa5dbca1d4e463",
+  "kind": "math",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 1,
+  "rows": [
+    {
+      "id": "test-13",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "723e68fc3457202fa30b4e947e5301e6c14ff8c261490d49645806f401436727",
+          "source_ref": "/root/rescue_test13_direct",
+          "accepted": false,
+          "status": "malformed_final",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "malformed_final": 1
+    }
+  },
+  "paired": {}
+}

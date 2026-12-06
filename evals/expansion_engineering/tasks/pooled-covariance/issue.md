@@ -1,0 +1,5 @@
+# Merge weighted paired measurements without losing covariance
+
+moments.PairStats is a streaming summary of finite paired measurements. add(x, y, weight=1) counts a pair weight times. The weight must be a nonnegative integer (booleans are invalid). A zero weight leaves the summary unchanged. Reject a nonfinite coordinate or invalid weight with ValueError before changing state. merge(other) must combine two summaries, leave a distinct other unchanged, and support merging with self (doubling the sample). Both add and merge mutate the receiver. Storage must stay constant in the number of observations. Do not expand integer frequencies.
+
+result(ddof=1) returns (n, mean_x, mean_y, variance_x, variance_y, covariance_xy), with second moments divided by n-ddof. ddof is 0 or 1. Empty means and moments, and moments with zero divisor, use None. Means of a singleton are still defined. Variances and covariance must remain accurate for large nearly equal coordinates and for unequal shard means. Inputs include offsets around 10^12 with unit-scale spread and weights up to 10^9.

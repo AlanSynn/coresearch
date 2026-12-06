@@ -1,0 +1,135 @@
+{
+  "task": "idle-run",
+  "base": "9982d2155819101dac930f4052cfbbe51228a20e",
+  "checked_out_commit": "802313c4f561dabaffe1ef20c9a409d9602dc62b",
+  "base_tree": "cb07e9ed08f725585cd768a61038aebc76561a45",
+  "patch_sha256": "0dd36a1e706f8807a5f80948adc4f935f70d5102bbc5fb06d911d880f392b909",
+  "accepted": true,
+  "syntax_errors": [],
+  "hidden": {
+    "available_authorized": {
+      "expected": [
+        0,
+        "finished",
+        1,
+        1
+      ],
+      "observed": [
+        0,
+        "finished",
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "available_signed_out": {
+      "expected": [
+        true,
+        true,
+        0
+      ],
+      "observed": [
+        true,
+        true,
+        0
+      ],
+      "passed": true
+    },
+    "budget_exhausted": {
+      "expected": [
+        1,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        1,
+        true,
+        true,
+        []
+      ],
+      "passed": true
+    },
+    "finished": {
+      "expected": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "passed": true
+    },
+    "in_flight": {
+      "expected": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "passed": true
+    },
+    "in_flight_at_cap": {
+      "expected": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "passed": true
+    },
+    "paused": {
+      "expected": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "passed": true
+    },
+    "stopped": {
+      "expected": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "observed": [
+        0,
+        true,
+        true,
+        []
+      ],
+      "passed": true
+    }
+  },
+  "hidden_error": null,
+  "regressions": {
+    "passed": true,
+    "tests": 116,
+    "failure": null
+  }
+}

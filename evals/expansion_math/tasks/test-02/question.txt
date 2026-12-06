@@ -1,0 +1,9 @@
+All graphs in this question are finite, nonempty, simple, and undirected. A graph is planar if it admits a drawing in the plane in which edges meet only at common endpoints.
+
+Let \(\mathcal B\) be the class of graphs \(G=(V,E)\) satisfying both conditions:
+1. There exist planar graphs \(P_1=(V,E_1)\) and \(P_2=(V,E_2)\) such that \(E=E_1\cup E_2\). The edge sets may overlap, and the two planar drawings are chosen independently.
+2. No three distinct vertices of \(G\) are pairwise nonadjacent.
+
+For a graph \(G\), define its chromatic number \(\chi(G)\) to be the least positive integer \(k\) for which there is a map \(c:V\to\{1,\ldots,k\}\) satisfying \(c(u)\ne c(v)\) for every edge \(uv\in E\).
+
+Determine the exact value of \(\max_{G\in\mathcal B}\chi(G)\).

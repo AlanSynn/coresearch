@@ -1,0 +1,5 @@
+# Apportion a finite annotation budget across capped strata
+
+allocation.allocate(total, strata) takes a nonnegative integer total and a dict from string stratum ID to (weight, cap), both nonnegative integers. Booleans are invalid integers for all three arguments. Return a dict containing every ID and its integer allocation. A zero-weight stratum always gets zero. Allocate up to the sum of positive-weight capacities; any further budget remains unused.
+
+Compute exact proportional quotas subject to caps. With R units left and W total active weight, any active stratum whose R*weight/W meets or exceeds its cap takes its cap immediately. Remove all such strata, subtract their caps, and recompute among remaining strata until no cap binds. For the remaining strata, assign floor quotas then distribute the leftover units in descending order of exact fractional remainders, breaking ties by ID ascending. Inputs may greatly exceed 2^53. Declaration order must not affect results. Do not mutate input. The running time must be independent of the number of units apart from integer arithmetic; totals and capacities may reach 10^18.

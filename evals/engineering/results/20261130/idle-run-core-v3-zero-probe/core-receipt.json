@@ -1,0 +1,12 @@
+{
+  "request_id": "a1151acac06544e7a1ce39d6459b9663",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "transport": "session-hosted",
+  "source_ref": "/root/engineering_03",
+  "route_evidence": "explicit_collaboration_spawn_assignment",
+  "prompt_sha256": "0b5a6ed4fd049f0b607df11d1cfd75a5b3bae015e022963bc63fdaf518a90249",
+  "usage": null,
+  "wall_seconds": 280.22496831199896,
+  "text": "`python -m core run RUN` now returns the usual JSON summary and exit code when no request can be dispatched, without starting Codex or consuming a call. When work is available, the CLI checks the account and funding before reserving it, then rechecks eligibility inside the reservation transaction.\n\nAll 118 tests passed offline. New regression tests cover finished, paused, stopped, in-flight, budget-exhausted, failed, and blocked runs. A simulated Codex server also verified that rejected account and funding checks leave the request available for a subsequent successful run."
+}

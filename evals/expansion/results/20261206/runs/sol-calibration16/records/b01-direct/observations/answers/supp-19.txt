@@ -1,0 +1,92 @@
+The smallest such integer is **1748**. A witness has center ((9/26,5/26)) and squared radius (378250/676).
+
+For a center (p), let (d_j(p)) be the distance to the (j)-th lattice point in order of distance, with ties included in the ordering. The supremum radius of an (n)-circle is (max_p d_{n+1}(p)). The upper bound follows from the interior count. For the reverse inequality, maximize the continuous function (d_{n+1}) on a fundamental square and approach a maximizing center by generic centers where nearby lattice distances are distinct. At each generic center the radius (d_{n+1}) gives exactly (n) interior points. At a maximizing center with (k) interior and (m) boundary points, the circle contributes its radius to the maximum for each index (n) with (kle n<k+m). It gives an attained radius for index (n) exactly when (n=k).
+
+Every maximizing center has at least three boundary points. If there are at most two, move the center a small amount perpendicular to the radius vector for one boundary point or choose a direction with nonnegative inward-to-center dot product for both vectors. Such a direction exists for two vectors, including when they are opposite. The positive quadratic term in each squared distance then increases both boundary distances. The finitely many other points relevant to the order statistic stay separated from the old radius, contradicting maximality. Three distinct boundary points are noncollinear and determine the circle. For all indices through 1749, every maximizing circle has diameter less than 49. Indeed the unit squares centered at its interior lattice points cover the open disk of radius (R-sqrt{2}/2), whenever that radius is positive, so (Rle sqrt{1749/pi}+sqrt{2}/2<49/2).
+
+Here is an integer-arithmetic certificate for the enumeration. Each generating triple is translated to put one vertex at the origin. The normalized tuple stores the reduced denominator of the center, the numerator of the squared radius with that denominator squared, and the center moved into a fundamental triangle by lattice symmetries. The reflection check considers all possible images of one boundary point. An axis must pass through the circumcenter, and its direction must be the sum of the two radius vectors or, for opposite vectors, a perpendicular to them.
+
+```python
+from math import gcd, isqrt
+
+N, D = 1748, 49
+vectors = [(x, y) for x in range(-D, D + 1)
+           for y in range(-D, D + 1) if 0 < x*x + y*y <= D*D]
+best = [(-1, 1)] * (N + 2)
+attained = [False] * (N + 2)
+witness = [None] * (N + 2)
+seen = set()
+
+def has_mirror(border):
+    a, b = next(iter(border))
+    for c, d in border:
+        x, y = a+c, b+d
+        if x == y == 0:
+            x, y = -b, a
+        den = x*x + y*y
+        def maps_point(e, f):
+            m = (x*x-y*y)*e + 2*x*y*f
+            n = 2*x*y*e + (y*y-x*x)*f
+            return m % den == n % den == 0 and (m//den, n//den) in border
+        if all(maps_point(e, f) for e, f in border):
+            return True
+    return False
+
+for i, (x, y) in enumerate(vectors):
+    xy = x*x+y*y
+    for j in range(i):
+        u, v = vectors[j]
+        d = 2*(x*v-y*u)
+        if d == 0 or (x-u)**2+(y-v)**2 > D*D:
+            continue
+        uv = u*u+v*v
+        a, b = xy*v-uv*y, x*uv-u*xy
+        if d < 0:
+            a, b, d = -a, -b, -d
+        g = gcd(gcd(a, b), d)
+        a, b, d = a//g, b//g, d//g
+        r = a*a+b*b
+        if 4*r > D*D*d*d:
+            continue
+        a, b = a % d, b % d
+        a, b = min(a, d-a), min(b, d-b)
+        a, b = max(a, b), min(a, b)
+        key = a, b, d, r
+        if key in seen:
+            continue
+        seen.add(key)
+        k, border = 0, set()
+        bound = isqrt(r)
+        for X in range(-((bound-a)//d), (bound+a)//d + 1):
+            dx = d*X-a
+            t = r-dx*dx
+            s = isqrt(t)
+            k += (s+b)//d + (s-b)//d + 1
+            if s*s == t:
+                for dy in {-s, s}:
+                    if (b+dy) % d == 0:
+                        border.add((dx, dy))
+                        k -= 1
+        for n in range(k, min(k+len(border), N+2)):
+            old_r, old_d2 = best[n]
+            cmp = r*old_d2 - old_r*d*d
+            if cmp < 0:
+                continue
+            if cmp > 0:
+                best[n] = r, d*d
+                attained[n], witness[n] = False, None
+            if n == k:
+                attained[n] = True
+                if witness[n] is None and not has_mirror(border):
+                    witness[n] = key
+
+assert len(seen) == 381520
+assert [n for n in range(N+1)
+        if attained[n] and not attained[n+1] and witness[n] is not None] == [1748]
+assert witness[1748] == (9, 5, 26, 378250)
+assert best[1749][0]*676 == 378250*best[1749][1]
+```
+
+The witness has boundary points ((-23,4),(-21,-10),(-14,19),(5,-23),(23,7),(24,0)). The point ((-23,4)) is distinguished by its multiset of distances to the others, so a reflection would have to fix it. Its five distances to the other points are distinct, which would force the reflection to fix all six points. This is impossible on a circle.
+
+FINAL: 1748

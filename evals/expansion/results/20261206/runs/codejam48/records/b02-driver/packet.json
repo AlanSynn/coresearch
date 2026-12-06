@@ -1,0 +1,27 @@
+{
+  "batch": "b02-driver",
+  "block": "b02",
+  "role": "driver",
+  "requests": [
+    {
+      "id": "57ef1d0e5af4403c8b90826c9a80f58b",
+      "item_id": "2011-round_2-spinning_blade",
+      "sequence": 1,
+      "role": "driver",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "prompt": "Review the owner's submission against the question. Test the consequential step and report your evidence. Choose ACCEPT only if the owner's submission already answers and justifies the requested result. Choose PROBE for a material gap, correction or new evidence the owner must incorporate, even when its conclusion is unchanged. Use only evidence and actions authorized by the question. End with exactly one line 'ACTION: ACCEPT' or 'ACTION: PROBE'. The owner retains the scientific decision.\n\nOriginal question:\nImplement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/bdadec7b6b8c3a53848a. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.\n\nOwner's unabridged submission:\nImplemented solution.py for grids up to 500 by 500. The uniform mass D contributes zero moment about either centerline because the retained cells occur in opposite pairs. For each square, the program sums the digit weights times their doubled, signed row and column offsets, then subtracts the four corners' contributions. Both sums must vanish. Testing side lengths in descending order makes the first successful size maximal.\n\nThe implementation packs consecutive column prefixes into 32-bit lanes of a Python integer, so each row interval and size checks all horizontal placements together. For horizontal prefixes of length u, it stores H(u) = sum((2u - 2j - 1) w), along with the prefix mass M(u). For endpoints a and b separated by k, the horizontal moment before corner removal is H(a) - H(b) + k(M(a) + M(b)). A row-weighted prefix gives the vertical moment directly. Each final signed moment has magnitude at most 9 × 500² × 499, below 2³¹. Biasing it by 2³¹ permits an exact zero test in each lane. The search uses O(R min(R,C)) packed operations of O(C) bits apiece and O(RC) storage.\n\nThe supplied sample matched exactly. An independent direct cell sum agreed on every binary 3-by-3 grid and 2,000 additional randomized grids, including repeated rows and columns. Two random 500-by-500 grids and one 250-by-480 grid with 620,000 total cells took about 4.0 seconds collectively in local solver timings.\n\nCHECK: The independent official-file evaluation can confirm end-to-end timing on the actual input distribution.\nFINAL: solution.py implements an exact maximum-size search over the full published range and passed the sample and all 2,512 direct comparisons.\n",
+      "prompt_sha256": "fc35a13dbe3fa00dfcfccb8bcde51a69bb85e88e4a58331b193b917f3669baab",
+      "dispatched_at": "2026-12-06T04:57:41.355+00:00",
+      "group": "adaptive"
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/codejam48/packets/4e495f0272187e56f3d5/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 619.358 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/codejam48/packets/4e495f0272187e56f3d5/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "662b181b5047dfff9cb263016c1bb619c88ca891c65ac70fab9266dc218d234c",
+  "packet_sha256": "faebcfa01ae9a329805679087642400221439474a0a906a4d8e34adc68f991bf",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/codejam48/packets/4e495f0272187e56f3d5/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/codejam48/packets/4e495f0272187e56f3d5/answers",
+  "shared_seconds_available": 619.3577740000001
+}

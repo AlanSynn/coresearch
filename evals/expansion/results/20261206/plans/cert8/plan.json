@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "frozen_at": "2026-12-06T03:41:53.715925+00:00",
+  "seed": "core-expand-20261205-certificates-v1",
+  "domain": "math",
+  "batch_size": 4,
+  "soft_seconds_per_block_arm": 960,
+  "execution": "fresh session-hosted context per nonempty block/arm/role packet",
+  "direct_only": false,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "question_file_sha256": "307c39dfd4f7fbbde1d5a3c644c599a12c0ceb16cfd9197855a612fb387186cf",
+  "implementation_sha256": {
+    "evals/expansion/session.py": "588b7dc713edc2169493effb466b36c5c51c0e21a926f1e90dc7320bc12e7eb4",
+    "core/engine.py": "b3e1ed2b7afc30d3a8eba64822e2eb1ab34fb1cabe63cab271cb251ed9f52e8a",
+    "core/prompts.py": "39da14edfac9ae2cd00699a32ef1ecbb7596496476f2030cef37e582a2b3c51c"
+  },
+  "configs": {
+    "direct": {
+      "mode": "direct",
+      "owner": "gpt-6.2-astra",
+      "driver": "gpt-6.2-sol",
+      "effort": "max",
+      "driver_effort": "max",
+      "domain": "math",
+      "review": "adaptive",
+      "policy": "v3",
+      "max_probes": 0,
+      "max_calls": 8
+    },
+    "adaptive": {
+      "mode": "research",
+      "owner": "gpt-6.2-astra",
+      "driver": "gpt-6.2-sol",
+      "effort": "max",
+      "driver_effort": "max",
+      "domain": "math",
+      "review": "adaptive",
+      "policy": "v3",
+      "max_probes": 1,
+      "max_calls": 24
+    }
+  },
+  "items": {
+    "cert-08": {
+      "review": "adaptive",
+      "direct_question_sha256": "3fb9424acd9bde1d939764efbe9c031b788ef44fa0f635b759e34c1fc15bb140",
+      "core_question_sha256": "3fb9424acd9bde1d939764efbe9c031b788ef44fa0f635b759e34c1fc15bb140"
+    },
+    "cert-06": {
+      "review": "adaptive",
+      "direct_question_sha256": "33be6517c5d2d9906e18a8623c62966faddb7543f8c23d2cd816a2d20c43e995",
+      "core_question_sha256": "33be6517c5d2d9906e18a8623c62966faddb7543f8c23d2cd816a2d20c43e995"
+    },
+    "cert-01": {
+      "review": "adaptive",
+      "direct_question_sha256": "d4f146e6ac991e6ed39ace2aee1559a0401eb81ba3261b12f12faaa1378af46f",
+      "core_question_sha256": "d4f146e6ac991e6ed39ace2aee1559a0401eb81ba3261b12f12faaa1378af46f"
+    },
+    "cert-07": {
+      "review": "adaptive",
+      "direct_question_sha256": "37ccb92d371540ed15d58710f130be10c3bccf954dfa57957b5b5ca81acb8f0d",
+      "core_question_sha256": "37ccb92d371540ed15d58710f130be10c3bccf954dfa57957b5b5ca81acb8f0d"
+    },
+    "cert-04": {
+      "review": "adaptive",
+      "direct_question_sha256": "0ae70702fd1e2e82a4ae3ffbaf7c2784e9f740dbb785b0387d811750da701f95",
+      "core_question_sha256": "0ae70702fd1e2e82a4ae3ffbaf7c2784e9f740dbb785b0387d811750da701f95"
+    },
+    "cert-03": {
+      "review": "adaptive",
+      "direct_question_sha256": "42cfd0fc5d90adae4a6223e26857e1c4a33273afc486b48e38fcf76d360e5599",
+      "core_question_sha256": "42cfd0fc5d90adae4a6223e26857e1c4a33273afc486b48e38fcf76d360e5599"
+    },
+    "cert-05": {
+      "review": "adaptive",
+      "direct_question_sha256": "600fd4887182a0a06e4fc89a3ad7111f2d4641a84e6d4dc47137b631537b3aca",
+      "core_question_sha256": "600fd4887182a0a06e4fc89a3ad7111f2d4641a84e6d4dc47137b631537b3aca"
+    },
+    "cert-02": {
+      "review": "adaptive",
+      "direct_question_sha256": "6eed9d46b299ae37a671500b0a9bf9069cffde89f36ceec39551991c7a4a6b25",
+      "core_question_sha256": "6eed9d46b299ae37a671500b0a9bf9069cffde89f36ceec39551991c7a4a6b25"
+    }
+  },
+  "blocks": [
+    {
+      "id": "b01",
+      "items": [
+        "cert-08",
+        "cert-06",
+        "cert-01",
+        "cert-07"
+      ],
+      "initial_order": [
+        "owner",
+        "direct"
+      ]
+    },
+    {
+      "id": "b02",
+      "items": [
+        "cert-04",
+        "cert-03",
+        "cert-05",
+        "cert-02"
+      ],
+      "initial_order": [
+        "direct",
+        "owner"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "batch": "b02-owner",
+  "source_ref": "/root/cj48_02_owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T04:52:00.401517+00:00",
+  "finished_at": "2026-12-06T04:57:41.043743+00:00",
+  "deadline_at": "2026-12-06T05:08:00.401517+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 340.642226,
+  "observed_elapsed_seconds": 340.642226,
+  "assignment_sha256": "db5269f6a65d43d4cc4ed3504c8a3248ce991559f956588184115801dda56d86",
+  "packet_sha256": "b469ac461ebd88a208790972cb9efce0db95b40b40d03caf085769d70d8ca5d0",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "2011-round_2-spinning_blade": {
+      "response_file": "answers/2011-round_2-spinning_blade.txt",
+      "response_sha256": "a487a7de9c81679c1554440b3949a9ad4d456cbba787b14dabb5ab075c10f513",
+      "artifacts": [
+        {
+          "file": "artifacts/2011-round_2-spinning_blade/candidate.json",
+          "bytes": 2976,
+          "sha256": "be8efd98c74ca779dc3ce70bc7e1286480b616f2f7c2c30d31e00285c9dba9cf",
+          "source_mtime_ns": 1796533060976367220,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1679,
+      "response_mtime_ns": 1796532906251256215,
+      "reason": null
+    },
+    "2010-world_finals-candy_store": {
+      "response_file": "answers/2010-world_finals-candy_store.txt",
+      "response_sha256": "b4d6a17853975b8230a84f9857e8aff0a4df3a4de6fbfc64b4b1e8779d165b51",
+      "artifacts": [
+        {
+          "file": "artifacts/2010-world_finals-candy_store/candidate.json",
+          "bytes": 731,
+          "sha256": "b8c2a19e37e3dbb6f9eae2639a3217c41c6a34e046ecff40113350e5b020405c",
+          "source_mtime_ns": 1796533060977147231,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1926,
+      "response_mtime_ns": 1796532976041097944,
+      "reason": null
+    },
+    "2010-world_finals-city_tour": {
+      "response_file": "answers/2010-world_finals-city_tour.txt",
+      "response_sha256": "0f5e1ed25b6e8b77ecfbb1645d9c080c575969e7eb03f244c5aef4a38eb37d86",
+      "artifacts": [
+        {
+          "file": "artifacts/2010-world_finals-city_tour/candidate.json",
+          "bytes": 1226,
+          "sha256": "d17160b0962606af05302cfc960419502fb627fdec592a995f1a47edc705d73e",
+          "source_mtime_ns": 1796533060977734698,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1651,
+      "response_mtime_ns": 1796533043364118851,
+      "reason": null
+    }
+  }
+}

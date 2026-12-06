@@ -1,0 +1,18 @@
+{
+  "archived_at": "2026-12-06T06:02:04.224166+00:00",
+  "source_run": "/workspace/scratch/36a70ac50998/core-scale-live/deep213",
+  "sealed_or_empty_packets": [],
+  "provider_tokens": null,
+  "files": {
+    "plan.json": "8b7222b1856ed691817e390aa3f6317989160d14e29ef8c412df822a76fa481e",
+    "plan.sha256": "1ebec7361034740c6536a7a9bdadf52084eec049437774dc14be8c466ddaf90f",
+    "questions.jsonl": "60e3064106d0b811777ebb9f89249b63fdfcb9a36700ab882edb6ed784d55290",
+    "snapshots/checkpoint-03/archive.json": "6f97f3ea477b68cdd3c20191f09f3da05c27ccc59fbbb5c43c3c4a6ad94bbe31",
+    "snapshots/checkpoint-03/core.json": "5951ea868ceacaa93e677b27190d382085fc5560f2c852568021326ffa841021",
+    "snapshots/checkpoint-03/direct.json": "3029a8064d815221beef31106537c9969b75ee9bfe84f3f73de9b57baf8e649a",
+    "snapshots/checkpoint-03/summary.json": "fd758a76e30e40bde7b2d53bf872c0d90b9efeb65e9506da3a2c51398afcd118",
+    "snapshots/checkpoint-04/core.json": "5951ea868ceacaa93e677b27190d382085fc5560f2c852568021326ffa841021",
+    "snapshots/checkpoint-04/direct.json": "3029a8064d815221beef31106537c9969b75ee9bfe84f3f73de9b57baf8e649a",
+    "snapshots/checkpoint-04/summary.json": "fd758a76e30e40bde7b2d53bf872c0d90b9efeb65e9506da3a2c51398afcd118"
+  }
+}

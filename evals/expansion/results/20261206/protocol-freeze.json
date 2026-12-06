@@ -1,0 +1,18 @@
+{
+  "frozen_before_bulk_results": true,
+  "plan_digests": {
+    "math49": "3b0f4e541372933c81986559fc4238feade94d0aac812c87d1ac42f24918c5bf",
+    "cert8": "d46c230f87fb2c4147f084077567b459982ee9d8e645b6e5080f9e7bdf7f495a",
+    "engineering12": "0dfe2c8a569ad580cd9d96b6779385611df7ce395f3fe8c9513a4b286ad9318d",
+    "erdos68": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d",
+    "codejam48": "48e5c66268ca5a8cd6b5ecfa55d0a63f45a0d82a08c5cf807159b2fa06ac2fd8"
+  },
+  "cohort_digests": {
+    "evals/expansion_math/manifest.json": "76d1cf2347aedb07e78fedd12436a75f572723b530bcdbea4b3cea4682e34b94",
+    "evals/expansion_engineering/manifest.json": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+    "evals/expansion_codejam/manifest.json": "85d437504c48ffd192e3dc2ed4d9f741df292daa936f138baa97e4bae2f783e9"
+  },
+  "observations_so_far": "Initial b01 math direct and owner, engineering b01 direct in progress; no main grades inspected.",
+  "planned_distinct_task_ids": 185,
+  "planned_primary_task_arm_outcomes": 370
+}

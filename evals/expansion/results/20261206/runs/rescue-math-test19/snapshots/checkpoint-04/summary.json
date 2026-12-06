@@ -1,0 +1,67 @@
+{
+  "planned_items": 1,
+  "planned_blocks": 1,
+  "planned_initial_arms": 1,
+  "plan_sha256": "8caa1fb36e6adf21c761952763caeda1c5e5f59514d511095e6596b3934a8c51",
+  "source_hashes_match_current_checkout": true,
+  "host_invocations_started": 1,
+  "core_logical_reservations": 1,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "per_item_worker_seconds": null,
+  "worker_occupancy_basis": "operator launch/return markers, including unseparated host overhead",
+  "statuses": {
+    "direct": {
+      "state": "finished",
+      "items": {
+        "complete": 1
+      },
+      "requests": {
+        "completed": 1
+      },
+      "calls_reserved": 1,
+      "config": {
+        "domain": "math",
+        "driver": "gpt-6.2-sol",
+        "driver_effort": "max",
+        "effort": "max",
+        "max_calls": 1,
+        "max_probes": 0,
+        "mode": "direct",
+        "owner": "gpt-6.2-astra",
+        "policy": "v3",
+        "review": "adaptive"
+      }
+    }
+  },
+  "block_arms": [
+    {
+      "block": "b01",
+      "arm": "direct",
+      "host_invocations_started": 1,
+      "observed_occupancy_seconds": 919.434381,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    }
+  ],
+  "packets": [
+    {
+      "id": "b01-direct",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 1,
+      "available_seconds": 960.0,
+      "packet_sha256": "8cbe5444cabfccc915bc830e827cf3aea79a892197fe93abf2bf48c65b882618",
+      "assignment_sha256": "9269f5eb33e09b9f81cb8d518e248c86c6dc8ea04520021a9c3b0a593345bde4",
+      "source_ref": "/root/rescue_test19_direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T05:04:11.467644+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T05:19:30.902025+00:00",
+      "observed_occupancy_seconds": 919.434381,
+      "accepted_item_responses": 1,
+      "item_reasons": {}
+    }
+  ]
+}

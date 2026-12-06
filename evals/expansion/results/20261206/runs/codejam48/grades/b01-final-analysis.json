@@ -1,0 +1,289 @@
+{
+  "plan_sha256": "48e5c66268ca5a8cd6b5ecfa55d0a63f45a0d82a08c5cf807159b2fa06ac2fd8",
+  "kind": "codejam",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 48,
+  "rows": [
+    {
+      "id": "2015-world_finals-taking_over_the_world",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "6f2a6f5e6725bfd50f55e3e6d62e1c6d73fcf8300152b9f55ba93ef688b88e95",
+          "source_ref": "/root/cj48_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2015-world_finals-taking_over_the_world",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/taking_over_the_world_sample_ts1_input.txt",
+                "cases": 5,
+                "matching": 5,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "53cc908b4f55f870450de8855da80992c70ec830711820d7ddcc2e01fec57409",
+          "source_ref": "/root/cj48_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2015-world_finals-taking_over_the_world",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/taking_over_the_world_sample_ts1_input.txt",
+                "cases": 5,
+                "matching": 5,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "2016-round_3-teaching_assistant",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "b83697458580b36768e0a39f925edfb13888ba870e616b1f4eef20494c829ccc",
+          "source_ref": "/root/cj48_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2016-round_3-teaching_assistant",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/teaching_assistant_sample_ts1_input.txt",
+                "cases": 5,
+                "matching": 5,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "90ed0f32750e8ddce4d5bd6200751392237619658ae64ec6e277238ff67bbbb6",
+          "source_ref": "/root/cj48_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2016-round_3-teaching_assistant",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/teaching_assistant_sample_ts1_input.txt",
+                "cases": 5,
+                "matching": 5,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "2013-round_2-ticket_swapping",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "f0785251ce229d4ffa20eec889294e1e778e9f7683d83ce51ff21ff67ae6ca5f",
+          "source_ref": "/root/cj48_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2013-round_2-ticket_swapping",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/ticket_swapping_sample_ts1_input.txt",
+                "cases": 3,
+                "matching": 3,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 40,
+            "secret_cases_matching": 40
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "08de15979634f5ed9d5b0d534fc13ddf89281373e01e75388eed1f1c454ccbe9",
+          "source_ref": "/root/cj48_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2013-round_2-ticket_swapping",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/ticket_swapping_sample_ts1_input.txt",
+                "cases": 3,
+                "matching": 3,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 40,
+            "secret_cases_matching": 40
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "accepted": 3
+    },
+    "core": {
+      "accepted": 3
+    }
+  },
+  "paired": {
+    "both": 3
+  }
+}

@@ -1,0 +1,9 @@
+The maximum score is 5(n−|b|), where n is the course length and b is the number of Coding moods on odd-numbered days minus the number on even-numbered days. solution.py computes b in one scan, using O(n) time and O(1) auxiliary space per string.
+
+The stack rule makes request/submission pairs noncrossing. An unsubmitted request cannot lie inside a completed pair. Consecutive unsubmitted requests can therefore be paired with each other without disturbing any existing pair. Their number is even, and each new pair earns at least five points, so an optimal schedule pairs every day. A pair with equal endpoint moods earns ten points by requesting their shared topic. A pair with different moods earns five.
+
+Every pair encloses an even number of days and hence uses one odd and one even day. A same-mood pair contributes zero to b, and a different-mood pair contributes at most one in absolute value. At least |b| pairs must therefore have different moods. To attain the bound, repeatedly remove adjacent equal moods and pair them. Removing two adjacent days preserves the parity of every surviving day and leaves b unchanged. The remaining string alternates, so exactly half its length equals |b|. Pair those remaining days consecutively. Reinserting the removed pairs in reverse order preserves noncrossing, giving a legal stack schedule with exactly |b| different-mood pairs.
+
+The executable matched all five sample outputs. An independent search over the two request actions and the legal submission action agreed for all 340 even-length strings through length eight. Interval dynamic programming agreed on all 5,120 strings of lengths ten and twelve. A 150,000-day input containing seven 20,000-day cases also matched its closed-form expected outputs.
+
+FINAL: solution.py computes the exact optimum for both published datasets in linear time and passed the sample and independent checks.

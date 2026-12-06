@@ -1,0 +1,31 @@
+[
+  {
+    "id": "test-19",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "3fdfe71a8bee403e9125e49d8ef2aa6f",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "c8fa5d1c9383387666c59b1fdedc8ae0725219ea891e309b0268f4658063e291",
+        "started": "2026-12-06T05:04:11.405+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a positive integer \\(s\\), consider the following iteration in exact real arithmetic. Let \\(n\\ge1\\), let \\(A\\in\\mathbb R^{n\\times n}\\) satisfy \\(A^\\top=A\\) and \\(v^\\top Av>0\\) for every nonzero \\(v\\in\\mathbb R^n\\), and choose \\(b,x_0\\in\\mathbb R^n\\). Define\n\\[\nx_*=A^{-1}b,\\qquad r_k=b-Ax_k,\\qquad \\|v\\|_A=(v^\\top Av)^{1/2}.\n\\]\nIf \\(r_k=0\\), terminate. Otherwise, set\n\\[\n\\mathcal K_s(A,r_k)=\\operatorname{span}\\{r_k,Ar_k,\\ldots,A^{s-1}r_k\\}\n\\]\nand let \\(x_{k+1}\\) be the unique minimizer of \\(\\|x_*-z\\|_A\\) over \\(z\\in x_k+\\mathcal K_s(A,r_k)\\). Each such minimization is one restart block, so \\(k\\) counts blocks. For a nonterminating orbit, define\n\\[\ny_k=\\frac{r_k}{\\|r_k\\|_2},\\qquad \\|v\\|_2=(v^\\top v)^{1/2}.\n\\]\nDetermine the smallest positive integer \\(s\\) for which there exist \\(n,A,b,x_0\\) as above such that \\(r_k\\ne0\\) for every \\(k\\ge0\\), but \\((y_{2k})_{k\\ge0}\\) does not converge in Euclidean norm. Return \\(+\\infty\\) if no such integer exists.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  }
+]

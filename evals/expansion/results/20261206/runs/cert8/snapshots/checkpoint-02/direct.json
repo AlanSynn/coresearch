@@ -1,0 +1,302 @@
+[
+  {
+    "id": "cert-08",
+    "state": "complete",
+    "answer": "[[411340519227716149383203,21666555693714761309610],[6803298487826435051217540,411340519227716149383203],[224403517704336969924557513090674863160948472041,8912332268928859588025535178967163570016480830]]",
+    "final_text": "Let U = 411340519227716149383203, V = 21666555693714761309610, and W = 224403517704336969924557513090674863160948472041. Take a = U/V, b = 314V/U, and c = W/(UV). All three are positive, and cancellation gives ab = 314, hence area 157.\n\nFor the Pythagorean identity, clearing the common denominator (UV)^2 gives U^4 + 314^2 V^4 = W^2. Both sides evaluate to the integer\n50356938758080675904478428415148993121355253942510969278703974330010718396658421418332558705681.\nThus c is the hypotenuse.\n\nFINAL: [[411340519227716149383203,21666555693714761309610],[6803298487826435051217540,411340519227716149383203],[224403517704336969924557513090674863160948472041,8912332268928859588025535178967163570016480830]]\n",
+    "reason": "direct",
+    "initial_answer": "[[411340519227716149383203,21666555693714761309610],[6803298487826435051217540,411340519227716149383203],[224403517704336969924557513090674863160948472041,8912332268928859588025535178967163570016480830]]",
+    "calls": [
+      {
+        "request_id": "3c63e12d942e4b28a18306796759bfc5",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "b956568648de6f04110d044e777f9a1dfa1c8f9205773895ee3bb14826512e61",
+        "started": "2026-12-06T04:17:28.549+00:00",
+        "finished": "2026-12-06T04:20:40.531+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/cert8_01_direct",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nExhibit the three strictly positive rational side lengths a,b,c of a right triangle of area 157, with c the hypotenuse. Verify a^2+b^2=c^2 and a*b=314 exactly. FINAL: a JSON array of three rational pairs [[numerator(a),denominator(a)],[numerator(b),denominator(b)],[numerator(c),denominator(c)]], with each denominator a positive integer. Any exact triangle satisfying the equations is accepted.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "eb92ff07b8512c9161acbb7250d79b3c912bf31b3ce75f3c3302b79c361b09b8",
+          "batch_id": "b01-direct",
+          "batch_packet_sha256": "244b77ce360cd60e87b708fdd624ebf60180b1b4a1fdf4e4091398494a2657b6",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "b956568648de6f04110d044e777f9a1dfa1c8f9205773895ee3bb14826512e61",
+          "request_id": "3c63e12d942e4b28a18306796759bfc5",
+          "response_sha256": "0ba13e3563612dd424fa76a6fb67819509932c014a4464179f728c51c98cfca8",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/cert8_01_direct",
+          "text": "Let U = 411340519227716149383203, V = 21666555693714761309610, and W = 224403517704336969924557513090674863160948472041. Take a = U/V, b = 314V/U, and c = W/(UV). All three are positive, and cancellation gives ab = 314, hence area 157.\n\nFor the Pythagorean identity, clearing the common denominator (UV)^2 gives U^4 + 314^2 V^4 = W^2. Both sides evaluate to the integer\n50356938758080675904478428415148993121355253942510969278703974330010718396658421418332558705681.\nThus c is the hypotenuse.\n\nFINAL: [[411340519227716149383203,21666555693714761309610],[6803298487826435051217540,411340519227716149383203],[224403517704336969924557513090674863160948472041,8912332268928859588025535178967163570016480830]]\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-06",
+    "state": "complete",
+    "answer": "[1,-1,4,-10,35,-111,484,1,-4,10,-35,111,-484,7,-13,40,-120,501,19,-50,138,-535,81,-181,604,281,-744,1207]",
+    "final_text": "The coordinate change is invertible, with x = a-b+c, y = b-c and z = c. Define L on the degree-six monomials in a,b,c. Assign zero whenever an exponent is odd. On even monomials take L symmetric in a,b, with\nL(a^6) = 198, L(a^4 b^2) = 2, L(a^4 c^2) = 16,\nL(a^2 c^4) = 3, L(a^2 b^2 c^2) = 2, L(c^6) = 1.\nThen L(F) = 2+2+1-3(2) = -1.\n\nIn the cubic monomial basis in a,b,c, different exponent parities give zero cross terms. On the block (a^3, ab^2, ac^2), the quadratic form on coefficients (u,v,w) is\n2(u+v+w)^2 + (14u+w)^2.\nThe same formula holds on the block obtained by interchanging a and b. On (a^2 c, b^2 c, c^3) the form is\n7(u-v)^2 + (3u+3v+w)^2.\nOn the remaining block (abc) it is 2u^2. Thus L(p^2) is nonnegative for every real cubic homogeneous p. The invertible change of coordinates preserves positive semidefiniteness of the cubic moment matrix. Since L(F) is negative, F cannot be a sum of such squares.\n\nThe entries below follow by applying the specified moments to (a-b+c)^i (b-c)^j c^(6-i-j) in the requested order.\n\nFINAL: [1,-1,4,-10,35,-111,484,1,-4,10,-35,111,-484,7,-13,40,-120,501,19,-50,138,-535,81,-181,604,281,-744,1207]\n",
+    "reason": "direct",
+    "initial_answer": "[1,-1,4,-10,35,-111,484,1,-4,10,-35,111,-484,7,-13,40,-120,501,19,-50,138,-535,81,-181,604,281,-744,1207]",
+    "calls": [
+      {
+        "request_id": "ff0a0f5839c443dc88158da67288d405",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "54ecfbee09023da11c0342413238f55ee288c36754175db13f91376566091457",
+        "started": "2026-12-06T04:17:28.552+00:00",
+        "finished": "2026-12-06T04:20:40.534+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/cert8_01_direct",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet a=x+y, b=y+z and c=z. Set F=a^4 b^2 + a^2 b^4 + c^6 - 3 a^2 b^2 c^2. Refute the claim that F is a sum of squares of real homogeneous cubics by constructing an integer-valued functional on the degree-six monomial basis. Give integers L(x^i y^j z^k), i+j+k=6, such that L(F)<0 and the 10-by-10 matrix with entries L(m m') over all degree-three monomials m,m' is positive semidefinite. These conditions prove L(p^2)>=0 for every real homogeneous cubic p. FINAL: the JSON array of 28 integers in order of increasing i=0,...,6, then increasing j=0,...,6-i with k=6-i-j.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "eb92ff07b8512c9161acbb7250d79b3c912bf31b3ce75f3c3302b79c361b09b8",
+          "batch_id": "b01-direct",
+          "batch_packet_sha256": "244b77ce360cd60e87b708fdd624ebf60180b1b4a1fdf4e4091398494a2657b6",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "54ecfbee09023da11c0342413238f55ee288c36754175db13f91376566091457",
+          "request_id": "ff0a0f5839c443dc88158da67288d405",
+          "response_sha256": "8ceaaab8128a09ca7bc2e0fcec8f5f5f3ce19fb2183dff08807ac4ac81afcf23",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/cert8_01_direct",
+          "text": "The coordinate change is invertible, with x = a-b+c, y = b-c and z = c. Define L on the degree-six monomials in a,b,c. Assign zero whenever an exponent is odd. On even monomials take L symmetric in a,b, with\nL(a^6) = 198, L(a^4 b^2) = 2, L(a^4 c^2) = 16,\nL(a^2 c^4) = 3, L(a^2 b^2 c^2) = 2, L(c^6) = 1.\nThen L(F) = 2+2+1-3(2) = -1.\n\nIn the cubic monomial basis in a,b,c, different exponent parities give zero cross terms. On the block (a^3, ab^2, ac^2), the quadratic form on coefficients (u,v,w) is\n2(u+v+w)^2 + (14u+w)^2.\nThe same formula holds on the block obtained by interchanging a and b. On (a^2 c, b^2 c, c^3) the form is\n7(u-v)^2 + (3u+3v+w)^2.\nOn the remaining block (abc) it is 2u^2. Thus L(p^2) is nonnegative for every real cubic homogeneous p. The invertible change of coordinates preserves positive semidefiniteness of the cubic moment matrix. Since L(F) is negative, F cannot be a sum of such squares.\n\nThe entries below follow by applying the specified moments to (a-b+c)^i (b-c)^j c^(6-i-j) in the requested order.\n\nFINAL: [1,-1,4,-10,35,-111,484,1,-4,10,-35,111,-484,7,-13,40,-120,501,19,-50,138,-535,81,-181,604,281,-744,1207]\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-01",
+    "state": "complete",
+    "answer": "[39,59,78,83,89,91,118,125,156,166,178,181,182,199,227,236,250]",
+    "final_text": "Take the union of the three orbits of 39, 59, and 91 under doubling modulo 273. Their lengths are 3, 12, and 2, respectively. The following verification constructs the sorted union and counts each ordered difference exactly once.\n\n```python\nD = sorted({s * 2**j % 273 for s in (39, 59, 91) for j in range(12)})\nassert len(D) == 17\ncounts = [0] * 273\nfor d in D:\n    for e in D:\n        if d != e:\n            counts[(d - e) % 273] += 1\nassert counts == [0] + [1] * 272\n```\n\nFINAL: [39,59,78,83,89,91,118,125,156,166,178,181,182,199,227,236,250]\n",
+    "reason": "direct",
+    "initial_answer": "[39,59,78,83,89,91,118,125,156,166,178,181,182,199,227,236,250]",
+    "calls": [
+      {
+        "request_id": "cfa5ffeb0065434db7a9d17c53e4dc9c",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "2537d2c5713f91a54938f35a66142970fbc76989e2b70efcb313b9ca929f485d",
+        "started": "2026-12-06T04:17:28.554+00:00",
+        "finished": "2026-12-06T04:20:40.536+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/cert8_01_direct",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConstruct a set D of 17 distinct residues in Z/273Z such that every nonzero residue occurs exactly once as d-e among the ordered pairs of distinct elements of D. Give an explicit certificate. FINAL: a JSON array of the 17 integer representatives in [0,272].",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "eb92ff07b8512c9161acbb7250d79b3c912bf31b3ce75f3c3302b79c361b09b8",
+          "batch_id": "b01-direct",
+          "batch_packet_sha256": "244b77ce360cd60e87b708fdd624ebf60180b1b4a1fdf4e4091398494a2657b6",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "2537d2c5713f91a54938f35a66142970fbc76989e2b70efcb313b9ca929f485d",
+          "request_id": "cfa5ffeb0065434db7a9d17c53e4dc9c",
+          "response_sha256": "bf7a5d93b3f753fc3a66801e402ab4e42a5ea524229122bb97b5c7d5b7d956a1",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/cert8_01_direct",
+          "text": "Take the union of the three orbits of 39, 59, and 91 under doubling modulo 273. Their lengths are 3, 12, and 2, respectively. The following verification constructs the sorted union and counts each ordered difference exactly once.\n\n```python\nD = sorted({s * 2**j % 273 for s in (39, 59, 91) for j in range(12)})\nassert len(D) == 17\ncounts = [0] * 273\nfor d in D:\n    for e in D:\n        if d != e:\n            counts[(d - e) % 273] += 1\nassert counts == [0] + [1] * 272\n```\n\nFINAL: [39,59,78,83,89,91,118,125,156,166,178,181,182,199,227,236,250]\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-07",
+    "state": "complete",
+    "answer": "[[-1,1],[-1,2],[-1,2],[0,1],[0,1],[1,2]]",
+    "final_text": "Use F(t) = (t+1)(t+1/2)^2 t^2 (t-1/2). It is monic of degree six. On [-1,1/2] the factor t-1/2 is nonpositive, and every other factor is nonnegative.\n\nSubstituting the given recurrence yields the polynomial identity\n640 F = 6 P_0 + 48 P_1 + 150 P_2 + 312 P_3 + 399 P_4 + 360 P_5 + 165 P_6.\nThis can be checked by expansion: both sides equal 640t^6 + 960t^5 + 160t^4 - 240t^3 - 80t^2. In particular f_0 = 6/640, all coefficients are positive, and F(1) = 9/4.\n\nFor any N vectors from the set, sum F over all N^2 ordered pairs. The P_0 term contributes f_0 N^2. Each other Gegenbauer term contributes a nonnegative quantity by applying its positive semidefinite matrix to the vector of all ones. On the other hand, the diagonal contributes N F(1), and each off-diagonal summand is nonpositive. Thus f_0 N^2 <= N F(1), which for N > 0 gives N <= (9/4)/(6/640) = 240.\n\nFINAL: [[-1,1],[-1,2],[-1,2],[0,1],[0,1],[1,2]]\n",
+    "reason": "direct",
+    "initial_answer": "[[-1,1],[-1,2],[-1,2],[0,1],[0,1],[1,2]]",
+    "calls": [
+      {
+        "request_id": "66f1c29573da4e8398d982fd84aa3d3e",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "a4e3f1713877c207988b7fdc0905120ba1dbe974b2e08f7a999cf8e71119d304",
+        "started": "2026-12-06T04:17:28.557+00:00",
+        "finished": "2026-12-06T04:20:40.538+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/cert8_01_direct",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nCertify that a set of unit vectors in R^8 with inner products at most 1/2 between distinct vectors has size at most 240. Use a monic polynomial F of degree at most 6 that splits over Q. Require F(t)<=0 throughout [-1,1/2]. Write F=sum f_k P_k in the normalized Gegenbauer basis for S^7, where P_0=1, P_1=t, and (k+5)P_k=(2k+4)tP_{k-1}-(k-1)P_{k-2} for k>=2. Require f_0>0, all f_k>=0, and F(1)/f_0<=240. The positive semidefiniteness of the matrices (P_k(<u,v>)) gives the asserted bound. FINAL: a JSON array of the rational roots of F, repeated according to multiplicity, writing each as [integer numerator, positive integer denominator].",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "eb92ff07b8512c9161acbb7250d79b3c912bf31b3ce75f3c3302b79c361b09b8",
+          "batch_id": "b01-direct",
+          "batch_packet_sha256": "244b77ce360cd60e87b708fdd624ebf60180b1b4a1fdf4e4091398494a2657b6",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "a4e3f1713877c207988b7fdc0905120ba1dbe974b2e08f7a999cf8e71119d304",
+          "request_id": "66f1c29573da4e8398d982fd84aa3d3e",
+          "response_sha256": "6350011ddc800979569f346ed7766b0616bf7d2550f642f841084cf6ccf3418f",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/cert8_01_direct",
+          "text": "Use F(t) = (t+1)(t+1/2)^2 t^2 (t-1/2). It is monic of degree six. On [-1,1/2] the factor t-1/2 is nonpositive, and every other factor is nonnegative.\n\nSubstituting the given recurrence yields the polynomial identity\n640 F = 6 P_0 + 48 P_1 + 150 P_2 + 312 P_3 + 399 P_4 + 360 P_5 + 165 P_6.\nThis can be checked by expansion: both sides equal 640t^6 + 960t^5 + 160t^4 - 240t^3 - 80t^2. In particular f_0 = 6/640, all coefficients are positive, and F(1) = 9/4.\n\nFor any N vectors from the set, sum F over all N^2 ordered pairs. The P_0 term contributes f_0 N^2. Each other Gegenbauer term contributes a nonnegative quantity by applying its positive semidefinite matrix to the vector of all ones. On the other hand, the diagonal contributes N F(1), and each off-diagonal summand is nonpositive. Thus f_0 N^2 <= N F(1), which for N > 0 gives N <= (9/4)/(6/640) = 240.\n\nFINAL: [[-1,1],[-1,2],[-1,2],[0,1],[0,1],[1,2]]\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-04",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "93f410b0534544189a405307a898c654",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "3d233d64ab15795cfd3c05a9a2c3ebcd6b28aad6e3757e332dac09a4b7601813",
+        "started": "2026-12-06T04:43:21.623+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConstruct two disjoint sets A and B, each consisting of exactly 10 distinct integers, such that for every k=1,...,9 the sum of the k-th powers of the members of A equals the sum of the k-th powers of the members of B. FINAL: a JSON array [A,B] consisting of the two arrays of 10 integers.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-03",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "1487c75bac3f498aafb19971f7a0162a",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "a443d4107a8112e519e779d10251688606b3e2e5d12c94b4ffa9b61d0c35fd06",
+        "started": "2026-12-06T04:43:21.627+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nGive a basis for a 12-dimensional subspace C of F_2^24 that equals its orthogonal complement for the usual dot product. Every codeword must have Hamming weight divisible by 4, and every nonzero codeword must have Hamming weight at least 8. FINAL: a JSON array of 12 nonnegative integers below 2^24 encoding the basis vectors as bitmasks.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-05",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "ad3c7855cc954d36abb01dac33d671f8",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "d6cc977c89d0b144a0919f9d79501ab119a2dd75c8ed657b9632cbc453cac9c3",
+        "started": "2026-12-06T04:43:21.629+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nDesign a bilinear algorithm over F_2 for multiplying arbitrary 3-by-3 matrices A and B using at most 23 scalar multiplications. Flatten each matrix in row-major order, starting at bit 0. A term [u,v,w] consists of three nonzero 9-bit integer masks. It contributes the output vector w times parity(u & A) times parity(v & B), interpreting flattened A and B as bitmasks. XOR the contributions. The result must equal the row-major product A B for every A,B. FINAL: a JSON array of at most 23 such triples.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-02",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "effd5596a0a04982bdcf7b7315e09ac9",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "0aed574882c2460df0378d1465e261e52d45146bc4b12009fd60510a8abd3627",
+        "started": "2026-12-06T04:43:21.632+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConstruct a simple undirected graph on vertices 0,...,23 having no four pairwise adjacent vertices and no five pairwise nonadjacent vertices. FINAL: a JSON array M of 24 nonnegative integer bitmasks. Bit j of M[i], with bit 0 least significant, is 1 exactly when {i,j} is an edge. The masks must encode a symmetric, loop-free graph. Any labeled solution is accepted.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  }
+]

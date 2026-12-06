@@ -1,0 +1,68 @@
+{
+  "batch": "b01-owner",
+  "source_ref": "/root/cj48_01_owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T04:14:16.895023+00:00",
+  "finished_at": "2026-12-06T04:20:59.196368+00:00",
+  "deadline_at": "2026-12-06T04:30:16.895023+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 402.301345,
+  "observed_elapsed_seconds": 402.301345,
+  "assignment_sha256": "631ff1fa6f8a53cacc665ca2bb5f517659e97ee5317ff33a578e75cc5c6e50c0",
+  "packet_sha256": "5f7162d9aebb813052be450d8f9cd7f82efd1c42b9558f23b67fa5901d2a4f5e",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "2015-world_finals-taking_over_the_world": {
+      "response_file": "answers/2015-world_finals-taking_over_the_world.txt",
+      "response_sha256": "53cc908b4f55f870450de8855da80992c70ec830711820d7ddcc2e01fec57409",
+      "artifacts": [
+        {
+          "file": "artifacts/2015-world_finals-taking_over_the_world/candidate.json",
+          "bytes": 3468,
+          "sha256": "366f3169531294048b7d1ff794618c334f45fbabe7b8c840cd3b24e3cdf3f909",
+          "source_mtime_ns": 1796530859141190457,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 2524,
+      "response_mtime_ns": 1796530694626163482,
+      "reason": null
+    },
+    "2016-round_3-teaching_assistant": {
+      "response_file": "answers/2016-round_3-teaching_assistant.txt",
+      "response_sha256": "90ed0f32750e8ddce4d5bd6200751392237619658ae64ec6e277238ff67bbbb6",
+      "artifacts": [
+        {
+          "file": "artifacts/2016-round_3-teaching_assistant/candidate.json",
+          "bytes": 779,
+          "sha256": "a9777324570750625fa4bc800228b0db4c42a557dbed3408616e522dbf090c97",
+          "source_mtime_ns": 1796530859141583409,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1896,
+      "response_mtime_ns": 1796530772658845842,
+      "reason": null
+    },
+    "2013-round_2-ticket_swapping": {
+      "response_file": "answers/2013-round_2-ticket_swapping.txt",
+      "response_sha256": "08de15979634f5ed9d5b0d534fc13ddf89281373e01e75388eed1f1c454ccbe9",
+      "artifacts": [
+        {
+          "file": "artifacts/2013-round_2-ticket_swapping/candidate.json",
+          "bytes": 1653,
+          "sha256": "6702e5a219e54fddd1e96f12273254446eee1271119bfa17d06b7ed547e29c47",
+          "source_mtime_ns": 1796530859142113360,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1757,
+      "response_mtime_ns": 1796530841878989622,
+      "reason": null
+    }
+  }
+}

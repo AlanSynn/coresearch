@@ -1,0 +1,18 @@
+Let row i, for i from 0 through 11, have ones at coordinate 23 and at i plus each of 0, 1, 5, 6, 7, 9, 11. Its least set bit is i. In any nonempty sum of rows, the smallest selected row index therefore gives a set bit. This proves independence and dimension 12.
+
+The following enumeration checks every codeword once. At each iteration the two halves represent the choices of omitting or including the new row.
+
+```python
+from collections import Counter
+rows = [(2787 << i) | (1 << 23) for i in range(12)]
+words = [0]
+for row in rows:
+    words += [w ^ row for w in words]
+assert Counter(w.bit_count() for w in words) == {
+    0: 1, 8: 759, 12: 2576, 16: 759, 24: 1
+}
+```
+
+Thus all weights are divisible by four, and the minimum nonzero weight is eight. For any two words u and v in the span, twice their support intersection size equals wt(u) + wt(v) - wt(u+v), a multiple of four. Their support intersection has even size, so their binary dot product is zero. The span lies in its orthogonal complement and both spaces have dimension 12, hence they are equal.
+
+FINAL: [8391395,8394182,8399756,8410904,8433200,8477792,8566976,8745344,9102080,9815552,11242496,14096384]

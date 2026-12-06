@@ -1,0 +1,5 @@
+Work in the Euclidean plane with the lattice \(\mathbb Z^2\) of points having integer coordinates. All circles may have arbitrary real centers and positive radii. For a nonnegative integer \(n\), an \(n\)-circle is a circle whose open interior contains exactly \(n\) lattice points; lattice points on its circumference are not counted. An \(n\)-circle is called largest if its radius is at least the radius of every other \(n\)-circle. Call \(n\) strong if a largest \(n\)-circle exists but no largest \((n+1)\)-circle exists.
+
+For a circle \(C\), let \(D(C)=C\cap\mathbb Z^2\) be its set of boundary lattice points. Say that \(D(C)\) has a mirror symmetry if reflection across some affine line in the plane maps \(D(C)\) onto itself.
+
+Determine the smallest strong integer \(n\) for which there exists a largest \(n\)-circle \(C\) such that \(D(C)\) has no mirror symmetry.

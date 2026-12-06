@@ -1,0 +1,222 @@
+{
+  "batch_size": 3,
+  "batches": {
+    "A": [
+      "journal-replay",
+      "paired-outcomes",
+      "capped-allocation"
+    ],
+    "B": [
+      "lease-fencing",
+      "dag-dispatch",
+      "pooled-covariance"
+    ],
+    "C": [
+      "budget-reservations",
+      "artifact-publication",
+      "span-attribution"
+    ],
+    "D": [
+      "json-frames",
+      "watermark-windows",
+      "layered-profiles"
+    ]
+  },
+  "pass_rule": "all frozen acceptance checks pass",
+  "provenance": "Constructed offline research-harness components authored for this comparison.",
+  "schema_version": 1,
+  "sha256": {
+    "bench.py": "c7515377b2bb64ec24811bff9a97a11d9c2caf3c4d467712ca350b8f7e9899e0",
+    "frame.txt": "fd35de43091ff7a71113250a4449d5f3dd98df830998229be5a96b1390921a4a",
+    "runner.py": "5d134351e8bad5b11ad88a4184c34b4c3f585ea949aa2e34433ec8d1244377e2",
+    "tasks/artifact-publication/checks.py": "4ac4ef7658540a58e339a612b4a77db79a917398d0d693e2255249012387e6ef",
+    "tasks/artifact-publication/issue.md": "1f22e49f09102b4da44475237093ae67d9e87322e6bd1441055192ec910325c8",
+    "tasks/artifact-publication/reference/blobs.py": "f02b7fe2c714e5fd9e0c5def6eabf1bc58fc223468485eae69d05cd93b33d185",
+    "tasks/artifact-publication/reference/bundles.py": "36b0ba6a7084f9fc7ba34faa0f69c67a6b3e8beb6a835b39153c6bf5d3576b5a",
+    "tasks/artifact-publication/start/blobs.py": "a75dc963f908224f39178a7fd0cd5b169c8609899ad2e915ac264c3150c4a949",
+    "tasks/artifact-publication/start/bundles.py": "ac7f9ba90dd420fdf9f4ac60951d3c04eb6a047f6cc0a5b2e53eae5c45b8e528",
+    "tasks/budget-reservations/checks.py": "3da621990c73cf8ccb48f9f3faad075038540e5ad69c035b5e2999941fdd44fa",
+    "tasks/budget-reservations/issue.md": "31bc1efd432a167724840745c42cb61423da2a5b068fa099cb087d4c35d4626f",
+    "tasks/budget-reservations/reference/ledger.py": "a7f47a244ac10b72af5df7d0b5ace9f8c2f01c93d0dcea5b7724b9bb7cbf9602",
+    "tasks/budget-reservations/start/ledger.py": "22173a48c6547f5a0dabc636993a9d74877b33f72f8104a6c63929e66e965ac5",
+    "tasks/capped-allocation/checks.py": "3e1688f8354bb491d212a10199f9de1f09a626bb1fb30fc181e5e9bc7a1f71b9",
+    "tasks/capped-allocation/issue.md": "b52ded85cba87bebf1e958b9de2af3a298d2e28bdfc3dc42ae3ca9a81e6fd803",
+    "tasks/capped-allocation/reference/allocation.py": "7d09b4f6d81df78b866cabfbc7631ad3efaac0cc426732bc5ce0f2a3e755836e",
+    "tasks/capped-allocation/start/allocation.py": "fb41678e8f40e19a2fcc20af6ba91623df9254d982b80d29cc2dcc80baf2c7ed",
+    "tasks/dag-dispatch/checks.py": "272f39d3ab70713eed85d88b866c03ca7acb24a0d3a84c8392516eb5febeb0a7",
+    "tasks/dag-dispatch/issue.md": "05aa0e7686b26dbaca317d19c68eaed0509c605cf434a9ec12ffe0232180e7d3",
+    "tasks/dag-dispatch/reference/scheduler.py": "6deb43d00a18a66742abddf3a8ba32c586ceb07797bc3cae57a769e13b785cb9",
+    "tasks/dag-dispatch/start/scheduler.py": "875926b0db31e22bfc8f737cdb5d9bd76cd408621555db9d237515996853fe31",
+    "tasks/journal-replay/checks.py": "3991340611a541f42d04c5674466db3e0af39fd92cad4dc581c9fb34e37fd29b",
+    "tasks/journal-replay/issue.md": "3fb07e3015a8b4a16fd277b0db074305be30e0bfe8a61da07bd806251681b5a7",
+    "tasks/journal-replay/reference/journal.py": "acfe42c624cde75fa6856b9847619573dd4c005d9b52dc4a75610bd83a6b7409",
+    "tasks/journal-replay/start/journal.py": "3df0fa709c15125925509fbdeb7cc1734417a7e8f3b956d5aba5355d6ccbfedc",
+    "tasks/json-frames/checks.py": "c6586668e96673ba08d15efb6b5c1626257cd310d15b6d39aaf09835657dd4eb",
+    "tasks/json-frames/issue.md": "86ca059b939efd91fb88cdc0747adf3dec5a9c941fac0f41cacc44a9ee288fcc",
+    "tasks/json-frames/reference/wire.py": "91b380eaac8847729ed2052d0c831f6006b496b05d0afa37cd037351bd438256",
+    "tasks/json-frames/start/wire.py": "cf9fe6759ef044a61e6dac489b95d6d233186d2325e935d53f2b254aebdfd3b4",
+    "tasks/layered-profiles/checks.py": "67ff59f81475d0ecbdf808ee327c4216fa2924dbf05a57eb1e0fd5d9b039d7a8",
+    "tasks/layered-profiles/issue.md": "fde8636cb219520dd5972fe7a9e42e1a1e01aff4bc241cfb1c562330fbace0e4",
+    "tasks/layered-profiles/reference/layers.py": "89da1aa45e18358575dc2c4fc19790ce0e1ec26a9e9f6a43a11da9c1d2cfa10c",
+    "tasks/layered-profiles/reference/profiles.py": "c471edc7fdd52c9fdab358c6cf1246a1561e2fb5669b97f5de1e003b089d489b",
+    "tasks/layered-profiles/start/layers.py": "05ce364b6d3c75ea24304f15e8c17475e0a1860e84b9884188a97e2b8dc24eae",
+    "tasks/layered-profiles/start/profiles.py": "e6236275361a207a39fef32b1fa20d9d5c1696c238e9d22c2419b8bd54e9870e",
+    "tasks/lease-fencing/checks.py": "8928d5c3e706153aa7024695115c8c65586381bee04cab216318edfe0bcbe5ba",
+    "tasks/lease-fencing/issue.md": "86780d63b9773f383e4ce22cb004090b6d0486cca5b50be29f190d4454cd9916",
+    "tasks/lease-fencing/reference/leases.py": "f5d371f2b88dae614d71e3ef44f0aa6dc5e3205ba7a708d4db7d5cbb3e96fcf6",
+    "tasks/lease-fencing/start/leases.py": "23cdc0276a6d1bcb1e5c4ed1a1f8e87a4272d3c447846eea7b7c4e844589fa54",
+    "tasks/lease-fencing/start/storage.py": "85fd3abd3edc0275792f8745db86eb9989eb74a55d01b011c4e5e5e34ab90117",
+    "tasks/paired-outcomes/checks.py": "526a1427097f733eb2bf0e2c9b6a753d0db0c9563181a84acf2e6318c0194356",
+    "tasks/paired-outcomes/issue.md": "bc5c40ba3fe36a6612c8541c1acbca870de9d6b180e5ff12bd1948768eedf4bf",
+    "tasks/paired-outcomes/reference/report.py": "5d8f1e5fd3dc58af48ad15d4d067b7f29e04b1c6dc8bc0503812885b3a1d92f8",
+    "tasks/paired-outcomes/start/report.py": "6dd52cc4a1818e5007a6d87e16e7a9be8cc21e63707f34e9af341f259c4502f6",
+    "tasks/pooled-covariance/checks.py": "99b3da649bcb976805085375948b45b90a1d46f165580bc99afd3b136278eaa0",
+    "tasks/pooled-covariance/issue.md": "244d75dec128cc3c2e9a9faff50d9341a46f8e2c0a61d64a8571e87d7eebb567",
+    "tasks/pooled-covariance/reference/moments.py": "d3cd2b46b08606f676bc818037e6a2defbdc47f828587ed006bc3f3836b10e3c",
+    "tasks/pooled-covariance/start/moments.py": "b651edd85ba055f87eb2b2fc558b4819fd6c450bea44b4d68a92df73030aa9a5",
+    "tasks/span-attribution/checks.py": "8d4e545a47b219d547ac73a8914f0312eef6faca61ab880aea498727339ec0ab",
+    "tasks/span-attribution/issue.md": "677270a8f5b93c9a33c5de8e4e4f3d8cfdb41001e3fd7e6828a94780ca1d85ce",
+    "tasks/span-attribution/reference/trace_report.py": "6c44fbc706bf8ffa58e2ffa88703d79e88af94c58f72e3137305dd853440cda0",
+    "tasks/span-attribution/start/trace_report.py": "b3e78bb287935c3f4978f2a8c16301a58bf07c9312478b82ee0c4139b3260813",
+    "tasks/watermark-windows/checks.py": "1d8bffba281d857c36a18be04e610d438f6c5a414be9040b84141367ca614977",
+    "tasks/watermark-windows/issue.md": "ae2c50ff02f634a4e15ccdc6be8a277303831373d63d3d9787a1a05d4f386dc6",
+    "tasks/watermark-windows/reference/windows.py": "a087617b7a0f848f927052ae0f3838bc1b841f3abf0576bd77320f6049786113",
+    "tasks/watermark-windows/start/windows.py": "cebf769ed61f6571988d498d7c362b50298649aab99543b3b38ec8839a0d9bed"
+  },
+  "suite": "expansion_engineering",
+  "task_unit": "one independent issue",
+  "tasks": {
+    "artifact-publication": {
+      "issue_sha256": "1f22e49f09102b4da44475237093ae67d9e87322e6bd1441055192ec910325c8",
+      "tests": [
+        "test_corruption_and_repair_are_atomic",
+        "test_empty_and_round_trip",
+        "test_invalid_publication_preserves_manifest",
+        "test_load_rechecks_and_normalizes_failures",
+        "test_manifest_replacement",
+        "test_parallel_install_and_no_residue"
+      ]
+    },
+    "budget-reservations": {
+      "issue_sha256": "31bc1efd432a167724840745c42cb61423da2a5b068fa099cb087d4c35d4626f",
+      "tests": [
+        "test_conflicting_eid",
+        "test_denied_can_retry_new_delivery",
+        "test_duplicate_deliveries_both_outcomes",
+        "test_invalid_inputs",
+        "test_lifecycle_and_zero_hold",
+        "test_overrun_and_isolation"
+      ]
+    },
+    "capped-allocation": {
+      "issue_sha256": "b52ded85cba87bebf1e958b9de2af3a298d2e28bdfc3dc42ae3ca9a81e6fd803",
+      "tests": [
+        "test_exact_large_remainders_and_totals",
+        "test_reject_invalid_without_mutation",
+        "test_remainder_and_stable_ties",
+        "test_saturate_and_redistribute",
+        "test_successive_binding",
+        "test_unused_and_zero"
+      ]
+    },
+    "dag-dispatch": {
+      "issue_sha256": "05aa0e7686b26dbaca317d19c68eaed0509c605cf434a9ec12ffe0232180e7d3",
+      "tests": [
+        "test_downstream_longest_path",
+        "test_invalid_graph_even_if_done",
+        "test_invalid_state_and_oversize_pending",
+        "test_max_not_sum_across_fanout",
+        "test_running_and_skip",
+        "test_snapshot_and_ties"
+      ]
+    },
+    "journal-replay": {
+      "issue_sha256": "3fb07e3015a8b4a16fd277b0db074305be30e0bfe8a61da07bd806251681b5a7",
+      "tests": [
+        "test_bad_committed_records",
+        "test_initial_and_appends",
+        "test_reject_without_changes",
+        "test_repair_preserves_prefix",
+        "test_syncs_committed_record",
+        "test_valid_uncommitted_tail"
+      ]
+    },
+    "json-frames": {
+      "issue_sha256": "86ca059b939efd91fb88cdc0747adf3dec5a9c941fac0f41cacc44a9ee288fcc",
+      "tests": [
+        "test_all_splits_and_coalescing",
+        "test_eof_states",
+        "test_exact_limit_and_early_length_fail",
+        "test_exact_unicode_encoding",
+        "test_malformed_permanent",
+        "test_object_finite_and_limit_validation"
+      ]
+    },
+    "layered-profiles": {
+      "issue_sha256": "fde8636cb219520dd5972fe7a9e42e1a1e01aff4bc241cfb1c562330fbace0e4",
+      "tests": [
+        "test_diamond_applies_ancestor_once",
+        "test_inputs_do_not_alias_return",
+        "test_markers_on_new_and_replaced_subtrees",
+        "test_null_and_list_replacement",
+        "test_order_and_last_override",
+        "test_reachable_failures_only"
+      ]
+    },
+    "lease-fencing": {
+      "issue_sha256": "86780d63b9773f383e4ce22cb004090b6d0486cca5b50be29f190d4454cd9916",
+      "tests": [
+        "test_aba_and_boundary",
+        "test_bad_ttl_no_mutation",
+        "test_busy_including_same_owner",
+        "test_missing_or_expired",
+        "test_parallel_claim_rounds",
+        "test_renew_and_terminal"
+      ]
+    },
+    "paired-outcomes": {
+      "issue_sha256": "bc5c40ba3fe36a6612c8541c1acbca870de9d6b180e5ff12bd1948768eedf4bf",
+      "tests": [
+        "test_bad_row_identity_and_scores",
+        "test_conflicts_even_if_void",
+        "test_earliest_admissible_not_best",
+        "test_ignored_score_missing_and_reversed_arms",
+        "test_order_duplicates_and_scores",
+        "test_timeout_censors"
+      ]
+    },
+    "pooled-covariance": {
+      "issue_sha256": "244d75dec128cc3c2e9a9faff50d9341a46f8e2c0a61d64a8571e87d7eebb567",
+      "tests": [
+        "test_cross_shard_and_self_merge",
+        "test_empty_singleton",
+        "test_frequency_and_ddof",
+        "test_large_weights_and_identity",
+        "test_offset_stability",
+        "test_validation_before_mutation"
+      ]
+    },
+    "span-attribution": {
+      "issue_sha256": "677270a8f5b93c9a33c5de8e4e4f3d8cfdb41001e3fd7e6828a94780ca1d85ce",
+      "tests": [
+        "test_async_extent_and_nested",
+        "test_cycles_and_missing_parents",
+        "test_direct_parent_only_and_roots",
+        "test_invalid_duplicate_extents",
+        "test_touching_zero_and_empty",
+        "test_union_of_sibling_spans"
+      ]
+    },
+    "watermark-windows": {
+      "issue_sha256": "ae2c50ff02f634a4e15ccdc6be8a277303831373d63d3d9787a1a05d4f386dc6",
+      "tests": [
+        "test_conflict_and_retention",
+        "test_edges_and_negative_time",
+        "test_independent_json_resume",
+        "test_open_older_than_watermark",
+        "test_order_and_backwards",
+        "test_width_validation"
+      ]
+    }
+  }
+}

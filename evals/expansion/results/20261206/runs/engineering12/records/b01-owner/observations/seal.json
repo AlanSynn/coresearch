@@ -1,0 +1,68 @@
+{
+  "batch": "b01-owner",
+  "source_ref": "/root/eng12_01_owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T03:54:51.126226+00:00",
+  "finished_at": "2026-12-06T04:04:50.467199+00:00",
+  "deadline_at": "2026-12-06T04:10:51.126226+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 599.340973,
+  "observed_elapsed_seconds": 599.340973,
+  "assignment_sha256": "26ea010ef1123d296ef596b0627bd59c70e50c722720f8cdb24049461a14bcaf",
+  "packet_sha256": "d0d8307336a77b4882bc7e24310219d0dadbcfb5af935e6f2e37d1d4fcde9621",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "layered-profiles": {
+      "response_file": "answers/layered-profiles.txt",
+      "response_sha256": "25182c26aea8fe7813ee16266243d8abbf4385206675342aa8d11005dd8ff420",
+      "artifacts": [
+        {
+          "file": "artifacts/layered-profiles/candidate.json",
+          "bytes": 2495,
+          "sha256": "c2b7ba301830e4ef8f6c1d04116f83780fa6945dae853853570e06dea629c764",
+          "source_mtime_ns": 1796529890395576742,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1032,
+      "response_mtime_ns": 1796529488623984505,
+      "reason": null
+    },
+    "artifact-publication": {
+      "response_file": "answers/artifact-publication.txt",
+      "response_sha256": "b2de0c5acdab31a5422e66b01e52f228f1f4f7dc887d2430d770e9f7eb9b06c7",
+      "artifacts": [
+        {
+          "file": "artifacts/artifact-publication/candidate.json",
+          "bytes": 2604,
+          "sha256": "df36cd810d23a549d8943d04e4ac3d293144f84bf31fe2be0135359861fb7931",
+          "source_mtime_ns": 1796529890396168603,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1169,
+      "response_mtime_ns": 1796529666621299523,
+      "reason": null
+    },
+    "lease-fencing": {
+      "response_file": "answers/lease-fencing.txt",
+      "response_sha256": "b1678f3a06812abe06159e183880651659d194fb251c65988ac01fa4f705b60b",
+      "artifacts": [
+        {
+          "file": "artifacts/lease-fencing/candidate.json",
+          "bytes": 2425,
+          "sha256": "f90c7f27269b1cd487d5755164cd2ecd2f3f281ad54b1899e5cc66a89728a202",
+          "source_mtime_ns": 1796529890396671800,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1163,
+      "response_mtime_ns": 1796529866186833588,
+      "reason": null
+    }
+  }
+}

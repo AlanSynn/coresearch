@@ -1,0 +1,13 @@
+Implemented `solution.py` for programs with up to two loops on the full circle of 2⁴⁰ locations.
+
+The program stores each crate count minus one as a byte modulo 256. A loop stops when its endpoint byte is zero. Let d be the body's net displacement and A its map of byte changes relative to the start of one iteration. After m iterations, the body has contributed A[d] + A[2d] + … + A[md] to the endpoint, with offsets taken modulo the circle size M. This follows by measuring the endpoint relative to the start of each preceding iteration. For d = 0, testing the first 256 iterations suffices.
+
+For moving loops, the sequence of endpoints repeats every L = M / gcd(M, d) iterations. The accumulated change over each complete period is a fixed byte. Within one period, the running sum changes only at the visit times of offsets in A. The implementation finds these times by modular inversion. For any byte seen in the first period, a table gives the earliest later period, including period zero, in which that byte becomes zero.
+
+To carry the first loop's writes into the second, the implementation orients the first loop so its drift is positive. On the unrolled line, the writes have a periodic pattern with period d. It groups offsets by residue modulo d and computes the finite corrections at the two ends of the repeated interval by prefix sums. Folding the interval around the circle leaves two arcs, each with a periodic pattern, plus O(n) exceptional cells for a program of length n. A stationary first loop produces only exceptional cells.
+
+The second loop splits its endpoint period wherever the running sum changes, an endpoint encounters an exceptional cell, or the truck crosses an arc boundary. In each resulting interval, the truck follows one byte pattern with a fixed stride. Precomputed positions and binary search give the first occurrence of each possible byte. Comparing the resulting iteration numbers gives the earliest exit. Multiplying each loop's iteration count by its body movement count and adding the straight-line moves gives the requested result.
+
+The algorithm takes O(256 n log(n + 1)) time and O(n + 256) space per program. It matched all four supplied sample outputs. On small circles, direct simulation agreed on 4,000 random two-loop programs, and direct accumulation matched 3,000 randomly generated first-loop tapes at every cell. On the full circle, 20 programs of the maximum length 2,000 matched independently calculated answers requiring hundreds of complete endpoint periods. That file ran in 0.061 seconds locally.
+
+The implementation computes exact movement counts for both published datasets, including loops that make repeated trips around the full circle.

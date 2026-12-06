@@ -1,0 +1,14 @@
+Take D as in the final array. The following exact check enumerates the 17·16 ordered differences. Each table entry counts the ordered pairs producing its index.
+
+    D = [39,59,78,83,89,91,118,125,156,166,178,181,182,199,227,236,250]
+    assert len(D) == len(set(D)) == 17
+    counts = [0] * 273
+    for d in D:
+        for e in D:
+            if d != e:
+                counts[(d-e) % 273] += 1
+    assert counts == [0] + [1] * 272
+
+The resulting table has a zero at index 0 and a one at every index from 1 through 272, as required.
+
+FINAL: [39,59,78,83,89,91,118,125,156,166,178,181,182,199,227,236,250]

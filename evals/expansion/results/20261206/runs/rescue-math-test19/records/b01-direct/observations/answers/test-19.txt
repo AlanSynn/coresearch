@@ -1,0 +1,55 @@
+I can rule out \(s=1\). More generally, a counterexample would need at least \(s+3\) distinct active eigenvalues initially, and at least \(s+2\) distinct eigenvalues across the supports of its even subsequential limits. I do not determine whether such an orbit exists.
+
+Write the residual in the orthonormal basis consisting of its initial unit projection in each active eigenspace, with distinct eigenvalues \(\lambda_i\). A block produces a residual \(P(A)r_k\) with \(\deg P\le s\), \(P(0)=1\), orthogonal to \(A^j r_k\) for \(0\le j<s\). This follows by differentiating the squared energy error in each search direction. On a nonterminating orbit at least \(s+1\) eigenvalues are active at every step, since otherwise a polynomial admissible for a block could annihilate the residual.
+
+Let \(w_{k,i}=y_{k,i}^2\), and let \(p_k\) be the monic degree-\(s\) polynomial orthogonal to degrees below \(s\) for these weights. Its \(s\) roots lie in the positive spectral interval: if it had fewer than \(s\) sign changes in the interior, multiplying it by the product of the corresponding linear factors would contradict orthogonality. Thus \(P=p_k/p_k(0)\) and \(\operatorname{sign}p_k(0)=(-1)^s\). Put \(u_k=(-1)^{sk}y_k\) and \(h_k=\|p_k(A)u_k\|_2>0\). Then
+\[
+u_{k+1}=p_k(A)u_k/h_k,\qquad u_{k+1}\perp A^j u_k\quad(0\le j<s).
+\]
+Because \(p_{k+1}-p_k\) has degree less than \(s\), these relations give
+\[
+h_{k+1}\langle u_{k+2},u_k\rangle
+=\langle u_{k+1},p_{k+1}(A)u_k\rangle=h_k.
+\]
+In particular \(h_k\) increases to \(h>0\). It is bounded above by \(\|A^s\|_2\), since the monic orthogonal polynomial minimizes the weighted norm among monic polynomials. Consequently
+\[
+\sum_{k\ge0}\|u_{k+2}-u_k\|_2^2
+=\sum_{k\ge0}2(1-h_k/h_{k+1})<\infty.
+\]
+
+In fact the monic polynomials converge on each parity. To see this, fix \(0\le j<s\) and expand the square in
+\[
+\sum_i w_{k+2,i}p_k(\lambda_i)\lambda_i^j
+=\sum_i (u_{k+2,i}-u_{k,i})^2p_k(\lambda_i)\lambda_i^j.
+\]
+The cross term vanishes by \(p_k(A)u_k=h_ku_{k+1}\) and \(u_{k+2}\perp A^ju_{k+1}\). The remaining \(w_k\) term vanishes by orthogonality. The coefficients of \(p_k\) are bounded since all roots lie in the spectral interval. The Gram matrices of \(1,x,\ldots,x^{s-1}\) for the weights \(w_k\) have uniformly bounded inverses. Indeed any limiting weight vector has at least \(s+1\) support points: otherwise a fixed monic polynomial of degree \(s\) vanishing on its support would make \(h_k\) tend to zero on that subsequence. Compactness and the Vandermonde rank now give the uniform bound.
+
+The left side of the displayed identity is unchanged if \(p_k\) is replaced by \(p_k-p_{k+2}\). Applying the inverse Gram matrix to the identities for \(0\le j<s\) therefore bounds the coefficient norm of \(p_k-p_{k+2}\) by \(C\|u_{k+2}-u_k\|_2^2\). This proves coefficientwise convergence to monic polynomials \(p,q\) along even and odd indices. Since
+\[
+u_{k+2,i}=\frac{p_k(\lambda_i)p_{k+1}(\lambda_i)}{h_kh_{k+1}}u_{k,i},
+\]
+all subsequential limits are supported on \(S=\{\lambda_i:p(\lambda_i)q(\lambda_i)=h^2\}\). Hence \(s+1\le |S|\le 2s\).
+
+If \(|S|=s+1\), each limiting even weight vector \(w\) satisfies \(\sum_i w_i p(\lambda_i)\lambda_i^j=0\) for \(0\le j<s\). On \(S\), these equations have a one-dimensional nullspace by the Vandermonde rank and the fact that \(p\) is nonzero there. Normalization makes \(w\) unique. Even coordinate signs on \(S\) eventually stay fixed since their two-step multipliers tend to \(1\). All other coordinates vanish in the limit. This proves convergence of \(y_{2k}=u_{2k}\), in particular for \(s=1\), where \(|S|=2\) is forced. The same argument applies if the union of the even limit supports has \(s+1\) points.
+
+One can also rule out an orbit with just \(s+2\) active eigenvalues. Drop any finitely eliminated coordinates and start after the last elimination. The only remaining case to check is \(S\) equal to all \(s+2\) nodes. Define
+\[
+c_{k,i}=w_{k,i}p_k(\lambda_i)/h_k^2 .
+\]
+The moment equations for \(c_k\) are \(\sum_i c_{k,i}\lambda_i^j=0\) for \(0\le j<s\) and \(\sum_i c_{k,i}\lambda_i^s=1\). The last follows by monicity and orthogonality. The solutions form an affine line, so write \(c_k=c_*+t_kv\) for a fixed nonzero null vector \(v\). Since \(c_{k,i}/w_{k,i}\) is the value of a degree-\(s\) polynomial, \(\sum_i v_i c_{k,i}/w_{k,i}=0\). Also \(w_{k+1,i}=p_k(\lambda_i)c_{k,i}=h_k^2c_{k,i}^2/w_{k,i}\). In particular \(c_{k,i}/c_{k-1,i}=p_k(\lambda_i)p_{k-1}(\lambda_i)/h_k^2\to1\) at every node.
+
+With \(\Delta_k=t_k-t_{k-1}\), these identities give
+\[
+\Delta_{k+1}\sum_i\frac{v_i^2}{w_{k+1,i}}
+=\frac{h_{k-1}^2}{h_k^2}\Delta_k
+\sum_i\frac{v_i^2c_{k-1,i}}{w_{k-1,i}c_{k,i}}.
+\]
+Indeed the left side equals \(-\sum_i v_i c_{k,i}/w_{k+1,i}\). Substitute the weight recurrence twice and use \(c_{k-1,i}^2/c_{k,i}=c_{k-1,i}-\Delta_k v_i c_{k-1,i}/c_{k,i}\). The term linear in \(c_{k-1,i}\) sums to zero. Both sums in the display are eventually positive, so \(t_k\) is eventually monotone. It is bounded since \(c_{k,i}=u_{k,i}u_{k+1,i}/h_k\). Thus \(c_k\) converges, and \(w_{2k,i}=p_{2k-1}(\lambda_i)c_{2k-1,i}\) converges as well. The even signs stabilize as before.
+
+The outstanding step is to control the weights when there are more active eigenvalues and the limiting support equations have a multidimensional nullspace. This ambiguity is real even when the polynomials and \(h\) are specified. For \(s=2\) and eigenvalues \(1,2,4,5\), take the positive weights
+\[
+(a,\,2a-1/4,\,3/4-2a,\,1/2-a),\qquad 1/8<a<3/8.
+\]
+The same \(p=q=(x-3)^2-5/2\) is orthogonal to \(1,x\) for every one of these distributions, and \(p(\lambda_i)^2=9/4\) at every node. Each distribution thus gives its own constant even subsequence. This family explains why the polynomial limits and the vanishing two-step difference alone do not resolve the general case. It does not supply an orbit with a nonconvergent even subsequence.
+
+FINAL: Undetermined here. Any finite answer is at least 2.

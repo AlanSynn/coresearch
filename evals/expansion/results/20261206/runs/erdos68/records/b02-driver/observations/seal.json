@@ -1,0 +1,36 @@
+{
+  "batch": "b02-driver",
+  "source_ref": "/root/e68_02_driver",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T05:01:41.193567+00:00",
+  "finished_at": "2026-12-06T05:03:17.415368+00:00",
+  "deadline_at": "2026-12-06T05:03:31.217857+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 96.221801,
+  "observed_elapsed_seconds": 96.221801,
+  "assignment_sha256": "efa185a2ef61d2eba75ff3f202a7514e9f0188cf3768f68ee0081ee9138d9a17",
+  "packet_sha256": "9eaa78166912a71c5ef27a80abd5370bf4bb6eb28ab00a081a2eb0b09f65f2a4",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "Erdos5.erdos_5": {
+      "response_file": "answers/Erdos5.erdos_5.txt",
+      "response_sha256": "e2dd7a2c9cd69cbf5e991e8dfe5c6610cc4840fced0e4f4609a23870b4a54857",
+      "artifacts": [
+        {
+          "file": "artifacts/Erdos5.erdos_5/candidate.json",
+          "bytes": 16409,
+          "sha256": "e24b5ca7adf3bdccb01c58eeb5b128527cde013a507ed9c3a487ee874c3e3aad",
+          "source_mtime_ns": 1796533397359026971,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1214,
+      "response_mtime_ns": 1796533373683545087,
+      "reason": null
+    }
+  }
+}

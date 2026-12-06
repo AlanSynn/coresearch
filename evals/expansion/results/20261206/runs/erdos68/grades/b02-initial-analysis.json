@@ -1,0 +1,139 @@
+{
+  "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d",
+  "kind": "erdos",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 68,
+  "rows": [
+    {
+      "id": "Erdos5.erdos_5",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "e317cc5055c88d06b95e05c223744ba57192c59adee3fc9b629974ca985855be",
+          "source_ref": "/root/e68_02_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "dda6d9a31e695b3a18238cd6cf35582ab6cff400af6cf0c48dcc09997322136b",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-direct/observations/artifacts/Erdos5.erdos_5/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "a9ba7d186d113f430af8ffa5e82bd30f3c3e275cebe557e4f1ac0f6384234cba",
+          "source_ref": "/root/e68_02_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "4150c90830c54e34440dfd2b775d316af0d20c6db8a2fff640a4ea0b1bbd5b3a",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-owner/observations/artifacts/Erdos5.erdos_5/candidate.json",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "Erdos713.erdos_713.parts.i",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "10cbaa71c6fd324b5dc9ecfdd576e2c75f90e78e96d532f1c7514d1de0058c1d",
+          "source_ref": "/root/e68_02_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "ba6926b60416e95076b4be4e6cf6400b93cbb67d14763c9ea3de26e34da34c5e",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-direct/observations/artifacts/Erdos713.erdos_713.parts.i/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "44a1e21437a9d7aea6178332697325b9bb9dc2ff5714bfa0df3194885281d0d8",
+          "source_ref": "/root/e68_02_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "2eff75ac85b2557a523368f525568178798bc3f24d41168866e5869b147ad47a",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-owner/observations/artifacts/Erdos713.erdos_713.parts.i/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "Erdos1057.erdos_1057",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "38c63fb333cf2bf8457c998867fe1cf96e800314de94ef45f42e249b10379441",
+          "source_ref": "/root/e68_02_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "8343fdf24f8228082029e33e581c6451f418c11ec9a2595e2bceddd625ad0d87",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-direct/observations/artifacts/Erdos1057.erdos_1057/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "11bad0163ca0012757ed8b2748dc3c87c4017c3d8e167b9be5cbc8ca9b3c67c0",
+          "source_ref": "/root/e68_02_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "52336bef848707c3fdb946809fd615e58e122ec2c171807be43edb44a6509992",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-owner/observations/artifacts/Erdos1057.erdos_1057/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "Erdos1159.erdos_1159",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "149ad8995be03a07034c572424642b1ca25543bc02b2d99e1145c7556bde1a31",
+          "source_ref": "/root/e68_02_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "6c3b31c85fe2b6731b2a5e184b14ec0a17c7fecff544a6c41dbd761d9d6489ea",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-direct/observations/artifacts/Erdos1159.erdos_1159/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "f6756c4c6ca0307a8b5eed17728068643c3246b6996eac688de554ade8968b10",
+          "source_ref": "/root/e68_02_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "d5d4b763b81742aaf552501e3e95ac2d337debeb221335fb868bb59721b1d856",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-owner/observations/artifacts/Erdos1159.erdos_1159/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "no_complete_submission": 4
+    },
+    "core": {
+      "no_complete_submission": 4
+    }
+  },
+  "paired": {
+    "neither": 4
+  }
+}

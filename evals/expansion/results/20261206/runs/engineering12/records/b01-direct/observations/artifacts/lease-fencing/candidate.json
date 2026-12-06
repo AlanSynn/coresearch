@@ -1,0 +1,12 @@
+{
+  "leases.py": {
+    "text": "from contextlib import closing\n\nfrom storage import connect\n\n\n_LIVE_LEASE = \"job = ? AND owner = ? AND epoch = ? AND done = 0 AND until > ?\"\n\n\ndef _check_ttl(ttl):\n    if ttl <= 0:\n        raise ValueError(\"ttl must be positive\")\n\n\ndef claim(path, job, owner, now, ttl):\n    _check_ttl(ttl)\n    with closing(connect(path)) as db, db:\n        row = db.execute(\n            \"\"\"\n            INSERT INTO jobs (job, owner, epoch, until, done) VALUES (?, ?, 1, ?, 0)\n            ON CONFLICT(job) DO UPDATE SET\n                owner = excluded.owner,\n                epoch = jobs.epoch + 1,\n                until = excluded.until\n            WHERE jobs.done = 0 AND jobs.until <= ?\n            RETURNING epoch\n            \"\"\",\n            (job, owner, now + ttl, now),\n        ).fetchone()\n        return row[0] if row is not None else None\n\n\ndef renew(path, job, owner, epoch, now, ttl):\n    _check_ttl(ttl)\n    with closing(connect(path)) as db, db:\n        updated = db.execute(\n            \"UPDATE jobs SET until = ? WHERE \" + _LIVE_LEASE,\n            (now + ttl, job, owner, epoch, now),\n        )\n        return updated.rowcount == 1\n\n\ndef finish(path, job, owner, epoch, now):\n    with closing(connect(path)) as db, db:\n        updated = db.execute(\n            \"UPDATE jobs SET done = 1 WHERE \" + _LIVE_LEASE,\n            (job, owner, epoch, now),\n        )\n        return updated.rowcount == 1\n",
+    "sha256": "6a49bc702f2f79d8c0bcc8a014d3b1b053ec2eeef1ede08786281a4f3997a9ff",
+    "mtime_ns": 1796529192827621293
+  },
+  "storage.py": {
+    "text": "import sqlite3\n\n\ndef connect(path):\n    db = sqlite3.connect(path, timeout=10)\n    db.execute(\"CREATE TABLE IF NOT EXISTS jobs (job TEXT PRIMARY KEY, owner TEXT, \"\n               \"epoch INTEGER NOT NULL, until INTEGER NOT NULL, done INTEGER NOT NULL)\")\n    return db\n",
+    "sha256": "85fd3abd3edc0275792f8745db86eb9989eb74a55d01b011c4e5e5e34ab90117",
+    "mtime_ns": 1796527894108234352
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "observed_at_utc": "2026-11-30T20:04:23.781549+00:00",
+  "exit_code": 2,
+  "capabilities": {
+    "host_binaries": {
+      "docker": false,
+      "lean": false,
+      "lake": false,
+      "sage": false,
+      "landrun": false,
+      "lean4export": false,
+      "comparator": false
+    },
+    "docker_server": null,
+    "local_landlock_abi": null,
+    "local_landlock_error": "[Errno 38] Landlock ABI query: Function not implemented",
+    "docker_available": false
+  },
+  "cohort_manifest_sha256": "e1d00d996c18e8c04a65c6849b96a3331c7bc191a6cbd066dc78c09bdfeb1747",
+  "cohort_statements": 68,
+  "distinct_problem_numbers": 65,
+  "planned_paired_solver_attempts": 136,
+  "observed_solver_attempts": 0,
+  "formal_benchmark_score": null
+}

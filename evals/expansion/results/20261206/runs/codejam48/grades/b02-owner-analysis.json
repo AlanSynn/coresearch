@@ -1,0 +1,181 @@
+{
+  "plan_sha256": "48e5c66268ca5a8cd6b5ecfa55d0a63f45a0d82a08c5cf807159b2fa06ac2fd8",
+  "kind": "codejam",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 48,
+  "rows": [
+    {
+      "id": "2011-round_2-spinning_blade",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "a487a7de9c81679c1554440b3949a9ad4d456cbba787b14dabb5ab075c10f513",
+          "source_ref": "/root/cj48_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2011-round_2-spinning_blade",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/spinning_blade_sample_ts1_input.txt",
+                "cases": 2,
+                "matching": 2,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 40,
+            "secret_cases_matching": 40
+          },
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "2010-world_finals-candy_store",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "b4d6a17853975b8230a84f9857e8aff0a4df3a4de6fbfc64b4b1e8779d165b51",
+          "source_ref": "/root/cj48_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2010-world_finals-candy_store",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/candy_store_sample_ts1_input.txt",
+                "cases": 4,
+                "matching": 4,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "2010-world_finals-city_tour",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "0f5e1ed25b6e8b77ecfbb1645d9c080c575969e7eb03f244c5aef4a38eb37d86",
+          "source_ref": "/root/cj48_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2010-world_finals-city_tour",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/city_tour_sample_ts1_input.txt",
+                "cases": 2,
+                "matching": 2,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 50,
+                "matching": 50,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 50,
+                "matching": 50,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 100,
+            "secret_cases_matching": 100
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "no_in_budget_owner_submission": 3
+    },
+    "core": {
+      "accepted": 3
+    }
+  },
+  "paired": {
+    "core_only": 3
+  }
+}

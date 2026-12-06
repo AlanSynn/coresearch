@@ -1,0 +1,118 @@
+{
+  "plan_sha256": "3b0f4e541372933c81986559fc4238feade94d0aac812c87d1ac42f24918c5bf",
+  "kind": "math",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 49,
+  "rows": [
+    {
+      "id": "supp-21",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "46b6a5dc539b6623a956c1d18450d41358a9a97f83a8a3b8ae96414dd0953fc3",
+          "source_ref": "/root/m49_01_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "5da7f45e51f32584bd055d9a7f692cad250174541c320ee79422f0ad026592b0",
+          "source_ref": "/root/m49_01_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "supp-14",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "84fb9f966f1b0cca5115f42334c5500656260196a7d742b9a4d4ef020cb51e7c",
+          "source_ref": "/root/m49_01_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "1c79da1989be15092b3750dd69c8bacd34bfd919f34f3c3c8b35fa438efd8ea4",
+          "source_ref": "/root/m49_01_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "test-06",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "a53511d025f305f4b0fc81e5641d36a659437f03a62536bb2430f9147618ef27",
+          "source_ref": "/root/m49_01_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "0743cc8f7631175d3768735017c668d421515f80746394a2738cc0ad36960dc1",
+          "source_ref": "/root/m49_01_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "test-13",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "58d1486fe0380e5ba54af27eae3b2f739c0d6d93bb8299fbd88304856db2ff1d",
+          "source_ref": "/root/m49_01_direct",
+          "accepted": false,
+          "status": "malformed_final",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "006e7fe3a4d3aefb1bb93a5720dc6f0db0efb35b02511783ed92d6e2539d20db",
+          "source_ref": "/root/m49_01_owner",
+          "accepted": false,
+          "status": "wrong_integer",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "correct_integer": 3,
+      "malformed_final": 1
+    },
+    "core": {
+      "correct_integer": 3,
+      "wrong_integer": 1
+    }
+  },
+  "paired": {
+    "both": 3,
+    "neither": 1
+  }
+}

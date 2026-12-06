@@ -1,0 +1,14 @@
+{
+  "archived_at": "2026-12-06T05:16:57.669397+00:00",
+  "source_run": "/workspace/scratch/36a70ac50998/core-scale-live/deep23",
+  "sealed_or_empty_packets": [],
+  "provider_tokens": null,
+  "files": {
+    "plan.json": "ea064837228494b07e0ffd2f80d8757d0f91b00dda3a78f6ee4b4c35107b9f62",
+    "plan.sha256": "17801669cf60404afaa630592e8866ab36159ad415b202b8367386898b58d6aa",
+    "questions.jsonl": "b3bd2688d43600a533bb14e5817f386eb84a9b3a40c9fba14f9ffbe5c162855d",
+    "snapshots/checkpoint-03/core.json": "165319a83e08cc07ab71776b417da2e9365d02bc81549e7a48dc360d818c0775",
+    "snapshots/checkpoint-03/direct.json": "c1dfdfe8e717418194c7be71cdb3b3f8e75c01cbc5f689c18931dd9dc2f58acf",
+    "snapshots/checkpoint-03/summary.json": "797053f817a5270ab15ddf2900d9b1e154e1bac56fc5144f303563fefced9667"
+  }
+}

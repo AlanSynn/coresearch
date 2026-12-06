@@ -1,0 +1,7 @@
+{
+  "solution.py": {
+    "text": "import sys\n\n\ndef minimum_swaps(remaining):\n    swaps = 0\n    for position in range(len(remaining)):\n        for rank, last_one in enumerate(remaining):\n            if last_one <= position:\n                # Moving this row to the front crosses every preceding row.\n                swaps += rank\n                remaining.pop(rank)\n                break\n    return swaps\n\n\ndef main():\n    read = sys.stdin.buffer.readline\n    answers = []\n    for case in range(1, int(read()) + 1):\n        n = int(read())\n        last_ones = [read().rfind(b'1') for _ in range(n)]\n        answers.append(f\"Case #{case}: {minimum_swaps(last_ones)}\")\n    print(\"\\n\".join(answers))\n\n\nif __name__ == '__main__':\n    main()\n",
+    "sha256": "cb678efcf480f7b139de722e4d2ef2b568b5156dabc350aac5ab20b8e41e517d",
+    "mtime_ns": 1796535606541091657
+  }
+}

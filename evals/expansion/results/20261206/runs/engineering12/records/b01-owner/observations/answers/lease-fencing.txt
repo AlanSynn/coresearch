@@ -1,0 +1,5 @@
+FINAL: Implemented lease fencing on the existing SQLite jobs schema. Each acquisition of an absent or expired unfinished job returns a new epoch. Renew and finish accept only the live lease with the matching owner and epoch.
+
+In leases.py, claim takes a SQLite write lock before checking eligibility and holds it through commit. The first claim returns epoch 1, and reacquisition increments the stored epoch even for the same owner. Renew and finish check owner, epoch, completion, and the strict expiration bound in their UPDATE statements. Claim and renew reject a nonpositive TTL before opening the database. Connections close on success, rejection, and errors, including schema setup errors in storage.py.
+
+Five races with 12 independent processes each produced exactly one winner per acquisition and successive epochs 1 through 5. At the next expiration, a same-owner claimant acquired epoch 6 while stale renewals and finishes all failed. Further checks covered persistent completion across process restarts, shortened and extended renewals, rollback and connection closure on injected errors, and 1,500 operations compared with an independent state model.

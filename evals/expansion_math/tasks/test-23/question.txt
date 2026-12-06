@@ -1,0 +1,16 @@
+Work in Euclidean \(\mathbb R^3\). A tetrahedron is nondegenerate when its four vertices are affinely independent, and it is regular when its six edge lengths have a common positive value.
+
+For a nondegenerate tetrahedron \(T=ABCD\), let \(\theta_{XY}\in(0,\pi)\) be the interior dihedral angle along an edge \(XY\). If \(Z\) is a vertex not on that edge, denote by \((XY)_Z\) the one of the two internal trisecting planes through \(XY\) adjacent to the face \(XYZ\): its angular distance from that face, measured inside the interior dihedral wedge, is \(\theta_{XY}/3\). Define the Morley tetrahedron \(\mathcal M(T)=A'B'C'D'\) by
+\[
+\begin{aligned}
+A'&=(BC)_D\cap(CD)_B\cap(DB)_C,\\
+B'&=(AC)_D\cap(CD)_A\cap(DA)_C,\\
+C'&=(AB)_D\cap(BD)_A\cap(DA)_B,\\
+D'&=(AB)_C\cap(BC)_A\cap(CA)_B.
+\end{aligned}
+\]
+Each displayed intersection consists of a single point.
+
+Identify two tetrahedra when a similarity \(x\mapsto rQx+t\), where \(r>0\), \(Q\) is an orthogonal real \(3\times3\) matrix, and \(t\in\mathbb R^3\), maps the vertex set of one onto that of the other; vertex labels are ignored.
+
+Determine the number of similarity classes of nondegenerate, nonregular tetrahedra \(T\) such that \(\mathcal M(T)\) is regular and some Euclidean isometry other than the identity maps the vertex set of \(T\) onto itself.

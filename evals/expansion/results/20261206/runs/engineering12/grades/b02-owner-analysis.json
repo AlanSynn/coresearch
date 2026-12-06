@@ -1,0 +1,130 @@
+{
+  "plan_sha256": "0dfe2c8a569ad580cd9d96b6779385611df7ce395f3fe8c9513a4b286ad9318d",
+  "kind": "engineering",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 12,
+  "rows": [
+    {
+      "id": "journal-replay",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "5441d4dc95f1a65fd1f12c5a1aaf015fa8b5caf3a677f302db914b87180531bb",
+          "source_ref": "/root/eng12_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "journal-replay",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_bad_committed_records",
+              "test_initial_and_appends",
+              "test_reject_without_changes",
+              "test_repair_preserves_prefix",
+              "test_syncs_committed_record",
+              "test_valid_uncommitted_tail"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "budget-reservations",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "864ccfe720e1df768690681c78389060179b7ad5c69cfd65e23c7592195a2b31",
+          "source_ref": "/root/eng12_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "budget-reservations",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_conflicting_eid",
+              "test_denied_can_retry_new_delivery",
+              "test_duplicate_deliveries_both_outcomes",
+              "test_invalid_inputs",
+              "test_lifecycle_and_zero_hold",
+              "test_overrun_and_isolation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "json-frames",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "677299467bbb2e8026d34dd2737cc6f4e50f684e2740e70c31cb5d2c50e15146",
+          "source_ref": "/root/eng12_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "json-frames",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_all_splits_and_coalescing",
+              "test_eof_states",
+              "test_exact_limit_and_early_length_fail",
+              "test_exact_unicode_encoding",
+              "test_malformed_permanent",
+              "test_object_finite_and_limit_validation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "no_in_budget_owner_submission": 3
+    },
+    "core": {
+      "accepted": 3
+    }
+  },
+  "paired": {
+    "core_only": 3
+  }
+}

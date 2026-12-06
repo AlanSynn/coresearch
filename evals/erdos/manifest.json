@@ -1,0 +1,623 @@
+{
+  "repository": "https://github.com/epoch-research/LeanOpenProblems",
+  "revision": "77882c437ca1dfefab3b27fa00f1d29788100311",
+  "config": "configs/bloom68.yaml",
+  "formal_conjectures": {
+    "erdos": "488aade228ec37880b8fec178c173c07d279bb53",
+    "erdos_autoformalized": "9cbe1d3c12998c786b7c2cd99ce28a21b6631f66"
+  },
+  "items": [
+    {
+      "id": "Erdos1.erdos_1",
+      "number": 1,
+      "dataset": "erdos",
+      "declaration": "Erdos1.erdos_1",
+      "source_path": "apn/data/erdos/Isolated/Erdos1.erdos_1.lean",
+      "source_sha256": "bb3ba6a50eac2a9ad8904fe7084c6be1f68a1dc3acace01a963fecbd3e145137",
+      "sketch_sha256": "996918b4b8d21667ef6beb564f82692d7011f3d2c4fb3be7e9e882a761295cac"
+    },
+    {
+      "id": "Erdos3.erdos_3",
+      "number": 3,
+      "dataset": "erdos",
+      "declaration": "Erdos3.erdos_3",
+      "source_path": "apn/data/erdos/Isolated/Erdos3.erdos_3.lean",
+      "source_sha256": "d0ef87b8dfb0063d6d95509203e9f5a4cc8b3bcd0421a21fadf8cd7a80112782",
+      "sketch_sha256": "a9bf43ac93cdad8588489e5208920139e52899b7c15fdd7270e63caea6c20814"
+    },
+    {
+      "id": "Erdos5.erdos_5",
+      "number": 5,
+      "dataset": "erdos",
+      "declaration": "Erdos5.erdos_5",
+      "source_path": "apn/data/erdos/Isolated/Erdos5.erdos_5.lean",
+      "source_sha256": "b8f7c4b0a9e841d5c34f5fbd8d85461ee217c8afb231db9c36ca60f83583815a",
+      "sketch_sha256": "47104279c0cb871e0a255d81fffde6a4a6ea7e71c3eec5c5b57e0bc7c0654123"
+    },
+    {
+      "id": "Erdos7.erdos_7",
+      "number": 7,
+      "dataset": "erdos",
+      "declaration": "Erdos7.erdos_7",
+      "source_path": "apn/data/erdos/Isolated/Erdos7.erdos_7.lean",
+      "source_sha256": "2125d1d2d6db9effd4ac5950f8d5386c19ba90e2fe922d529533a20d8ec76e55",
+      "sketch_sha256": "f43c4d4568b8e82438a8d82743e2d8d86d0269f13cd0a3663cbea2b4c4894a9a"
+    },
+    {
+      "id": "Erdos20.erdos_20",
+      "number": 20,
+      "dataset": "erdos",
+      "declaration": "Erdos20.erdos_20",
+      "source_path": "apn/data/erdos/Isolated/Erdos20.erdos_20.lean",
+      "source_sha256": "d4de53f2d295716fdbc8e71f7df84e2c3206f3c7d25afcb63e3c1a2535c8f24b",
+      "sketch_sha256": "a3a7916d7e7c06a3d1c5ef0b2b498da9093b19b70d86d512a2abd61f68ecf613"
+    },
+    {
+      "id": "Erdos23.erdos_23",
+      "number": 23,
+      "dataset": "erdos",
+      "declaration": "Erdos23.erdos_23",
+      "source_path": "apn/data/erdos/Isolated/Erdos23.erdos_23.lean",
+      "source_sha256": "aec311a03d57fa4538b0d65ecd05a4ec3f65ef0037751a7330e82e26006fbcee",
+      "sketch_sha256": "454508a7259ae3ed0cfd3c7d95c69f824cc38379ab886596151072c52ecaf67f"
+    },
+    {
+      "id": "Erdos28.erdos_28",
+      "number": 28,
+      "dataset": "erdos",
+      "declaration": "Erdos28.erdos_28",
+      "source_path": "apn/data/erdos/Isolated/Erdos28.erdos_28.lean",
+      "source_sha256": "bd45354e305111338bf2dcab21d48ca456e27e1246af08113850f6d93f84ddca",
+      "sketch_sha256": "f807f31afd224befa929b3178bb43020348a6e07d9c266933b5d171b4ba65b1a"
+    },
+    {
+      "id": "Erdos30.erdos_30",
+      "number": 30,
+      "dataset": "erdos",
+      "declaration": "Erdos30.erdos_30",
+      "source_path": "apn/data/erdos/Isolated/Erdos30.erdos_30.lean",
+      "source_sha256": "7ff1662be39643b0cd3cc7e0ba1a83c4179a3da4aaac8031edb3e5d3b70ef0a5",
+      "sketch_sha256": "9ffc327c4d7d8a5c18d2b3a5e4ad04270ebbdcf797bfa372c715f3673c5ca944"
+    },
+    {
+      "id": "Erdos39.erdos_39",
+      "number": 39,
+      "dataset": "erdos",
+      "declaration": "Erdos39.erdos_39",
+      "source_path": "apn/data/erdos/Isolated/Erdos39.erdos_39.lean",
+      "source_sha256": "5a21a4653104184745c41d78f3c78d28953c6011a4894a87f49ac5dadf455c8d",
+      "sketch_sha256": "04728687d9289e4bf8ce5427cac751b4e8dce4cbd849fc96c51d2c4d3225eead"
+    },
+    {
+      "id": "Erdos41.erdos_41",
+      "number": 41,
+      "dataset": "erdos",
+      "declaration": "Erdos41.erdos_41",
+      "source_path": "apn/data/erdos/Isolated/Erdos41.erdos_41.lean",
+      "source_sha256": "6773d9ff49a5a29abcdc79eedfd88ef6fef72dbb542fc183113d21de51df2ee7",
+      "sketch_sha256": "fef4e36b8c1e956c193b1a98c325fab7317d26d3ddbe63fb37991f589df65d71"
+    },
+    {
+      "id": "Erdos52.erdos_52",
+      "number": 52,
+      "dataset": "erdos",
+      "declaration": "Erdos52.erdos_52",
+      "source_path": "apn/data/erdos/Isolated/Erdos52.erdos_52.lean",
+      "source_sha256": "ca861459a5faaf20ba9b0fbe8d83025ee2da33d3bf2c1dab2a412652fc6df549",
+      "sketch_sha256": "2059aed84e21407dd82db56d81b66f36fbd9501a94960359d560a42111793aea"
+    },
+    {
+      "id": "Erdos61.erdos_61",
+      "number": 61,
+      "dataset": "erdos",
+      "declaration": "Erdos61.erdos_61",
+      "source_path": "apn/data/erdos/Isolated/Erdos61.erdos_61.lean",
+      "source_sha256": "77ab1874fd678afda2ae9e2af4cbdb5234a315d0c80001ef0a37e583ba272547",
+      "sketch_sha256": "89c87cc7be372d70d2232101c4b51773d1498e34b94a7997fc1123b6baa83175"
+    },
+    {
+      "id": "Erdos66.erdos_66",
+      "number": 66,
+      "dataset": "erdos",
+      "declaration": "Erdos66.erdos_66",
+      "source_path": "apn/data/erdos/Isolated/Erdos66.erdos_66.lean",
+      "source_sha256": "38c95f7e8a713b5d8011ff31f07caaba20e8f8e3bd3f14d9a4752dde3a4d14cd",
+      "sketch_sha256": "7d1511a09a4b87741d1a3be4ed8fd584ba18591e61bc68ec0ee808ff79be8f6b"
+    },
+    {
+      "id": "Erdos68.erdos_68",
+      "number": 68,
+      "dataset": "erdos",
+      "declaration": "Erdos68.erdos_68",
+      "source_path": "apn/data/erdos/Isolated/Erdos68.erdos_68.lean",
+      "source_sha256": "70ab78922e2a8d192c749efc529e97497da88b554585c344aeb9782199c8f1e2",
+      "sketch_sha256": "c5c794ec0dcb35e079f78ce20043053fe0bf048aa47873395df7221ce5aea20d"
+    },
+    {
+      "id": "Erdos74.erdos_74",
+      "number": 74,
+      "dataset": "erdos",
+      "declaration": "Erdos74.erdos_74",
+      "source_path": "apn/data/erdos/Isolated/Erdos74.erdos_74.lean",
+      "source_sha256": "946471592a9279a01e0123a9201441bb3397b23f417a623c0a9c2373d6361b65",
+      "sketch_sha256": "44689cfa736a0b3061406f42584d7a35e9fc26775a10cf878bf73200c73e6d38"
+    },
+    {
+      "id": "Erdos86.erdos_86",
+      "number": 86,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos86.erdos_86",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos86.erdos_86.lean",
+      "source_sha256": "0a0db4774692d246d5f4fc86f62bd56e0ff2e7318c444415fa8329df6bd027a4",
+      "sketch_sha256": "0a0db4774692d246d5f4fc86f62bd56e0ff2e7318c444415fa8329df6bd027a4"
+    },
+    {
+      "id": "Erdos89.erdos_89",
+      "number": 89,
+      "dataset": "erdos",
+      "declaration": "Erdos89.erdos_89",
+      "source_path": "apn/data/erdos/Isolated/Erdos89.erdos_89.lean",
+      "source_sha256": "fdf535e7326f20a8894757fbf3ba201a8941754705c74e91171caba7934a4803",
+      "sketch_sha256": "c2fbaabe5ad8088f856ca97625747c7a01754f3c149dd6a493454e776de290db"
+    },
+    {
+      "id": "Erdos97.erdos_97",
+      "number": 97,
+      "dataset": "erdos",
+      "declaration": "Erdos97.erdos_97",
+      "source_path": "apn/data/erdos/Isolated/Erdos97.erdos_97.lean",
+      "source_sha256": "dba981ec86cd64ace7898d073d0bce9f792da355de91375a21e31c1eef0a6c1d",
+      "sketch_sha256": "65afafc2c31427c197f8ba0bff6e1ae187d43e1932840ad3f1c30ccfc7a5eb57"
+    },
+    {
+      "id": "Erdos101.erdos_101",
+      "number": 101,
+      "dataset": "erdos",
+      "declaration": "Erdos101.erdos_101",
+      "source_path": "apn/data/erdos/Isolated/Erdos101.erdos_101.lean",
+      "source_sha256": "faeedeb1ce9641689532dbd60e436651b91a04e2d97a426ece13340556654ec7",
+      "sketch_sha256": "66ea83e23d1689741e14d07bbab782ee2c51ea81dddc13adcbe0100790fbf6ac"
+    },
+    {
+      "id": "Erdos104.erdos_104",
+      "number": 104,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos104.erdos_104",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos104.erdos_104.lean",
+      "source_sha256": "486f86eb50acb7aaf2523279794aaec87d40c5fb3a5c86d5445d18265b35aee5",
+      "sketch_sha256": "486f86eb50acb7aaf2523279794aaec87d40c5fb3a5c86d5445d18265b35aee5"
+    },
+    {
+      "id": "Erdos107.erdos_107",
+      "number": 107,
+      "dataset": "erdos",
+      "declaration": "Erdos107.erdos_107",
+      "source_path": "apn/data/erdos/Isolated/Erdos107.erdos_107.lean",
+      "source_sha256": "5acbfaa55a3c8e0f8978827f3dbba29128cbab5dfbfc6c38951690d7e162630f",
+      "sketch_sha256": "a0f7ff20dedb059abe8d0c009a35d9eb181475eda2bf0eaba073fe274b457143"
+    },
+    {
+      "id": "Erdos120.erdos_120",
+      "number": 120,
+      "dataset": "erdos",
+      "declaration": "Erdos120.erdos_120",
+      "source_path": "apn/data/erdos/Isolated/Erdos120.erdos_120.lean",
+      "source_sha256": "861805b6adb1dba482039088ba7b658918507a271d07117201b1b89e0cbe3b8e",
+      "sketch_sha256": "e5f25072696f3da4f9881731f9907b2faf43bf2b4fa408c6fc9ac222d1301ecd"
+    },
+    {
+      "id": "Erdos126.erdos_126",
+      "number": 126,
+      "dataset": "erdos",
+      "declaration": "Erdos126.erdos_126",
+      "source_path": "apn/data/erdos/Isolated/Erdos126.erdos_126.lean",
+      "source_sha256": "a461a5710221276a8e9519cf645d1f10ae21a1905844a70db53ca8d125f2b644",
+      "sketch_sha256": "d08811a5d3b8cf6b7f87c87f3196d95d7d5bbc2667ed4f7ec2d0fe92f889a55a"
+    },
+    {
+      "id": "Erdos128.erdos_128",
+      "number": 128,
+      "dataset": "erdos",
+      "declaration": "Erdos128.erdos_128",
+      "source_path": "apn/data/erdos/Isolated/Erdos128.erdos_128.lean",
+      "source_sha256": "7ce0cad3c4e7abc7f1629336639aa5cdbdc7bca0bc5b0666aceaaa01457505c9",
+      "sketch_sha256": "7d100bbff6fe3daf21e238081c0f847ec7d8a2f1ce109352e6b11eef7dea4f03"
+    },
+    {
+      "id": "Erdos138.erdos_138",
+      "number": 138,
+      "dataset": "erdos",
+      "declaration": "Erdos138.erdos_138",
+      "source_path": "apn/data/erdos/Isolated/Erdos138.erdos_138.lean",
+      "source_sha256": "71e3f07ff1d986906bcb9acd466d23f554e09d5ee7d83b04970140592e587f79",
+      "sketch_sha256": "2eb05a1fd70355f04a02a23ed500e821220ee2a104b5fba884d9a96c964114e1"
+    },
+    {
+      "id": "Erdos172.erdos_172",
+      "number": 172,
+      "dataset": "erdos",
+      "declaration": "Erdos172.erdos_172",
+      "source_path": "apn/data/erdos/Isolated/Erdos172.erdos_172.lean",
+      "source_sha256": "ed513feec3d003fa1174d7567ebd1aa0e56240c4111b56ce531530ee98a01614",
+      "sketch_sha256": "6b7e8696557723f9f74dc85a0bdbed12048412f81ed2953a4519432595d1b2e6"
+    },
+    {
+      "id": "Erdos181.erdos_181",
+      "number": 181,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos181.erdos_181",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos181.erdos_181.lean",
+      "source_sha256": "9cb89c42b7983ce8600b21cf6ffe9861fee7d6baca58206d9fa2d51c0636203b",
+      "sketch_sha256": "9cb89c42b7983ce8600b21cf6ffe9861fee7d6baca58206d9fa2d51c0636203b"
+    },
+    {
+      "id": "Erdos184.erdos_184",
+      "number": 184,
+      "dataset": "erdos",
+      "declaration": "Erdos184.erdos_184",
+      "source_path": "apn/data/erdos/Isolated/Erdos184.erdos_184.lean",
+      "source_sha256": "343991fca78bf1c42a0dee6afae7a13bea3cd045f1d0a47d7408965486cd1883",
+      "sketch_sha256": "429c12b5b471b0098bbc8ded194d7c22a4b99c083841d9a549f2bc3cc87dafde"
+    },
+    {
+      "id": "Erdos208.erdos_208.parts.i",
+      "number": 208,
+      "dataset": "erdos",
+      "declaration": "Erdos208.erdos_208.parts.i",
+      "source_path": "apn/data/erdos/Isolated/Erdos208.erdos_208.parts.i.lean",
+      "source_sha256": "3338fa522ac72a611505595bc51fba850a79e29bbcb3dd92305d402bd8979b6e",
+      "sketch_sha256": "7340a91f5207d59158580892ca9b1a7b82503535c5e14b9cd1e815ea3d1bca6a"
+    },
+    {
+      "id": "Erdos213.erdos_213",
+      "number": 213,
+      "dataset": "erdos",
+      "declaration": "Erdos213.erdos_213",
+      "source_path": "apn/data/erdos/Isolated/Erdos213.erdos_213.lean",
+      "source_sha256": "8f875b25bb89bb69fefdd9d0bba9ea56962f760d8760c9df2e6db322d54c482a",
+      "sketch_sha256": "0d6601e6dcda25b011015ca08efe34f2fef77e677caa9cac789ab56c3784904f"
+    },
+    {
+      "id": "Erdos241.erdos_241",
+      "number": 241,
+      "dataset": "erdos",
+      "declaration": "Erdos241.erdos_241",
+      "source_path": "apn/data/erdos/Isolated/Erdos241.erdos_241.lean",
+      "source_sha256": "81d793be5ca6cbf9db4fba9b2233f6d482b23f74147c4fbc83e56256761461e7",
+      "sketch_sha256": "fa08ffd0daf6d26c138eb7da5a4186d0abd9155428d0c4528526a570b398d860"
+    },
+    {
+      "id": "Erdos242.erdos_242",
+      "number": 242,
+      "dataset": "erdos",
+      "declaration": "Erdos242.erdos_242",
+      "source_path": "apn/data/erdos/Isolated/Erdos242.erdos_242.lean",
+      "source_sha256": "68620838c2a978e435228a70ea8246d43995b40f249d1ce661d57ccad2c9f425",
+      "sketch_sha256": "9f079b4c04f5596d6f13a848eb274e32a2235d4fbd9818b0ed22800512ba8c5f"
+    },
+    {
+      "id": "Erdos322.erdos_322",
+      "number": 322,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos322.erdos_322",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos322.erdos_322.lean",
+      "source_sha256": "eb8ff23bc853078c836b68d133d44edc96cd31b97c581f74c1123b00e7b2a4ed",
+      "sketch_sha256": "eb8ff23bc853078c836b68d133d44edc96cd31b97c581f74c1123b00e7b2a4ed"
+    },
+    {
+      "id": "Erdos324.erdos_324",
+      "number": 324,
+      "dataset": "erdos",
+      "declaration": "Erdos324.erdos_324",
+      "source_path": "apn/data/erdos/Isolated/Erdos324.erdos_324.lean",
+      "source_sha256": "4ed08648d46ba1529ba3ed93b458ff5482315c96fa1ae42b0fb9d4e13ae91bac",
+      "sketch_sha256": "50c206baea57c9e7845da54d78faed436ddc24f54cf628f0bd5d3283ebc07db0"
+    },
+    {
+      "id": "Erdos364.erdos_364",
+      "number": 364,
+      "dataset": "erdos",
+      "declaration": "Erdos364.erdos_364",
+      "source_path": "apn/data/erdos/Isolated/Erdos364.erdos_364.lean",
+      "source_sha256": "fefd3b5a9e36fec88ca33fc09d929cba2fd9f94af86a297e0c7b591b2de1063f",
+      "sketch_sha256": "4aabde95ff159be21dca911cdfe3c7113afb885553f45d8ade56a8396d17330b"
+    },
+    {
+      "id": "Erdos371.erdos_371",
+      "number": 371,
+      "dataset": "erdos",
+      "declaration": "Erdos371.erdos_371",
+      "source_path": "apn/data/erdos/Isolated/Erdos371.erdos_371.lean",
+      "source_sha256": "67222c9010e189369dd77c478db9434c67c4a92e3160f231719dc4b9be7c1b15",
+      "sketch_sha256": "d48bb112dcd4fd5c98dae80077b7384df62a14ef9a919fe7d476b9c5ace427bb"
+    },
+    {
+      "id": "Erdos376.erdos_376",
+      "number": 376,
+      "dataset": "erdos",
+      "declaration": "Erdos376.erdos_376",
+      "source_path": "apn/data/erdos/Isolated/Erdos376.erdos_376.lean",
+      "source_sha256": "7f62c0c8be3ae809af1f9554fd07116fc44324bdd3f9887c7cef861e4c5a310b",
+      "sketch_sha256": "153e5ae8442516a0e152c4592983da64539728f3466bad445217405b2a8a76d2"
+    },
+    {
+      "id": "Erdos406.erdos_406",
+      "number": 406,
+      "dataset": "erdos",
+      "declaration": "Erdos406.erdos_406",
+      "source_path": "apn/data/erdos/Isolated/Erdos406.erdos_406.lean",
+      "source_sha256": "b1640eaf59eb96dff190c9fd07916072591534424927facbc013c50f6a04afc4",
+      "sketch_sha256": "a25def5382b41d149337b54830ef3390ccf59f36105bb0ce397ef2de5d5cc967"
+    },
+    {
+      "id": "Erdos431.erdos_431",
+      "number": 431,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos431.erdos_431",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos431.erdos_431.lean",
+      "source_sha256": "4d9a17c5b27c7bb5be295d7c17357469c2f6c640051feeb1096368f015646f49",
+      "sketch_sha256": "4d9a17c5b27c7bb5be295d7c17357469c2f6c640051feeb1096368f015646f49"
+    },
+    {
+      "id": "Erdos478.erdos_478",
+      "number": 478,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos478.erdos_478",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos478.erdos_478.lean",
+      "source_sha256": "d918417af0522a1712c035b19333a90f9749b2efa5c1da1d7579ff4fdccae575",
+      "sketch_sha256": "d918417af0522a1712c035b19333a90f9749b2efa5c1da1d7579ff4fdccae575"
+    },
+    {
+      "id": "Erdos508.HadwigerNelsonProblem.eq5",
+      "number": 508,
+      "dataset": "erdos",
+      "declaration": "Erdos508.HadwigerNelsonProblem.eq5",
+      "source_path": "apn/data/erdos/Isolated/Erdos508.HadwigerNelsonProblem.eq5.lean",
+      "source_sha256": "8c280202a9cb7fa592adb0ef2202dbd9840fb0879d9b136f9671581fd5c36e6d",
+      "sketch_sha256": "d261d4b77f91aa996bb49b9dfdf55b59346141824b12aa0800cbb152fbd9c151"
+    },
+    {
+      "id": "Erdos508.HadwigerNelsonProblem.eq6",
+      "number": 508,
+      "dataset": "erdos",
+      "declaration": "Erdos508.HadwigerNelsonProblem.eq6",
+      "source_path": "apn/data/erdos/Isolated/Erdos508.HadwigerNelsonProblem.eq6.lean",
+      "source_sha256": "913258e2214b0227d1438c5df731fc19764581ac6350da29806a786047343c5e",
+      "sketch_sha256": "120771072ad485687270c929f9daed78a97740b1fa074a30db310a9c6e109728"
+    },
+    {
+      "id": "Erdos508.HadwigerNelsonProblem.eq7",
+      "number": 508,
+      "dataset": "erdos",
+      "declaration": "Erdos508.HadwigerNelsonProblem.eq7",
+      "source_path": "apn/data/erdos/Isolated/Erdos508.HadwigerNelsonProblem.eq7.lean",
+      "source_sha256": "9c713b51cbf7502b336ce62fbeb9f651d29cda79d5398f949fbce00989c94b7c",
+      "sketch_sha256": "cc107e47dccf331a8f5f9142d3745155de633b5cbd363af55541829268332238"
+    },
+    {
+      "id": "Erdos548.erdos_548",
+      "number": 548,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos548.erdos_548",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos548.erdos_548.lean",
+      "source_sha256": "674e59904bc58eb7e92883f5bf20dc5070fa9ec90e1640117895768922c0c103",
+      "sketch_sha256": "674e59904bc58eb7e92883f5bf20dc5070fa9ec90e1640117895768922c0c103"
+    },
+    {
+      "id": "Erdos564.erdos_564",
+      "number": 564,
+      "dataset": "erdos",
+      "declaration": "Erdos564.erdos_564",
+      "source_path": "apn/data/erdos/Isolated/Erdos564.erdos_564.lean",
+      "source_sha256": "fd6fa6cb48f3db9120e86cbda533de0f21d5f5b0d276eef3db01aca53260264a",
+      "sketch_sha256": "c27e4b2d8c9df89bfcce709408f75fce2efa1a4edc1b5daf32152040759f25d3"
+    },
+    {
+      "id": "Erdos571.erdos_571",
+      "number": 571,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos571.erdos_571",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos571.erdos_571.lean",
+      "source_sha256": "980eef192b01afe641dfd83bb447c250031f102414a2368f36dfa0314e9ea5f8",
+      "sketch_sha256": "980eef192b01afe641dfd83bb447c250031f102414a2368f36dfa0314e9ea5f8"
+    },
+    {
+      "id": "Erdos583.erdos_583",
+      "number": 583,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos583.erdos_583",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos583.erdos_583.lean",
+      "source_sha256": "23e802d17c3f75633263b530b7d8630df3e10e0a93b9be347d26f20d0dc54dab",
+      "sketch_sha256": "23e802d17c3f75633263b530b7d8630df3e10e0a93b9be347d26f20d0dc54dab"
+    },
+    {
+      "id": "Erdos595.erdos_595",
+      "number": 595,
+      "dataset": "erdos",
+      "declaration": "Erdos595.erdos_595",
+      "source_path": "apn/data/erdos/Isolated/Erdos595.erdos_595.lean",
+      "source_sha256": "73ebf556306a6fc209b19a02b4a84f8432f4c633688c5f98ccf7c9999e528b91",
+      "sketch_sha256": "d61d6257d7c61526aae58383484f3461a218a2e9353b1d6045e76fb5de2db40b"
+    },
+    {
+      "id": "Erdos647.erdos_647",
+      "number": 647,
+      "dataset": "erdos",
+      "declaration": "Erdos647.erdos_647",
+      "source_path": "apn/data/erdos/Isolated/Erdos647.erdos_647.lean",
+      "source_sha256": "8ac596a63dd09978820519a866d0afa74387303c642721eb5432340debef8bf3",
+      "sketch_sha256": "bad22be4c68bae28db74b20a123222633528e1381bdf95c58a12379c91851adf"
+    },
+    {
+      "id": "Erdos672.erdos_672",
+      "number": 672,
+      "dataset": "erdos",
+      "declaration": "Erdos672.erdos_672",
+      "source_path": "apn/data/erdos/Isolated/Erdos672.erdos_672.lean",
+      "source_sha256": "b142eab1576000a241f3ef9750b41d6b675ba11fc5f8dce89fe2998cc13477b7",
+      "sketch_sha256": "1eca19e804ad7acb4c1186e02bb27f2dc2742e3d22cbf5f32dafe42d37c155ac"
+    },
+    {
+      "id": "Erdos713.erdos_713.parts.i",
+      "number": 713,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos713.erdos_713.parts.i",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos713.erdos_713.parts.i.lean",
+      "source_sha256": "a94a175c16fb650f15a3061c6bf05ae7f1d59664114d5f8f0893d0554986327b",
+      "sketch_sha256": "a94a175c16fb650f15a3061c6bf05ae7f1d59664114d5f8f0893d0554986327b"
+    },
+    {
+      "id": "Erdos713.erdos_713.parts.ii",
+      "number": 713,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos713.erdos_713.parts.ii",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos713.erdos_713.parts.ii.lean",
+      "source_sha256": "539915b676ef3724fc90d170c6fa72d18c53a9289bbba9f6990a852d500c0c4d",
+      "sketch_sha256": "539915b676ef3724fc90d170c6fa72d18c53a9289bbba9f6990a852d500c0c4d"
+    },
+    {
+      "id": "Erdos714.erdos_714",
+      "number": 714,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos714.erdos_714",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos714.erdos_714.lean",
+      "source_sha256": "fce43ed5967663a4926427d483c80a5441b08f45301723621c4da2eecd1ed2d2",
+      "sketch_sha256": "fce43ed5967663a4926427d483c80a5441b08f45301723621c4da2eecd1ed2d2"
+    },
+    {
+      "id": "Erdos723.erdos_723",
+      "number": 723,
+      "dataset": "erdos",
+      "declaration": "Erdos723.erdos_723",
+      "source_path": "apn/data/erdos/Isolated/Erdos723.erdos_723.lean",
+      "source_sha256": "de1fc69b6d767ad893567abeada5c4e37e15fc4f11fd1b1bd99414d938a6763c",
+      "sketch_sha256": "9bac1a7b640f8e4d6518104ca35992747abb8ef95a0839cb4d1d160011170547"
+    },
+    {
+      "id": "Erdos773.erdos_773",
+      "number": 773,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos773.erdos_773",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos773.erdos_773.lean",
+      "source_sha256": "8b59668e17570c0884315ed2e26044f2f369b53a2f48134444277f595684ee81",
+      "sketch_sha256": "8b59668e17570c0884315ed2e26044f2f369b53a2f48134444277f595684ee81"
+    },
+    {
+      "id": "Erdos812.erdos_812.parts.i",
+      "number": 812,
+      "dataset": "erdos",
+      "declaration": "Erdos812.erdos_812.parts.i",
+      "source_path": "apn/data/erdos/Isolated/Erdos812.erdos_812.parts.i.lean",
+      "source_sha256": "c1fec165a8d979c3e08068189e0e7258b9edd90f953e9333d1aae32246bfa35a",
+      "sketch_sha256": "60fea41ab9e67310dc38eed7b8e70e78d07e2af1561b62bd04421e117b134d0d"
+    },
+    {
+      "id": "Erdos821.erdos_821",
+      "number": 821,
+      "dataset": "erdos",
+      "declaration": "Erdos821.erdos_821",
+      "source_path": "apn/data/erdos/Isolated/Erdos821.erdos_821.lean",
+      "source_sha256": "c2419a5b83a6ba9ccd9ad5576695fc6dd8fda81cbd481f437c1c19a6e625b3fb",
+      "sketch_sha256": "c93796bae21f7eb8e82d6868f84d270fb71c312f02ea2e3ed07f032cbef7f348"
+    },
+    {
+      "id": "Erdos829.erdos_829",
+      "number": 829,
+      "dataset": "erdos",
+      "declaration": "Erdos829.erdos_829",
+      "source_path": "apn/data/erdos/Isolated/Erdos829.erdos_829.lean",
+      "source_sha256": "653a4c1169e0103b0b2769f1b4a33713ad939af647144af2efef4b8060063305",
+      "sketch_sha256": "401b994195b5d73d6e69ddaa9124fef9fa4018d0adf2e067c1ce388f7a3770bf"
+    },
+    {
+      "id": "Erdos952.erdos_952",
+      "number": 952,
+      "dataset": "erdos",
+      "declaration": "Erdos952.erdos_952",
+      "source_path": "apn/data/erdos/Isolated/Erdos952.erdos_952.lean",
+      "source_sha256": "a35b6c24018185e1de553bf4fd65e9c9bec6e1399f4abac9bde62a72dec3fc92",
+      "sketch_sha256": "7f93966b075d7db9756df434e41aa6eca9c5ec3493f038524bc009aeadb82c81"
+    },
+    {
+      "id": "Erdos970.erdos_970",
+      "number": 970,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos970.erdos_970",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos970.erdos_970.lean",
+      "source_sha256": "c961aa894dc05a671003b74cd770bf0efc120992bcaaa79466c418b03e1688e7",
+      "sketch_sha256": "c961aa894dc05a671003b74cd770bf0efc120992bcaaa79466c418b03e1688e7"
+    },
+    {
+      "id": "Erdos972.erdos_972",
+      "number": 972,
+      "dataset": "erdos",
+      "declaration": "Erdos972.erdos_972",
+      "source_path": "apn/data/erdos/Isolated/Erdos972.erdos_972.lean",
+      "source_sha256": "d0d5768da097fc5497260ccccdcb23f7c8dbc9caf42a9cbb76011a05b044c067",
+      "sketch_sha256": "b6277725e13a2bef4c6135a8b2ae57efe5825aff8f510ed6967ee585ae40c633"
+    },
+    {
+      "id": "Erdos975.erdos_975",
+      "number": 975,
+      "dataset": "erdos",
+      "declaration": "Erdos975.erdos_975",
+      "source_path": "apn/data/erdos/Isolated/Erdos975.erdos_975.lean",
+      "source_sha256": "eb96ac92a044754f5dd373299ac2441a9033e262ae52f38d045b5648b596aa60",
+      "sketch_sha256": "da4dfe02e9dcc63b39f7148a83024b91410547b0051e3ee8b727e0d9d1f1ebb3"
+    },
+    {
+      "id": "Erdos1003.erdos_1003",
+      "number": 1003,
+      "dataset": "erdos",
+      "declaration": "Erdos1003.erdos_1003",
+      "source_path": "apn/data/erdos/Isolated/Erdos1003.erdos_1003.lean",
+      "source_sha256": "ad01121c61ba7e6cbdb9bd0b1ee3a378ea8e0176151034a9da3bc224e6ae3ee9",
+      "sketch_sha256": "4afcc8ecff5d061e1845161d0ca4f7fa22fe6578b58f4b3b5ea56c428ec5ff39"
+    },
+    {
+      "id": "Erdos1020.erdos_1020",
+      "number": 1020,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos1020.erdos_1020",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos1020.erdos_1020.lean",
+      "source_sha256": "08060791141168fe80a22e11e59392fc3982dbb549133718b4e4a810c2a1bae2",
+      "sketch_sha256": "08060791141168fe80a22e11e59392fc3982dbb549133718b4e4a810c2a1bae2"
+    },
+    {
+      "id": "Erdos1057.erdos_1057",
+      "number": 1057,
+      "dataset": "erdos",
+      "declaration": "Erdos1057.erdos_1057",
+      "source_path": "apn/data/erdos/Isolated/Erdos1057.erdos_1057.lean",
+      "source_sha256": "50d2a61ecf582457fc7d44cd3cee98a2b1c45430bd2f3dfc594b21260e7d297a",
+      "sketch_sha256": "bcf9eaa1edcfe52ec8bb8fc8329635273b082e6a2132eb34f1f73308cb937b9a"
+    },
+    {
+      "id": "Erdos1083.erdos_1083",
+      "number": 1083,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos1083.erdos_1083",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos1083.erdos_1083.lean",
+      "source_sha256": "c7889cb7d3151e430cd055bd04446cda63b26fe5873b0b0579c9e34c00c921dc",
+      "sketch_sha256": "c7889cb7d3151e430cd055bd04446cda63b26fe5873b0b0579c9e34c00c921dc"
+    },
+    {
+      "id": "Erdos1159.erdos_1159",
+      "number": 1159,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos1159.erdos_1159",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos1159.erdos_1159.lean",
+      "source_sha256": "2a9db9bc7527995073cdda7f63627fae8904611d7dc7903819679c131e53e388",
+      "sketch_sha256": "2a9db9bc7527995073cdda7f63627fae8904611d7dc7903819679c131e53e388"
+    },
+    {
+      "id": "Erdos1206.erdos_1206.parts.i",
+      "number": 1206,
+      "dataset": "erdos_autoformalized",
+      "declaration": "Erdos1206.erdos_1206.parts.i",
+      "source_path": "apn/data/erdos_autoformalized/Isolated/Erdos1206.erdos_1206.parts.i.lean",
+      "source_sha256": "23cc4e0696ef76f8070f47a8309ee9210a6d089977465f5448d94c3d79cb6319",
+      "sketch_sha256": "23cc4e0696ef76f8070f47a8309ee9210a6d089977465f5448d94c3d79cb6319"
+    }
+  ]
+}

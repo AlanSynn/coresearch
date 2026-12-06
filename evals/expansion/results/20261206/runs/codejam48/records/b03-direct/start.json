@@ -1,0 +1,10 @@
+{
+  "source_ref": "/root/cj48_03_direct",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+  "launch_message_sha256": "fcd4d1db406fe27d1a63543e8dc1e8b250aa5918fad65b38b31febc8c9828726",
+  "at": "2026-12-06T05:38:03.864984+00:00",
+  "deadline_at": "2026-12-06T05:54:03.864984+00:00",
+  "basis": "operator pre-dispatch clock marker"
+}

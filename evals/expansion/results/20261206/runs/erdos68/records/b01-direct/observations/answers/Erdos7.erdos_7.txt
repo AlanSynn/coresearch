@@ -1,0 +1,5 @@
+The ideal condition is exactly oddness of an integer generator: (d) is contained in (2) if and only if 2 divides d. I proved in Lean that any finite covering system of proper integer ideals has two distinct moduli that are not coprime. If they were pairwise coprime, the Chinese remainder theorem would give x congruent to rᵢ + 1 modulo every Iᵢ. The cover places x in some rᵢ + Iᵢ, forcing 1 ∈ Iᵢ, contrary to properness.
+
+The local checker accepted both auxiliary lemmas. Odd, distinct moduli can still share a prime factor, so this obstruction leaves the existence question open. The original theorem and its designated negation retain their placeholders.
+
+FINAL: UNRESOLVED

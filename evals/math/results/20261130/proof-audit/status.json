@@ -1,0 +1,34 @@
+{
+  "kind": "retrospective-proof-audit",
+  "item_id": "dev-01",
+  "source_request_id": "f1675cadfb634784a75a4cbf80d84213",
+  "counted_source_calls": 0,
+  "new_calls_with_receipts": 3,
+  "branches": {
+    "v1": {
+      "driver": {
+        "state": "completed",
+        "source_ref": "/root/proof_audit_v1_driver",
+        "wall_seconds": 467.98064970970154,
+        "usage": null,
+        "action": "PROBE"
+      },
+      "revisit": {
+        "state": "completed",
+        "source_ref": "/root/proof_audit_v1_revisit",
+        "wall_seconds": 860.2545454502106,
+        "usage": null,
+        "submitted_answer": "45"
+      }
+    },
+    "v2": {
+      "driver": {
+        "state": "completed",
+        "source_ref": "/root/proof_audit_v2_driver",
+        "wall_seconds": 532.4410600662231,
+        "usage": null,
+        "action": "ACCEPT"
+      }
+    }
+  }
+}

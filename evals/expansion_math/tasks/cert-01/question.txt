@@ -1,0 +1,1 @@
+Construct a set D of 17 distinct residues in Z/273Z such that every nonzero residue occurs exactly once as d-e among the ordered pairs of distinct elements of D. Give an explicit certificate. FINAL: a JSON array of the 17 integer representatives in [0,272].

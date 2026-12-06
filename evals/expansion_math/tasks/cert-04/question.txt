@@ -1,0 +1,1 @@
+Construct two disjoint sets A and B, each consisting of exactly 10 distinct integers, such that for every k=1,...,9 the sum of the k-th powers of the members of A equals the sum of the k-th powers of the members of B. FINAL: a JSON array [A,B] consisting of the two arrays of 10 integers.

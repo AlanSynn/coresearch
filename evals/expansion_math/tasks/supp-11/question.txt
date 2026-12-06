@@ -1,0 +1,27 @@
+Consider finite algebras \((S,+,\cdot,\uparrow,1)\), where \(1\in S\) is a distinguished element and each operation is a total map \(S\times S\to S\). Write \(u^v=\uparrow(u,v)\). Require the following identities for every \(u,v,w\in S\):
+\[
+\begin{aligned}
+u+v&=v+u, & (u+v)+w&=u+(v+w),\\
+u\cdot1&=u, & u\cdot v&=v\cdot u,\\
+(u\cdot v)\cdot w&=u\cdot(v\cdot w), & u\cdot(v+w)&=u\cdot v+u\cdot w,\\
+1^u&=1, & u^1&=u,\\
+u^{v+w}&=u^v\cdot u^w, & (u\cdot v)^w&=u^w\cdot v^w,\\
+(u^v)^w&=u^{v\cdot w}.
+\end{aligned}
+\]
+For \(x\in S\), define
+\[
+\begin{aligned}
+P(x)&=1+x,\\
+Q(x)&=1+x+x\cdot x,\\
+R(x)&=1+x\cdot x\cdot x,\\
+T(x)&=1+x\cdot x+x\cdot x\cdot x\cdot x.
+\end{aligned}
+\]
+Restrict attention to algebras for which some \(x,y\in S\) satisfy
+\[
+(P(x)^y+Q(x)^y)^x\cdot(R(x)^x+T(x)^x)^y
+\ne
+(P(x)^x+Q(x)^x)^y\cdot(R(x)^y+T(x)^y)^x.
+\]
+Two algebras are isomorphic when a bijection between their underlying sets preserves the distinguished element and all three operations. Among the algebras satisfying these conditions, how many isomorphism classes have the smallest possible cardinality?

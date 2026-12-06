@@ -1,0 +1,15 @@
+{
+  "workflow_run_id": 46498796981,
+  "job_id": 142130799044,
+  "artifact_id": 15418765422,
+  "commit": "33745a12b467b728bcf0f58c2b4c4ad2702b0df5",
+  "workflow_url": "https://github.com/AlanSynn/coresearch/actions/runs/46498796981",
+  "artifact_sha256": "d8ac97317673d4f56bd4835818ad4126be3e80487601c570d84a8cc791420682",
+  "outcome": "unverified",
+  "benchmark_attempts": 0,
+  "notes": [
+    "Pinned verifier image built successfully.",
+    "Container startup failed before the first positive control, so no control or benchmark score is certified.",
+    "The checkpoint suppressed Docker startup stderr; a later controller revision adds diagnostics."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "batch": "b01-direct",
+  "block": "b01",
+  "role": "direct",
+  "requests": [
+    {
+      "id": "d6c5dfd9ce2c434fb9ecb6086983d030",
+      "item_id": "supp-21",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet $\\Omega\\subset\\mathbb R^2$ range over bounded open convex domains whose boundaries are $C^\\infty$ simple closed curves with strictly positive curvature. Starting from $\\Gamma_0=\\partial\\Omega$, let $(\\Gamma_t)_{0\\leq t<T}$ evolve by curve shortening: the inward normal velocity equals the curvature, where curvature is the magnitude of the derivative of the unit tangent with respect to arclength. This flow shrinks to a single point $p\\in\\Omega$ at its finite extinction time $T$.\n\nDefine its arrival time $U:\\overline\\Omega\\to[0,T]$ by setting $U(x)$ equal to the unique time $t$ for which $x\\in\\Gamma_t$ when $x\\neq p$, and setting $U(p)=T$. In particular, $U=0$ on $\\partial\\Omega$. For a positive integer $m$, say that $U$ is $C^m$ near $p$ if there is an open Euclidean ball $B_r(p)\\subset\\Omega$ on which all partial derivatives of $U$ of total order at most $m$ exist and are continuous.\n\nDetermine the least positive integer $m$ for which there exists such a domain $\\Omega$ whose arrival time is not $C^m$ near its extinction point. Return only the integer.",
+      "prompt_sha256": "4a3833f494a7ef2cf9bdd919f371b9d60023fa89d78924ff3a558ebd15a619bc",
+      "dispatched_at": "2026-12-06T03:40:10.227+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "3204a97bcfd4465cbc31fb71d5344a18",
+      "item_id": "supp-14",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(\\Sigma\\) be a finite nonempty alphabet. A nondeterministic finite automaton over \\(\\Sigma\\) consists of a finite nonempty state set \\(Q\\), an initial state \\(q_0\\in Q\\), a set \\(F\\subseteq Q\\) of accepting states, and a transition relation \\(T\\subseteq Q\\times\\Sigma\\times Q\\). Every transition consumes one symbol; transitions consuming no symbols are forbidden. An accepting path for \\(x=x_1\\cdots x_n\\) is a state sequence \\(p_0=q_0,p_1,\\ldots,p_n\\) satisfying \\((p_{i-1},x_i,p_i)\\in T\\) for every \\(i\\) and \\(p_n\\in F\\). The automaton accepts a word if it has an accepting path, and distinct paths mean distinct state sequences.\n\nDefine \\(E(x)\\) to be the minimum number of states of such an automaton that accepts \\(x\\) and rejects every other word in \\(\\Sigma^n\\). Define \\(U(x)\\) by imposing the additional requirement that \\(x\\) have exactly one accepting path. In both definitions, acceptance of words of other lengths is unrestricted.\n\nDetermine the least positive integer \\(n\\) for which some finite nonempty alphabet \\(\\Sigma\\) and some word \\(x\\in\\Sigma^n\\) satisfy \\(E(x)<U(x)\\). Use \\(+\\infty\\) if no such integer exists.\n",
+      "prompt_sha256": "474a83c23e21fe661873912d24b57d3070d19afdd6dd9ee53111cbde68be93b3",
+      "dispatched_at": "2026-12-06T03:40:10.256+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "3ebc1751c42b40498f76e46bfea844c2",
+      "item_id": "test-06",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork over \\(\\mathbb C\\) with rational constructible sheaves in the analytic topology and the middle perverse t-structure. All sheaf functors below are derived. Let \\(V=\\mathbb C^3\\), \\(G=\\mathrm{PGL}(V)\\), and let \\(\\mathcal F\\) be the variety of flags \\((L,H)\\) with \\(L\\subset H\\subset V\\), \\(\\dim L=1\\), and \\(\\dim H=2\\). Define\n\\[\nX=\\overline{\\{([A],[\\bigwedge^2 A]):A\\in\\mathrm{GL}(V)\\}}\n\\subset \\mathbb P(\\operatorname{End}V)\\times\\mathbb P(\\operatorname{End}(\\bigwedge^2V)),\n\\]\nwhere the bar denotes Zariski closure. Identify \\(G\\) with the open locus where \\(A\\) is invertible. Let \\(G_{\\mathrm{rs}}\\subset G\\) consist of classes represented by matrices with three distinct eigenvalues. Ordering their three eigenlines defines a principal \\(S_3\\)-cover of \\(G_{\\mathrm{rs}}\\). Let \\(\\mathcal L\\) be the rank-one local system associated to the sign representation of this cover. For the open embedding \\(u:G_{\\mathrm{rs}}\\hookrightarrow X\\), set \\(\\mathcal S=u_{!*}(\\mathcal L[8])\\). Here \\([d]\\) denotes cohomological shift, and \\(u_{!*}\\) is the perverse intermediate extension, characterized by having no nonzero subobject or quotient supported on \\(X\\setminus G_{\\mathrm{rs}}\\).\n\nPut \\(Z=\\mathcal F\\times\\mathcal F\\). The closed embedding \\(i:Z\\hookrightarrow X\\) is specified by\n\\[\ni((L_1,H_1),(L_2,H_2))=([A],[D]),\n\\]\nwhere the rank-one maps \\(A:V\\to V\\) and \\(D:\\bigwedge^2V\\to\\bigwedge^2V\\), each determined up to a nonzero scalar, satisfy\n\\[\n\\operatorname{im}A=L_1,\\qquad \\ker A=H_2,\\qquad\n\\operatorname{im}D=\\bigwedge^2H_1,\\qquad \\ker D=L_2\\wedge V.\n\\]\nTwo flags \\((L,H)\\) and \\((L',H')\\) are opposite if \\(L\\oplus H'=V\\) and \\(L'\\oplus H=V\\). Let \\(E\\subset\\mathcal F^3\\) consist of triples \\((F_1,F_2,F_3)\\) for which \\(F_2\\) and \\(F_3\\) are opposite. Define \\(a,b:E\\to Z\\) by\n\\[\na(F_1,F_2,F_3)=(F_1,F_2),\\qquad b(F_1,F_2,F_3)=(F_1,F_3),\n\\]\nand set \\(\\mathcal K=b_!a^*i^!\\mathcal S\\), where \\(i^!\\) is exceptional inverse image and \\(b_!\\) is direct image with proper supports.\n\nLet \\(\\delta:\\mathcal F\\hookrightarrow Z\\) be the diagonal embedding and \\(\\mathcal D=\\delta_*\\mathbb Q_{\\mathcal F}[3]\\). For a perverse sheaf \\(P\\), write \\([P:\\mathcal D]\\) for the multiplicity of the simple perverse sheaf \\(\\mathcal D\\) in a Jordan–Hölder series of \\(P\\). Compute the integer\n\\[\n\\sum_{m\\in\\mathbb Z}[{}^pH^m(\\mathcal K):\\mathcal D].\n\\]\n",
+      "prompt_sha256": "5475d2e90ca6d1641edad1f8f617cf4fc54d7d65d124713e6c1623ccf2dc8599",
+      "dispatched_at": "2026-12-06T03:40:10.277+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "6b8ae198a63e462da53415e6ad16c4d5",
+      "item_id": "test-13",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFix an integer \\(e\\ge 0\\). Throughout, \\(\\mathbb P(V)\\) parametrizes one-dimensional complex subspaces of the fibres of a vector bundle \\(V\\), and \\(\\mathcal O_{\\mathbb P(V)}(1)\\) is the dual of the tautological line subbundle. Let\n\\[\nX=\\mathbb P_{\\mathbb P^1}\\bigl(\\mathcal O_{\\mathbb P^1}\\oplus\\mathcal O_{\\mathbb P^1}(e)\\bigr),\\qquad \\pi:X\\longrightarrow\\mathbb P^1.\n\\]\nLet \\(f\\) be the divisor class of a fibre of \\(\\pi\\), and let \\(S\\) be the section defined by the displayed summand \\(\\mathcal O_{\\mathbb P^1}(e)\\). Thus \\(S^2=-e\\), \\(S\\cdot f=1\\), and \\(f^2=0\\). Set\n\\[\nH=S+(3e+1)f,\\qquad P=4H-f,\n\\]\n\\[\nE_0=\\mathcal O_X(5S-f)\\oplus\\mathcal O_X\\bigl(-S+(12e+5)f\\bigr),\n\\]\nwhere \\(\\mathcal O_X(D)\\) denotes the line bundle associated with a divisor \\(D\\). Write \\(\\bar\\partial_0\\) for the split Dolbeault operator of \\(E_0\\).\n\nSuppose \\((\\bar\\partial_j)_{j\\ge1}\\) is a sequence of smooth integrable Dolbeault operators on the underlying smooth complex bundle of \\(E_0\\). Thus \\(\\bar\\partial_j^2=0\\). Assume that \\(\\bar\\partial_j-\\bar\\partial_0\\), viewed as an endomorphism-valued \\((0,1)\\)-form, tends to zero in every finite \\(C^m\\) norm, measured using fixed smooth background metrics and connections. Let \\(E_j\\) denote the resulting holomorphic rank-two bundle.\n\nAssume every \\(E_j\\) is ample and slope-stable with respect to \\(P\\). Here ampleness means that \\(\\mathcal O_{\\mathbb P(E_j^*)}(1)\\) is ample; a line bundle is ample if some positive tensor power has a complete linear system giving a projective embedding. Slope-stability means that every nonzero coherent rank-one subsheaf \\(\\mathcal F\\subset E_j\\) satisfies\n\\[\nc_1(\\mathcal F)\\cdot P<\\frac{c_1(E_j)\\cdot P}{2},\n\\]\nwhere \\(c_1\\) is the first Chern class and the dot denotes intersection on \\(X\\).\n\nDefine the complex fourfolds\n\\[\nU_j=\\mathbb P(\\mathcal O_X\\oplus E_j)\\setminus\\mathbb P(\\mathcal O_X),\n\\]\nwhere the removed section comes from the first summand. For a complex fourfold \\(U\\), define \\(\\kappa(U)\\) to be the least positive integer \\(q\\) for which there exist a smooth function \\(\\psi:U\\to\\mathbb R\\) and a compact subset \\(K\\subset U\\) such that every sublevel set \\(\\{\\psi\\le c\\}\\), for \\(c\\in\\mathbb R\\), is compact and the Levi form of \\(\\psi\\) has at least \\(5-q\\) strictly positive eigenvalues at every point of \\(U\\setminus K\\). The Levi form is the Hermitian form with matrix \\((\\partial^2\\psi/\\partial z_a\\partial\\bar z_b)\\) in local holomorphic coordinates.\n\nDetermine \\(\\displaystyle\\lim_{j\\to\\infty}\\kappa(U_j)\\).",
+      "prompt_sha256": "a8b353598353a8dba38040310af98cb1d06a97ccf85333ad707adcfd925e8d49",
+      "dispatched_at": "2026-12-06T03:40:10.304+00:00",
+      "group": "direct"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/math49/packets/982a53d9fa0cf9230bf5/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/math49/packets/982a53d9fa0cf9230bf5/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "b7d0057800f8bdc1c77c311286da82bdbc1c205f9360645edbd3e1a7cc9bfb44",
+  "packet_sha256": "660e4db53d23c7905bcf502fb735d15b984e190386efe79c2df80b3a9b37c460",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/math49/packets/982a53d9fa0cf9230bf5/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/math49/packets/982a53d9fa0cf9230bf5/answers",
+  "shared_seconds_available": 960.0
+}

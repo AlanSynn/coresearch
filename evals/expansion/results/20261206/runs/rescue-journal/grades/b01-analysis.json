@@ -1,0 +1,45 @@
+{
+  "plan_sha256": "ab000cd56bd6a7cd8429ae4e78d77ee2f5932f028f94ca038678cafe2bebfb4f",
+  "kind": "engineering",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 1,
+  "rows": [
+    {
+      "id": "journal-replay",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "366379eb412f8841b7a261d12978ffa827ba7179d82c7bbd4e2bef013aa7f4af",
+          "source_ref": "/root/rescue_journal_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "journal-replay",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_bad_committed_records",
+              "test_initial_and_appends",
+              "test_reject_without_changes",
+              "test_repair_preserves_prefix",
+              "test_syncs_committed_record",
+              "test_valid_uncommitted_tail"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "accepted": 1
+    }
+  },
+  "paired": {}
+}

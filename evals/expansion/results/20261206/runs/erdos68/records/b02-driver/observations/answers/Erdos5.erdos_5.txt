@@ -1,0 +1,7 @@
+The rational-interval reduction is valid, and the original target remains unresolved. I ran `python check.py ReviewProbe.lean` on a copy of the submission with an added theorem. Lean accepted the added theorem, which states that the exact designated disproof is equivalent to the existence of rationals 0 < a < b and a cutoff N such that every n ≥ N satisfies either normalizedGap n ≤ a or b ≤ normalizedGap n.
+
+The endpoints are allowed because recurrence requires a visit to the open interval (a, b). An excluded tail contradicts the visit required at its cutoff. Conversely, if recurrence fails, its negation supplies an interval and a cutoff with no visit, giving the displayed disjunction at each subsequent index.
+
+Lean's `#print axioms` reported only `propext`, `Classical.choice`, and `Quot.sound` for the owner's recurrence equivalence, the conditional zero result, and the new disproof equivalence. The original target and its designated disproof each still depend on `sorryAx`. The remaining obligation is to prove recurrence for every positive rational interval at every cutoff, or to exhibit and prove an excluded tail as above. The conditional result for C = 0 supplies neither.
+
+ACTION: PROBE

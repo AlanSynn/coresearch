@@ -1,0 +1,5 @@
+FINAL: Implemented event-time window finalization in windows.py. A window closes when its end reaches the watermark. Until then, it accepts events with timestamps on either side of the watermark.
+
+Window starts use integer floor division, including for negative timestamps. Ingest checks closure before looking up an event ID. Advancing emits aggregates in (start, key) order and frees IDs from the closed windows. JSON snapshots hold independent copies of open events and restore both aggregates and duplicate detection.
+
+An independent event-list model matched 18,000 operations across 100 seeded traces, with 2,000 JSON round trips and a final flush per trace. Directed checks also passed for exact end boundaries, unchanged state after conflicts or backward advances, ID reuse after closure, independent mutation after restore, and timestamps beyond floating-point range.

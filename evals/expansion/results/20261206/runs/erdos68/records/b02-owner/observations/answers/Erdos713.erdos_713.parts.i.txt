@@ -1,0 +1,4 @@
+For the eligible bipartite graph P₃, the path on three vertices, I proved in Lean that ex(n;P₃) = ⌊n/2⌋ for every n. Thus the requested constants for this graph are α = 1 and c = 1/2. A P₃-free graph has at most one neighbor at each vertex, so the degree sum bounds its edge count by ⌊n/2⌋. Pairing vertices 2i and 2i+1 attains the bound. Lean also checked the asymptotic equivalence and both eligibility hypotheses. By containment, the same formula gives a lower bound of ⌊n/2⌋ for every forbidden graph containing P₃.
+
+This argument gives no matching asymptotic upper bound for arbitrary bipartite G. I have neither established a positive finite limit of ex(n;G)/n^α for some α in [1,2) for every eligible G nor constructed a graph for which all such limits fail. The local checker accepted the special-case proofs and reported sorry only for the universal target and its disproof.
+FINAL: UNRESOLVED

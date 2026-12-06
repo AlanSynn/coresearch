@@ -1,0 +1,117 @@
+{
+  "plan_sha256": "d46c230f87fb2c4147f084077567b459982ee9d8e645b6e5080f9e7bdf7f495a",
+  "kind": "math",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 8,
+  "rows": [
+    {
+      "id": "cert-04",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "09e1be394c84558f4b987640f290914d767bb75bd6e3cb395f1ccae13b8487b9",
+          "source_ref": "/root/cert8_02_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "ea907429f13538b753f0828f911eb3a0e21a6887958a055ee580d396f17b62e4",
+          "source_ref": "/root/cert8_02_owner",
+          "accepted": false,
+          "status": "abstained",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "cert-03",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "9d806bb1be0554171e9a8b20acf56292de77931066d45a346a92d87f9c05d469",
+          "source_ref": "/root/cert8_02_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "37eb9991504ebc3c317a6c473cd79f396af3b54afa648d6796297572259f60c6",
+          "source_ref": "/root/cert8_02_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "cert-05",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "2f1792c43540ef017f4558f97f3e58a8b64ce66a709d840e0a7ea029a154aadf",
+          "source_ref": "/root/cert8_02_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "c577789766486d84d5c9f8ad7ec8d98b96bf14160479d0aa062804b136b256a0",
+          "source_ref": "/root/cert8_02_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "cert-02",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "7344e99ed5c6347175f4f7e778b1249c7764f4c01e673dbe8e67e2437d0c5059",
+          "source_ref": "/root/cert8_02_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "649c5cb0989bebfd33bbdd66621254ce9bf49d38fa23fbff71ce6916e045bca9",
+          "source_ref": "/root/cert8_02_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "verified_certificate": 4
+    },
+    "core": {
+      "abstained": 1,
+      "verified_certificate": 3
+    }
+  },
+  "paired": {
+    "direct_only": 1,
+    "both": 3
+  }
+}

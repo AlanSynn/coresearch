@@ -1,0 +1,68 @@
+{
+  "batch": "b03-direct",
+  "source_ref": "/root/eng12_03_direct",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T05:24:53.992409+00:00",
+  "finished_at": "2026-12-06T05:30:36.588758+00:00",
+  "deadline_at": "2026-12-06T05:40:53.992409+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 342.596349,
+  "observed_elapsed_seconds": 342.596349,
+  "assignment_sha256": "9692c04426496161558e06d6dc6647f566d906e35a99d038acb1a4e7555a507e",
+  "packet_sha256": "692ca2b4e02c2e08ae5c20c69c2b18b83f75fd434e57020833ab046d7667fc6d",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "watermark-windows": {
+      "response_file": "answers/watermark-windows.txt",
+      "response_sha256": "c5a09650c73c05ad5ab268929f191601393dcd6a384987fc4694ee55a4011d81",
+      "artifacts": [
+        {
+          "file": "artifacts/watermark-windows/candidate.json",
+          "bytes": 2255,
+          "sha256": "d03732a01112d11a01226abbca277ab4a129ab74409621cb5bf48b9a7b8f764d",
+          "source_mtime_ns": 1796535036516792675,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 691,
+      "response_mtime_ns": 1796534780479431003,
+      "reason": null
+    },
+    "dag-dispatch": {
+      "response_file": "answers/dag-dispatch.txt",
+      "response_sha256": "cbbd0652c5f853f81ecb8d7e59bc2cce44dbed4ac541aa8ff28d0d0734a1b38e",
+      "artifacts": [
+        {
+          "file": "artifacts/dag-dispatch/candidate.json",
+          "bytes": 1676,
+          "sha256": "36ceafc33d6414c1cd68feefa0b856901dbf6220e927953b30f387f91681999a",
+          "source_mtime_ns": 1796535036517351114,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 668,
+      "response_mtime_ns": 1796534845110528928,
+      "reason": null
+    },
+    "paired-outcomes": {
+      "response_file": "answers/paired-outcomes.txt",
+      "response_sha256": "31c92e0eaeb162f0ce96a87ce28fce3497e5e6378f686d18be41a4edd2f7128f",
+      "artifacts": [
+        {
+          "file": "artifacts/paired-outcomes/candidate.json",
+          "bytes": 3465,
+          "sha256": "839453169671951300b8454edc9e36306a6da7b01b7662f9ba4adfff9b74e1c6",
+          "source_mtime_ns": 1796535036517782707,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 650,
+      "response_mtime_ns": 1796535007947552147,
+      "reason": null
+    }
+  }
+}

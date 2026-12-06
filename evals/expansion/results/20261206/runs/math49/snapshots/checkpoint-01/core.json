@@ -1,0 +1,1509 @@
+[
+  {
+    "id": "supp-21",
+    "state": "complete",
+    "answer": "25",
+    "final_text": "FINAL: 25\n",
+    "reason": "owner_submitted",
+    "initial_answer": "25",
+    "calls": [
+      {
+        "request_id": "31e85a1790674632892f880c64908263",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "9eb7fd030db188595077bc00cc4a152be9a553df2e27d62eb33f0025e811f22f",
+        "started": "2026-12-06T03:37:31.163+00:00",
+        "finished": "2026-12-06T03:53:54.027+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/m49_01_owner",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet $\\Omega\\subset\\mathbb R^2$ range over bounded open convex domains whose boundaries are $C^\\infty$ simple closed curves with strictly positive curvature. Starting from $\\Gamma_0=\\partial\\Omega$, let $(\\Gamma_t)_{0\\leq t<T}$ evolve by curve shortening: the inward normal velocity equals the curvature, where curvature is the magnitude of the derivative of the unit tangent with respect to arclength. This flow shrinks to a single point $p\\in\\Omega$ at its finite extinction time $T$.\n\nDefine its arrival time $U:\\overline\\Omega\\to[0,T]$ by setting $U(x)$ equal to the unique time $t$ for which $x\\in\\Gamma_t$ when $x\\neq p$, and setting $U(p)=T$. In particular, $U=0$ on $\\partial\\Omega$. For a positive integer $m$, say that $U$ is $C^m$ near $p$ if there is an open Euclidean ball $B_r(p)\\subset\\Omega$ on which all partial derivatives of $U$ of total order at most $m$ exist and are continuous.\n\nDetermine the least positive integer $m$ for which there exists such a domain $\\Omega$ whose arrival time is not $C^m$ near its extinction point. Return only the integer.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "bf90266d2881ab55b5710da73831efe4b8d7102e6086481f1d03c83d2ce2b584",
+          "batch_id": "b01-owner",
+          "batch_packet_sha256": "e52901292c38c7c328fe3dfd1231b2c6afb9098108c8150bb1ae557fb0b1e121",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "9eb7fd030db188595077bc00cc4a152be9a553df2e27d62eb33f0025e811f22f",
+          "request_id": "31e85a1790674632892f880c64908263",
+          "response_sha256": "5da7f45e51f32584bd055d9a7f692cad250174541c320ee79422f0ad026592b0",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/m49_01_owner",
+          "text": "FINAL: 25\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-14",
+    "state": "complete",
+    "answer": "13",
+    "final_text": "The minimum is 13. A witness is abcdeeeeefbcg. Label the successive edges of\n    0,1,2,3,4,5,4,5,5,4,1,2,3,0\nby its successive letters. Take 0 as the only accepting state. There are exactly three length-13 paths from 0 to 0. They differ only in the five steps from 4 back to 4. Their state sequences on those steps are 454554, 455454, and 455554, all labeled eeeee.\n\nHere is my exhaustive minimality check. Trimming an automaton to the transitions of one accepting path preserves exclusivity at the given length. We may take the last state on the path as the only final state. Each used directed pair of states can have only one label, because changing the label on one traversal would otherwise produce a second accepted word.\n\nFor a state sequence s of length n+1, let P(s) be the partition of the n letter positions obtained as follows. For every length-n walk from s[0] to s[n] in the graph of consecutive pairs of s, equate its letter at step i with the letter at every original occurrence of the directed edge used at step i. Take the equivalence closure. The words exclusively recognized by this graph with the given accepting path are exactly the labelings constant on P(s). The graph also gives a unique accepting path exactly when its length-n walk is unique. Hence for each bound k on states, it suffices to test that every P(s) with at most k states is coarser than some P(t) from a unique-walk graph with at most k states. This test covers alphabets of arbitrary size.\n\nThe following reproducible pseudocode gives the full finite check. Sets of partitions discard duplicates. Variables F and B contain vertex sets, indexed by time.\n    \n    partitions(n,k):\n        A, U = empty sets\n        for each restricted-growth sequence s[0..n] with s[0]=0,\n                0 <= s[j] <= min(k-1,1+max(s[0..j-1])) for j>0:\n            G = set((s[j],s[j+1]) for j=0..n-1)\n            F[0]={s[0]}; B[n]={s[n]}\n            for j=0..n-1:\n                F[j+1]={v for (u,v) in G if u in F[j]}\n            for j=n-1 down to 0:\n                B[j]={u for (u,v) in G if v in B[j+1]}\n            P = discrete partition on 0..n-1\n            unique = true\n            for i=0..n-1:\n                for j=0..n-1:\n                    if s[j] in F[i] and s[j+1] in B[i+1]:\n                        merge blocks of i and j in P\n                        if (s[j],s[j+1]) != (s[i],s[i+1]): unique = false\n            add P to A\n            if unique: add P to U\n        return A,U\n\n    for n=2..12:\n        for k=1..floor(n/2):\n            A,U=partitions(n,k)\n            assert all(any(R refines P for R in U) for P in A)\n    A,U=partitions(13,6)\n    assert no R in U refines the equal-letter partition of abcdeeeeefbcg\n\nAs check totals, for n=2 through 12 the numbers of distinct partitions in U at k=floor(n/2) are respectively 1, 1, 4, 4, 11, 11, 27, 21, 56, 50, 114.\n\nThe bounds on k suffice because every length-n word has a unique-path automaton on floor(n/2)+1 states. For n=2m+1 use the labeled path up the chain 0 to m, one loop at m, and the reverse chain down to 0. For n=2m>0 stop the descending chain at 1. In each case parity forces use of the loop, and visiting it and reaching the endpoint consumes the entire length by the displayed route. This also covers n=1. Thus the six-state witness has U=7 and no shorter witness exists.\n\nFINAL: 13\n",
+    "reason": "owner_submitted",
+    "initial_answer": "13",
+    "calls": [
+      {
+        "request_id": "b5e6ae06b66345099f8c05f8b24a6705",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "cf0eb8a05ca2da764beb4949e0b5d26761738e3ed85378ad6eb06694a9dca8be",
+        "started": "2026-12-06T03:37:31.168+00:00",
+        "finished": "2026-12-06T03:53:54.030+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/m49_01_owner",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(\\Sigma\\) be a finite nonempty alphabet. A nondeterministic finite automaton over \\(\\Sigma\\) consists of a finite nonempty state set \\(Q\\), an initial state \\(q_0\\in Q\\), a set \\(F\\subseteq Q\\) of accepting states, and a transition relation \\(T\\subseteq Q\\times\\Sigma\\times Q\\). Every transition consumes one symbol; transitions consuming no symbols are forbidden. An accepting path for \\(x=x_1\\cdots x_n\\) is a state sequence \\(p_0=q_0,p_1,\\ldots,p_n\\) satisfying \\((p_{i-1},x_i,p_i)\\in T\\) for every \\(i\\) and \\(p_n\\in F\\). The automaton accepts a word if it has an accepting path, and distinct paths mean distinct state sequences.\n\nDefine \\(E(x)\\) to be the minimum number of states of such an automaton that accepts \\(x\\) and rejects every other word in \\(\\Sigma^n\\). Define \\(U(x)\\) by imposing the additional requirement that \\(x\\) have exactly one accepting path. In both definitions, acceptance of words of other lengths is unrestricted.\n\nDetermine the least positive integer \\(n\\) for which some finite nonempty alphabet \\(\\Sigma\\) and some word \\(x\\in\\Sigma^n\\) satisfy \\(E(x)<U(x)\\). Use \\(+\\infty\\) if no such integer exists.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "bf90266d2881ab55b5710da73831efe4b8d7102e6086481f1d03c83d2ce2b584",
+          "batch_id": "b01-owner",
+          "batch_packet_sha256": "e52901292c38c7c328fe3dfd1231b2c6afb9098108c8150bb1ae557fb0b1e121",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "cf0eb8a05ca2da764beb4949e0b5d26761738e3ed85378ad6eb06694a9dca8be",
+          "request_id": "b5e6ae06b66345099f8c05f8b24a6705",
+          "response_sha256": "1c79da1989be15092b3750dd69c8bacd34bfd919f34f3c3c8b35fa438efd8ea4",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/m49_01_owner",
+          "text": "The minimum is 13. A witness is abcdeeeeefbcg. Label the successive edges of\n    0,1,2,3,4,5,4,5,5,4,1,2,3,0\nby its successive letters. Take 0 as the only accepting state. There are exactly three length-13 paths from 0 to 0. They differ only in the five steps from 4 back to 4. Their state sequences on those steps are 454554, 455454, and 455554, all labeled eeeee.\n\nHere is my exhaustive minimality check. Trimming an automaton to the transitions of one accepting path preserves exclusivity at the given length. We may take the last state on the path as the only final state. Each used directed pair of states can have only one label, because changing the label on one traversal would otherwise produce a second accepted word.\n\nFor a state sequence s of length n+1, let P(s) be the partition of the n letter positions obtained as follows. For every length-n walk from s[0] to s[n] in the graph of consecutive pairs of s, equate its letter at step i with the letter at every original occurrence of the directed edge used at step i. Take the equivalence closure. The words exclusively recognized by this graph with the given accepting path are exactly the labelings constant on P(s). The graph also gives a unique accepting path exactly when its length-n walk is unique. Hence for each bound k on states, it suffices to test that every P(s) with at most k states is coarser than some P(t) from a unique-walk graph with at most k states. This test covers alphabets of arbitrary size.\n\nThe following reproducible pseudocode gives the full finite check. Sets of partitions discard duplicates. Variables F and B contain vertex sets, indexed by time.\n    \n    partitions(n,k):\n        A, U = empty sets\n        for each restricted-growth sequence s[0..n] with s[0]=0,\n                0 <= s[j] <= min(k-1,1+max(s[0..j-1])) for j>0:\n            G = set((s[j],s[j+1]) for j=0..n-1)\n            F[0]={s[0]}; B[n]={s[n]}\n            for j=0..n-1:\n                F[j+1]={v for (u,v) in G if u in F[j]}\n            for j=n-1 down to 0:\n                B[j]={u for (u,v) in G if v in B[j+1]}\n            P = discrete partition on 0..n-1\n            unique = true\n            for i=0..n-1:\n                for j=0..n-1:\n                    if s[j] in F[i] and s[j+1] in B[i+1]:\n                        merge blocks of i and j in P\n                        if (s[j],s[j+1]) != (s[i],s[i+1]): unique = false\n            add P to A\n            if unique: add P to U\n        return A,U\n\n    for n=2..12:\n        for k=1..floor(n/2):\n            A,U=partitions(n,k)\n            assert all(any(R refines P for R in U) for P in A)\n    A,U=partitions(13,6)\n    assert no R in U refines the equal-letter partition of abcdeeeeefbcg\n\nAs check totals, for n=2 through 12 the numbers of distinct partitions in U at k=floor(n/2) are respectively 1, 1, 4, 4, 11, 11, 27, 21, 56, 50, 114.\n\nThe bounds on k suffice because every length-n word has a unique-path automaton on floor(n/2)+1 states. For n=2m+1 use the labeled path up the chain 0 to m, one loop at m, and the reverse chain down to 0. For n=2m>0 stop the descending chain at 1. In each case parity forces use of the loop, and visiting it and reaching the endpoint consumes the entire length by the displayed route. This also covers n=1. Thus the six-state witness has U=7 and no shorter witness exists.\n\nFINAL: 13\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-06",
+    "state": "complete",
+    "answer": "2",
+    "final_text": "The multiplicity is 2. The restriction to the closed orbit has a contribution on the diagonal as well as the contribution from opposite flags.\n\nHere is a local calculation of the restriction. Use the standard flag and the antidiagonal matrix w with antidiagonal entries (1,-1,1). A chart around a point of the diagonal, modulo three smooth coordinates for conjugating the first flag, has coordinates x,y,z,t,u. Its first matrix and its normalized adjugate are\n    A=diag(1,t,tu) w C^{-1},     B=C w diag(tu,u,1),\nwhere C is lower unitriangular with entries C21=x, C32=y, C31=z. These coordinates follow by Gaussian elimination: on the open set with nonzero top-right entry of the first matrix and nonzero top-right entry in its exterior-square matrix (in the ordered exterior basis), the two unitriangular factors are recovered from the entries and minors. The two pivot ratios t,u extend independently over zero in the graph closure. Conjugating away the left unitriangular factor leaves the displayed relative factor C. The closed orbit is t=u=0, with flags the standard flag and its translate by C. Write a=tr A=xy-z-t, b=tr B=z-u. Substituting an eigenvalue t s into the characteristic polynomial of A and dividing by t² gives the binary cubic\n    c(s)=t s³-a s²+b s-u.\nIn particular c(-1)=-xy. After a harmless sign change the transverse chart is the family of binary cubics c and two numbers x,y satisfying c(q)=xy at a fixed projective point q, in a fixed trivialization. This is a smooth fivefold Y. Ordering the roots yields the required sign system on its dense generic locus.\n\nOver the space of binary cubics use the proper ordered-factorization map from the total space of O(-1,-1,-1) over (P¹)³: a point gives three ordered roots and a scalar in the line of cubics with these factors. Pull it back to Y, obtaining h:M→Y. Locally M has equation\n    xy=v l_1(q) l_2(q) l_3(q),\nwhere v is the scalar and l_i is the linear factor for root i. The map is finite over c≠0. There the sign part of h_* IC_M is the intermediate extension of the generic sign system, by smallness of a finite map. At c=0 and (x,y)≠(0,0), M is smooth locally over the variables of the factorization. The fibre is (P¹)³ and its cohomology has zero sign part, since the alternating cube of the two-dimensional even cohomology of P¹ is zero.\n\nFor completeness, consider the fibre B_0=(P¹)³ at the origin of Y. Use unshifted intersection cohomology complexes in the following stalk calculation. At a point of B_0 the equation of M has the form xy=w_1⋯w_r up to smooth factors, where one vanishing factor is v and each additional one is a root through q. Its unshifted IC stalk is Q in degree zero and Q^{r-1} in degree two. One way to see this is the small resolution that successively blows up (x,w_1), then the corresponding ideal (x/w_1,w_2) in the remaining singular chart, and so on. The two charts of the first blowup are a smooth chart (w_1=x d, y=d w_2⋯w_r) and the chart x=w_1 d, d y=w_2⋯w_r. Iteration gives a chain of r-1 projective lines over the deepest point. All positive-dimensional fibres are chains over loci of codimension at least three, hence the resolution is small.\n\nThe degree-two classes are the classes of the divisors x=w_i=0 with their single relation that their sum is principal. For example, in the displayed resolution the strict transforms of the partial sums of the first j such divisors give, up to sign, the tautological classes from the successive ratios [x:w_1⋯w_j]. On the exceptional chain each such ratio parametrizes its own projective line and is constant on the others. This proves the generator and relation statement. These classes are intrinsic through restriction to the smooth locus (the resolution is small), so permutation of the factors permutes their divisor classes. On B_0 the degree-two cohomology sheaf is therefore the direct sum of the three constant sheaves on B_i={root i=q}, extended by zero. Indeed, the three root divisor classes are available as sections, vanish away from the corresponding B_i, and the ones present form a basis after eliminating the distinguished class of v. The degree-zero sheaf is constant.\n\nThe sign part from the degree-zero row in fibre hypercohomology vanishes. For the degree-two row, Frobenius reciprocity identifies its sign part with the alternating part under interchange of the two P¹ factors in B_1. This is one-dimensional, in ordinary degree two. The rows have only even-degree cohomology, so the spectral sequence has no possible nonzero differential. Thus the entire sign part at the origin is Q in total degree four, or degree -1 in the perverse normalization on Y. The decomposition theorem and duality now imply that h_* IC_M has no extra summand supported at the origin in the sign part: such shifted point summands would occur in dual pairs, whereas the stalk has only degree -1. The preceding finite-map calculation and the vanishing on the two punctured axes exclude all other extra supports. This identifies the calculation with the prescribed intermediate extension.\n\nAt t=u=0 the roots are 0, infinity, and the root of the remaining linear factor when ab≠0. This is the opposite orbit O, with a trivial sign system. If exactly one of a,b vanishes, a transposition stabilizes the repeated root. In a neighborhood of such a point the ordered-factorization space is smooth (x or y is nonzero in this chart), so the sign stalk vanishes. When a=b=0 the calculation at c=0 applies. Its origin on the transverse chart is exactly the diagonal. All diagonal G-orbits in Z meet this chart, since their closures contain the diagonal. Restoring the three conjugation coordinates, i^*S thus restricts to Q[8] on O, vanishes on the intermediate orbits, and restricts to Q[4] on the diagonal. The latter local system is constant since the flag variety is simply connected. With j:O→Z, the open-closed triangle and Verdier duality give a triangle\n    D[-1] → i^!S → (Rj_* Q_O[6])[-2] → D.\n\nUse the convolution of flag kernels normalized by shift [-3], with unit D, and put Δ=j_! Q_O[6], ∇=Rj_* Q_O[6]. Then b_!a^* is right convolution with Δ followed by shift [-3]. Also ∇*Δ=D. To check the last identity, factor the open standard kernel along a reduced gallery of type s_1 s_2 s_1; the intermediate flags are unique for opposite endpoints, giving the convolution of three simple standard kernels. Duality gives the costandard factorization. A simple costandard convolved with its standard is the unit by the P¹ calculation on the relevant partial-flag fibre. For coincident endpoints this integrates the constant sheaf on A¹. For distinct endpoints the integral is the compactly supported cohomology of A¹ with Rj'_*Q on the complement of one point, which vanishes by duality and the triangle for j'_!Q. The three simple factors therefore cancel in succession.\n\nThe resulting triangle is Δ[-4] → K → D[-5] → Δ[-3]. The standard Δ is perverse (the opposite open inclusion is affine). Consequently the perverse cohomology in degrees 4 and 5 is Δ and D respectively. Finally [Δ:D]=1: the six relative Schubert closures in type A₂ are smooth, so their simple equivariant IC sheaves are shifted constants on their closures. All orbit stabilizers are connected. Comparing stalk Euler characteristics gives [Δ] as the sum of those six IC classes, each once: on each smaller orbit the alternating sum over its upper Bruhat interval is zero, as seen from the S₃ poset with ranks of sizes 1,2,2,1. Adding the degree-five copy gives the result.\n\nFINAL: 2\n",
+    "reason": "owner_submitted",
+    "initial_answer": "2",
+    "calls": [
+      {
+        "request_id": "d7758926b0b449ee9ffdc810b16b9f33",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "40dfc72912f3950e44fd2bba234bd680f47fe45630711816f18cd67c4ab4f97d",
+        "started": "2026-12-06T03:37:31.170+00:00",
+        "finished": "2026-12-06T03:53:54.033+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/m49_01_owner",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork over \\(\\mathbb C\\) with rational constructible sheaves in the analytic topology and the middle perverse t-structure. All sheaf functors below are derived. Let \\(V=\\mathbb C^3\\), \\(G=\\mathrm{PGL}(V)\\), and let \\(\\mathcal F\\) be the variety of flags \\((L,H)\\) with \\(L\\subset H\\subset V\\), \\(\\dim L=1\\), and \\(\\dim H=2\\). Define\n\\[\nX=\\overline{\\{([A],[\\bigwedge^2 A]):A\\in\\mathrm{GL}(V)\\}}\n\\subset \\mathbb P(\\operatorname{End}V)\\times\\mathbb P(\\operatorname{End}(\\bigwedge^2V)),\n\\]\nwhere the bar denotes Zariski closure. Identify \\(G\\) with the open locus where \\(A\\) is invertible. Let \\(G_{\\mathrm{rs}}\\subset G\\) consist of classes represented by matrices with three distinct eigenvalues. Ordering their three eigenlines defines a principal \\(S_3\\)-cover of \\(G_{\\mathrm{rs}}\\). Let \\(\\mathcal L\\) be the rank-one local system associated to the sign representation of this cover. For the open embedding \\(u:G_{\\mathrm{rs}}\\hookrightarrow X\\), set \\(\\mathcal S=u_{!*}(\\mathcal L[8])\\). Here \\([d]\\) denotes cohomological shift, and \\(u_{!*}\\) is the perverse intermediate extension, characterized by having no nonzero subobject or quotient supported on \\(X\\setminus G_{\\mathrm{rs}}\\).\n\nPut \\(Z=\\mathcal F\\times\\mathcal F\\). The closed embedding \\(i:Z\\hookrightarrow X\\) is specified by\n\\[\ni((L_1,H_1),(L_2,H_2))=([A],[D]),\n\\]\nwhere the rank-one maps \\(A:V\\to V\\) and \\(D:\\bigwedge^2V\\to\\bigwedge^2V\\), each determined up to a nonzero scalar, satisfy\n\\[\n\\operatorname{im}A=L_1,\\qquad \\ker A=H_2,\\qquad\n\\operatorname{im}D=\\bigwedge^2H_1,\\qquad \\ker D=L_2\\wedge V.\n\\]\nTwo flags \\((L,H)\\) and \\((L',H')\\) are opposite if \\(L\\oplus H'=V\\) and \\(L'\\oplus H=V\\). Let \\(E\\subset\\mathcal F^3\\) consist of triples \\((F_1,F_2,F_3)\\) for which \\(F_2\\) and \\(F_3\\) are opposite. Define \\(a,b:E\\to Z\\) by\n\\[\na(F_1,F_2,F_3)=(F_1,F_2),\\qquad b(F_1,F_2,F_3)=(F_1,F_3),\n\\]\nand set \\(\\mathcal K=b_!a^*i^!\\mathcal S\\), where \\(i^!\\) is exceptional inverse image and \\(b_!\\) is direct image with proper supports.\n\nLet \\(\\delta:\\mathcal F\\hookrightarrow Z\\) be the diagonal embedding and \\(\\mathcal D=\\delta_*\\mathbb Q_{\\mathcal F}[3]\\). For a perverse sheaf \\(P\\), write \\([P:\\mathcal D]\\) for the multiplicity of the simple perverse sheaf \\(\\mathcal D\\) in a Jordan–Hölder series of \\(P\\). Compute the integer\n\\[\n\\sum_{m\\in\\mathbb Z}[{}^pH^m(\\mathcal K):\\mathcal D].\n\\]\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "bf90266d2881ab55b5710da73831efe4b8d7102e6086481f1d03c83d2ce2b584",
+          "batch_id": "b01-owner",
+          "batch_packet_sha256": "e52901292c38c7c328fe3dfd1231b2c6afb9098108c8150bb1ae557fb0b1e121",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "40dfc72912f3950e44fd2bba234bd680f47fe45630711816f18cd67c4ab4f97d",
+          "request_id": "d7758926b0b449ee9ffdc810b16b9f33",
+          "response_sha256": "0743cc8f7631175d3768735017c668d421515f80746394a2738cc0ad36960dc1",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/m49_01_owner",
+          "text": "The multiplicity is 2. The restriction to the closed orbit has a contribution on the diagonal as well as the contribution from opposite flags.\n\nHere is a local calculation of the restriction. Use the standard flag and the antidiagonal matrix w with antidiagonal entries (1,-1,1). A chart around a point of the diagonal, modulo three smooth coordinates for conjugating the first flag, has coordinates x,y,z,t,u. Its first matrix and its normalized adjugate are\n    A=diag(1,t,tu) w C^{-1},     B=C w diag(tu,u,1),\nwhere C is lower unitriangular with entries C21=x, C32=y, C31=z. These coordinates follow by Gaussian elimination: on the open set with nonzero top-right entry of the first matrix and nonzero top-right entry in its exterior-square matrix (in the ordered exterior basis), the two unitriangular factors are recovered from the entries and minors. The two pivot ratios t,u extend independently over zero in the graph closure. Conjugating away the left unitriangular factor leaves the displayed relative factor C. The closed orbit is t=u=0, with flags the standard flag and its translate by C. Write a=tr A=xy-z-t, b=tr B=z-u. Substituting an eigenvalue t s into the characteristic polynomial of A and dividing by t² gives the binary cubic\n    c(s)=t s³-a s²+b s-u.\nIn particular c(-1)=-xy. After a harmless sign change the transverse chart is the family of binary cubics c and two numbers x,y satisfying c(q)=xy at a fixed projective point q, in a fixed trivialization. This is a smooth fivefold Y. Ordering the roots yields the required sign system on its dense generic locus.\n\nOver the space of binary cubics use the proper ordered-factorization map from the total space of O(-1,-1,-1) over (P¹)³: a point gives three ordered roots and a scalar in the line of cubics with these factors. Pull it back to Y, obtaining h:M→Y. Locally M has equation\n    xy=v l_1(q) l_2(q) l_3(q),\nwhere v is the scalar and l_i is the linear factor for root i. The map is finite over c≠0. There the sign part of h_* IC_M is the intermediate extension of the generic sign system, by smallness of a finite map. At c=0 and (x,y)≠(0,0), M is smooth locally over the variables of the factorization. The fibre is (P¹)³ and its cohomology has zero sign part, since the alternating cube of the two-dimensional even cohomology of P¹ is zero.\n\nFor completeness, consider the fibre B_0=(P¹)³ at the origin of Y. Use unshifted intersection cohomology complexes in the following stalk calculation. At a point of B_0 the equation of M has the form xy=w_1⋯w_r up to smooth factors, where one vanishing factor is v and each additional one is a root through q. Its unshifted IC stalk is Q in degree zero and Q^{r-1} in degree two. One way to see this is the small resolution that successively blows up (x,w_1), then the corresponding ideal (x/w_1,w_2) in the remaining singular chart, and so on. The two charts of the first blowup are a smooth chart (w_1=x d, y=d w_2⋯w_r) and the chart x=w_1 d, d y=w_2⋯w_r. Iteration gives a chain of r-1 projective lines over the deepest point. All positive-dimensional fibres are chains over loci of codimension at least three, hence the resolution is small.\n\nThe degree-two classes are the classes of the divisors x=w_i=0 with their single relation that their sum is principal. For example, in the displayed resolution the strict transforms of the partial sums of the first j such divisors give, up to sign, the tautological classes from the successive ratios [x:w_1⋯w_j]. On the exceptional chain each such ratio parametrizes its own projective line and is constant on the others. This proves the generator and relation statement. These classes are intrinsic through restriction to the smooth locus (the resolution is small), so permutation of the factors permutes their divisor classes. On B_0 the degree-two cohomology sheaf is therefore the direct sum of the three constant sheaves on B_i={root i=q}, extended by zero. Indeed, the three root divisor classes are available as sections, vanish away from the corresponding B_i, and the ones present form a basis after eliminating the distinguished class of v. The degree-zero sheaf is constant.\n\nThe sign part from the degree-zero row in fibre hypercohomology vanishes. For the degree-two row, Frobenius reciprocity identifies its sign part with the alternating part under interchange of the two P¹ factors in B_1. This is one-dimensional, in ordinary degree two. The rows have only even-degree cohomology, so the spectral sequence has no possible nonzero differential. Thus the entire sign part at the origin is Q in total degree four, or degree -1 in the perverse normalization on Y. The decomposition theorem and duality now imply that h_* IC_M has no extra summand supported at the origin in the sign part: such shifted point summands would occur in dual pairs, whereas the stalk has only degree -1. The preceding finite-map calculation and the vanishing on the two punctured axes exclude all other extra supports. This identifies the calculation with the prescribed intermediate extension.\n\nAt t=u=0 the roots are 0, infinity, and the root of the remaining linear factor when ab≠0. This is the opposite orbit O, with a trivial sign system. If exactly one of a,b vanishes, a transposition stabilizes the repeated root. In a neighborhood of such a point the ordered-factorization space is smooth (x or y is nonzero in this chart), so the sign stalk vanishes. When a=b=0 the calculation at c=0 applies. Its origin on the transverse chart is exactly the diagonal. All diagonal G-orbits in Z meet this chart, since their closures contain the diagonal. Restoring the three conjugation coordinates, i^*S thus restricts to Q[8] on O, vanishes on the intermediate orbits, and restricts to Q[4] on the diagonal. The latter local system is constant since the flag variety is simply connected. With j:O→Z, the open-closed triangle and Verdier duality give a triangle\n    D[-1] → i^!S → (Rj_* Q_O[6])[-2] → D.\n\nUse the convolution of flag kernels normalized by shift [-3], with unit D, and put Δ=j_! Q_O[6], ∇=Rj_* Q_O[6]. Then b_!a^* is right convolution with Δ followed by shift [-3]. Also ∇*Δ=D. To check the last identity, factor the open standard kernel along a reduced gallery of type s_1 s_2 s_1; the intermediate flags are unique for opposite endpoints, giving the convolution of three simple standard kernels. Duality gives the costandard factorization. A simple costandard convolved with its standard is the unit by the P¹ calculation on the relevant partial-flag fibre. For coincident endpoints this integrates the constant sheaf on A¹. For distinct endpoints the integral is the compactly supported cohomology of A¹ with Rj'_*Q on the complement of one point, which vanishes by duality and the triangle for j'_!Q. The three simple factors therefore cancel in succession.\n\nThe resulting triangle is Δ[-4] → K → D[-5] → Δ[-3]. The standard Δ is perverse (the opposite open inclusion is affine). Consequently the perverse cohomology in degrees 4 and 5 is Δ and D respectively. Finally [Δ:D]=1: the six relative Schubert closures in type A₂ are smooth, so their simple equivariant IC sheaves are shifted constants on their closures. All orbit stabilizers are connected. Comparing stalk Euler characteristics gives [Δ] as the sum of those six IC classes, each once: on each smaller orbit the alternating sum over its upper Bruhat interval is zero, as seen from the S₃ poset with ranks of sizes 1,2,2,1. Adding the degree-five copy gives the result.\n\nFINAL: 2\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-13",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": "2",
+    "calls": [
+      {
+        "request_id": "a6d80042e61f4f5ab6862799fcac1e3d",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "416163ac79e0130fcb962cf983851b1ef7e8e59e2a7456c0dd164c2652308b3d",
+        "started": "2026-12-06T03:37:31.174+00:00",
+        "finished": "2026-12-06T03:53:54.035+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/m49_01_owner",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFix an integer \\(e\\ge 0\\). Throughout, \\(\\mathbb P(V)\\) parametrizes one-dimensional complex subspaces of the fibres of a vector bundle \\(V\\), and \\(\\mathcal O_{\\mathbb P(V)}(1)\\) is the dual of the tautological line subbundle. Let\n\\[\nX=\\mathbb P_{\\mathbb P^1}\\bigl(\\mathcal O_{\\mathbb P^1}\\oplus\\mathcal O_{\\mathbb P^1}(e)\\bigr),\\qquad \\pi:X\\longrightarrow\\mathbb P^1.\n\\]\nLet \\(f\\) be the divisor class of a fibre of \\(\\pi\\), and let \\(S\\) be the section defined by the displayed summand \\(\\mathcal O_{\\mathbb P^1}(e)\\). Thus \\(S^2=-e\\), \\(S\\cdot f=1\\), and \\(f^2=0\\). Set\n\\[\nH=S+(3e+1)f,\\qquad P=4H-f,\n\\]\n\\[\nE_0=\\mathcal O_X(5S-f)\\oplus\\mathcal O_X\\bigl(-S+(12e+5)f\\bigr),\n\\]\nwhere \\(\\mathcal O_X(D)\\) denotes the line bundle associated with a divisor \\(D\\). Write \\(\\bar\\partial_0\\) for the split Dolbeault operator of \\(E_0\\).\n\nSuppose \\((\\bar\\partial_j)_{j\\ge1}\\) is a sequence of smooth integrable Dolbeault operators on the underlying smooth complex bundle of \\(E_0\\). Thus \\(\\bar\\partial_j^2=0\\). Assume that \\(\\bar\\partial_j-\\bar\\partial_0\\), viewed as an endomorphism-valued \\((0,1)\\)-form, tends to zero in every finite \\(C^m\\) norm, measured using fixed smooth background metrics and connections. Let \\(E_j\\) denote the resulting holomorphic rank-two bundle.\n\nAssume every \\(E_j\\) is ample and slope-stable with respect to \\(P\\). Here ampleness means that \\(\\mathcal O_{\\mathbb P(E_j^*)}(1)\\) is ample; a line bundle is ample if some positive tensor power has a complete linear system giving a projective embedding. Slope-stability means that every nonzero coherent rank-one subsheaf \\(\\mathcal F\\subset E_j\\) satisfies\n\\[\nc_1(\\mathcal F)\\cdot P<\\frac{c_1(E_j)\\cdot P}{2},\n\\]\nwhere \\(c_1\\) is the first Chern class and the dot denotes intersection on \\(X\\).\n\nDefine the complex fourfolds\n\\[\nU_j=\\mathbb P(\\mathcal O_X\\oplus E_j)\\setminus\\mathbb P(\\mathcal O_X),\n\\]\nwhere the removed section comes from the first summand. For a complex fourfold \\(U\\), define \\(\\kappa(U)\\) to be the least positive integer \\(q\\) for which there exist a smooth function \\(\\psi:U\\to\\mathbb R\\) and a compact subset \\(K\\subset U\\) such that every sublevel set \\(\\{\\psi\\le c\\}\\), for \\(c\\in\\mathbb R\\), is compact and the Levi form of \\(\\psi\\) has at least \\(5-q\\) strictly positive eigenvalues at every point of \\(U\\setminus K\\). The Levi form is the Hermitian form with matrix \\((\\partial^2\\psi/\\partial z_a\\partial\\bar z_b)\\) in local holomorphic coordinates.\n\nDetermine \\(\\displaystyle\\lim_{j\\to\\infty}\\kappa(U_j)\\).\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "bf90266d2881ab55b5710da73831efe4b8d7102e6086481f1d03c83d2ce2b584",
+          "batch_id": "b01-owner",
+          "batch_packet_sha256": "e52901292c38c7c328fe3dfd1231b2c6afb9098108c8150bb1ae557fb0b1e121",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "416163ac79e0130fcb962cf983851b1ef7e8e59e2a7456c0dd164c2652308b3d",
+          "request_id": "a6d80042e61f4f5ab6862799fcac1e3d",
+          "response_sha256": "006e7fe3a4d3aefb1bb93a5720dc6f0db0efb35b02511783ed92d6e2539d20db",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/m49_01_owner",
+          "text": "I get 2 ≤ κ(U_j) ≤ 3 for every j. The candidate value is 2, but my upper bound of 2 is conditional.\n\nFor any of the bundles E, projection to the E-coordinate identifies U with the total space of O(1) on P(E): a point over a line l in E specifies a linear map l→C. On a fibre P(E_x) this restricts to the total space of O(1) over P¹. Graphs of its global sections are compact complex curves and cover this total space. If an exhaustion were strictly plurisubharmonic outside K, the maximum principle on every such graph would bound its maximum by max_K ψ. The graphs reach arbitrarily far, contradicting compactness of that sublevel. This gives the lower bound.\n\nFor the upper bound, P is ample since its intersections with the negative section and the fibre are positive. By slope-stability E has a Hermite-Einstein metric for a Kähler representative of P. The Einstein constant is strictly positive since c_1(E)=4H has positive P-degree. Thus for every nonzero v in E the curvature contracted with v has strictly positive trace as a Hermitian form on the two-dimensional base, and in particular has at least one positive direction. Use the squared norm ψ on O(1) over P(E) from this metric. It is an exhaustion. Away from the zero section, its logarithm has horizontal Levi form equal to the curvature contracted against v/|v|, using the Chern horizontal space. The additional term in the Levi form of ψ itself is strictly positive on the radial complex line, which is in the kernel of the Levi form of log ψ. This gives at least two positive eigenvalues and hence κ ≤ 3.\n\nThe same computation with a positively curved Hermitian metric on E, or a strongly pseudoconvex Finsler metric with positive Kobayashi curvature, would give two positive horizontal directions and a third radial direction. I have not established that property from the ampleness and deformation hypotheses here. I also have no obstruction excluding a three-positive exhaustion.\n\nCHECK: Establish a three-positive exhaustion from ampleness for these deformations, or verify a positive-Kobayashi-curvature existence theorem applicable to them.\n\nFINAL: 2\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      },
+      {
+        "request_id": "4efc6011b82f4421877f6e810feea977",
+        "role": "driver",
+        "model": "gpt-6.2-sol",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "bbeff028580d2d31f53e6d7fc2c1cbde7127f5024f5fca90b87c2808a0b0bd84",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Review the owner's submission against the question. Test the consequential step and report your evidence. Choose ACCEPT only if the owner's submission already answers and justifies the requested result. Choose PROBE for a material gap, correction or new evidence the owner must incorporate, even when its conclusion is unchanged. You may test your own calculations in offline Python with installed mathematical libraries. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. End with exactly one line 'ACTION: ACCEPT' or 'ACTION: PROBE'. The owner retains the scientific decision.\n\nOriginal question:\nFix an integer \\(e\\ge 0\\). Throughout, \\(\\mathbb P(V)\\) parametrizes one-dimensional complex subspaces of the fibres of a vector bundle \\(V\\), and \\(\\mathcal O_{\\mathbb P(V)}(1)\\) is the dual of the tautological line subbundle. Let\n\\[\nX=\\mathbb P_{\\mathbb P^1}\\bigl(\\mathcal O_{\\mathbb P^1}\\oplus\\mathcal O_{\\mathbb P^1}(e)\\bigr),\\qquad \\pi:X\\longrightarrow\\mathbb P^1.\n\\]\nLet \\(f\\) be the divisor class of a fibre of \\(\\pi\\), and let \\(S\\) be the section defined by the displayed summand \\(\\mathcal O_{\\mathbb P^1}(e)\\). Thus \\(S^2=-e\\), \\(S\\cdot f=1\\), and \\(f^2=0\\). Set\n\\[\nH=S+(3e+1)f,\\qquad P=4H-f,\n\\]\n\\[\nE_0=\\mathcal O_X(5S-f)\\oplus\\mathcal O_X\\bigl(-S+(12e+5)f\\bigr),\n\\]\nwhere \\(\\mathcal O_X(D)\\) denotes the line bundle associated with a divisor \\(D\\). Write \\(\\bar\\partial_0\\) for the split Dolbeault operator of \\(E_0\\).\n\nSuppose \\((\\bar\\partial_j)_{j\\ge1}\\) is a sequence of smooth integrable Dolbeault operators on the underlying smooth complex bundle of \\(E_0\\). Thus \\(\\bar\\partial_j^2=0\\). Assume that \\(\\bar\\partial_j-\\bar\\partial_0\\), viewed as an endomorphism-valued \\((0,1)\\)-form, tends to zero in every finite \\(C^m\\) norm, measured using fixed smooth background metrics and connections. Let \\(E_j\\) denote the resulting holomorphic rank-two bundle.\n\nAssume every \\(E_j\\) is ample and slope-stable with respect to \\(P\\). Here ampleness means that \\(\\mathcal O_{\\mathbb P(E_j^*)}(1)\\) is ample; a line bundle is ample if some positive tensor power has a complete linear system giving a projective embedding. Slope-stability means that every nonzero coherent rank-one subsheaf \\(\\mathcal F\\subset E_j\\) satisfies\n\\[\nc_1(\\mathcal F)\\cdot P<\\frac{c_1(E_j)\\cdot P}{2},\n\\]\nwhere \\(c_1\\) is the first Chern class and the dot denotes intersection on \\(X\\).\n\nDefine the complex fourfolds\n\\[\nU_j=\\mathbb P(\\mathcal O_X\\oplus E_j)\\setminus\\mathbb P(\\mathcal O_X),\n\\]\nwhere the removed section comes from the first summand. For a complex fourfold \\(U\\), define \\(\\kappa(U)\\) to be the least positive integer \\(q\\) for which there exist a smooth function \\(\\psi:U\\to\\mathbb R\\) and a compact subset \\(K\\subset U\\) such that every sublevel set \\(\\{\\psi\\le c\\}\\), for \\(c\\in\\mathbb R\\), is compact and the Levi form of \\(\\psi\\) has at least \\(5-q\\) strictly positive eigenvalues at every point of \\(U\\setminus K\\). The Levi form is the Hermitian form with matrix \\((\\partial^2\\psi/\\partial z_a\\partial\\bar z_b)\\) in local holomorphic coordinates.\n\nDetermine \\(\\displaystyle\\lim_{j\\to\\infty}\\kappa(U_j)\\).\n\nOwner's unabridged submission:\nI get 2 ≤ κ(U_j) ≤ 3 for every j. The candidate value is 2, but my upper bound of 2 is conditional.\n\nFor any of the bundles E, projection to the E-coordinate identifies U with the total space of O(1) on P(E): a point over a line l in E specifies a linear map l→C. On a fibre P(E_x) this restricts to the total space of O(1) over P¹. Graphs of its global sections are compact complex curves and cover this total space. If an exhaustion were strictly plurisubharmonic outside K, the maximum principle on every such graph would bound its maximum by max_K ψ. The graphs reach arbitrarily far, contradicting compactness of that sublevel. This gives the lower bound.\n\nFor the upper bound, P is ample since its intersections with the negative section and the fibre are positive. By slope-stability E has a Hermite-Einstein metric for a Kähler representative of P. The Einstein constant is strictly positive since c_1(E)=4H has positive P-degree. Thus for every nonzero v in E the curvature contracted with v has strictly positive trace as a Hermitian form on the two-dimensional base, and in particular has at least one positive direction. Use the squared norm ψ on O(1) over P(E) from this metric. It is an exhaustion. Away from the zero section, its logarithm has horizontal Levi form equal to the curvature contracted against v/|v|, using the Chern horizontal space. The additional term in the Levi form of ψ itself is strictly positive on the radial complex line, which is in the kernel of the Levi form of log ψ. This gives at least two positive eigenvalues and hence κ ≤ 3.\n\nThe same computation with a positively curved Hermitian metric on E, or a strongly pseudoconvex Finsler metric with positive Kobayashi curvature, would give two positive horizontal directions and a third radial direction. I have not established that property from the ampleness and deformation hypotheses here. I also have no obstruction excluding a three-positive exhaustion.\n\nCHECK: Establish a three-positive exhaustion from ampleness for these deformations, or verify a positive-Kobayashi-curvature existence theorem applicable to them.\n\nFINAL: 2\n",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-22",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "396d69aa93ae441899062c9ad8deff4e",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "16899586ea96b6c188174e926accbded45e0398b0a7e1ea0983d3bd21423d701",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(\\mathbb F_2=\\{0,1\\}\\) be the field with arithmetic modulo \\(2\\). Let \\(V\\) be the vector space of all matrices \\(A=(a_{ij})\\in\\mathbb F_2^{5\\times6}\\) satisfying \\(a_{ij}=0\\) whenever \\(2\\leq i\\leq5\\) and \\(5\\leq j\\leq6\\), with all other entries unrestricted. What is the largest possible dimension over \\(\\mathbb F_2\\) of a linear subspace \\(C\\subseteq V\\) such that every nonzero matrix in \\(C\\) has rank at least \\(3\\), with rank computed over \\(\\mathbb F_2\\)?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-23",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "bfd55e48cdbb47a4b1c2d5144aa409a2",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "2e360e027d63c044495ddd0ee285fabfccef657fd4f53be14648a73dfa3c3b2d",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork in Euclidean \\(\\mathbb R^3\\). A tetrahedron is nondegenerate when its four vertices are affinely independent, and it is regular when its six edge lengths have a common positive value.\n\nFor a nondegenerate tetrahedron \\(T=ABCD\\), let \\(\\theta_{XY}\\in(0,\\pi)\\) be the interior dihedral angle along an edge \\(XY\\). If \\(Z\\) is a vertex not on that edge, denote by \\((XY)_Z\\) the one of the two internal trisecting planes through \\(XY\\) adjacent to the face \\(XYZ\\): its angular distance from that face, measured inside the interior dihedral wedge, is \\(\\theta_{XY}/3\\). Define the Morley tetrahedron \\(\\mathcal M(T)=A'B'C'D'\\) by\n\\[\n\\begin{aligned}\nA'&=(BC)_D\\cap(CD)_B\\cap(DB)_C,\\\\\nB'&=(AC)_D\\cap(CD)_A\\cap(DA)_C,\\\\\nC'&=(AB)_D\\cap(BD)_A\\cap(DA)_B,\\\\\nD'&=(AB)_C\\cap(BC)_A\\cap(CA)_B.\n\\end{aligned}\n\\]\nEach displayed intersection consists of a single point.\n\nIdentify two tetrahedra when a similarity \\(x\\mapsto rQx+t\\), where \\(r>0\\), \\(Q\\) is an orthogonal real \\(3\\times3\\) matrix, and \\(t\\in\\mathbb R^3\\), maps the vertex set of one onto that of the other; vertex labels are ignored.\n\nDetermine the number of similarity classes of nondegenerate, nonregular tetrahedra \\(T\\) such that \\(\\mathcal M(T)\\) is regular and some Euclidean isometry other than the identity maps the vertex set of \\(T\\) onto itself.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-07",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "4571f630fe804494a1bdc29950ef7edc",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "6c3f0c9fd48cb47be6428aedc392e4ebc98399670c771d6b82c0ef2a2c7a3dd8",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nUp to isomorphism, how many skew left braces exist whose additive group is isomorphic to the infinite dihedral group?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-19",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "42880da161604316b509707e0a569da8",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "1c34ada62ef5f1737ff628790061c13c33ccceaf59ee7df2dfb3b6e73897a872",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a positive integer \\(s\\), consider the following iteration in exact real arithmetic. Let \\(n\\ge1\\), let \\(A\\in\\mathbb R^{n\\times n}\\) satisfy \\(A^\\top=A\\) and \\(v^\\top Av>0\\) for every nonzero \\(v\\in\\mathbb R^n\\), and choose \\(b,x_0\\in\\mathbb R^n\\). Define\n\\[\nx_*=A^{-1}b,\\qquad r_k=b-Ax_k,\\qquad \\|v\\|_A=(v^\\top Av)^{1/2}.\n\\]\nIf \\(r_k=0\\), terminate. Otherwise, set\n\\[\n\\mathcal K_s(A,r_k)=\\operatorname{span}\\{r_k,Ar_k,\\ldots,A^{s-1}r_k\\}\n\\]\nand let \\(x_{k+1}\\) be the unique minimizer of \\(\\|x_*-z\\|_A\\) over \\(z\\in x_k+\\mathcal K_s(A,r_k)\\). Each such minimization is one restart block, so \\(k\\) counts blocks. For a nonterminating orbit, define\n\\[\ny_k=\\frac{r_k}{\\|r_k\\|_2},\\qquad \\|v\\|_2=(v^\\top v)^{1/2}.\n\\]\nDetermine the smallest positive integer \\(s\\) for which there exist \\(n,A,b,x_0\\) as above such that \\(r_k\\ne0\\) for every \\(k\\ge0\\), but \\((y_{2k})_{k\\ge0}\\) does not converge in Euclidean norm. Return \\(+\\infty\\) if no such integer exists.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-21",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "0f696fd1fe544a869fac1ae2219fcca6",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "3afd8ce1aabc23a316582354891699599617c4ae4df2eba9aa37e2a8df5ac064",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\((M,J,g)\\) be a compact connected complex manifold of complex dimension \\(n\\geq1\\), equipped with a Hermitian metric, and set \\(\\omega(X,Y)=g(JX,Y)\\). For a connection \\(D\\), use the torsion and curvature conventions\n\\[\nT^D(X,Y)=D_XY-D_YX-[X,Y],\\qquad R^D(X,Y)Z=D_XD_YZ-D_YD_XZ-D_{[X,Y]}Z.\n\\]\nThe Chern connection \\(\\nabla^C\\) is the unique connection preserving \\(g\\) and \\(J\\) whose torsion satisfies \\(T^C(X,\\overline Y)=0\\) for vectors \\(X,Y\\) of type \\((1,0)\\). The Bismut connection \\(\\nabla^b\\) is the unique connection preserving \\(g\\) and \\(J\\) for which \\(g(T^b(X,Y),Z)\\) is alternating in the real tangent vectors \\(X,Y,Z\\).\n\nExtend \\(g\\) complex bilinearly. In any local frame \\(e_1,\\ldots,e_n\\) of the \\(i\\)-eigenbundle \\(T^{1,0}M\\) of \\(J\\) satisfying \\(g(e_i,\\overline e_j)=\\delta_{ij}\\), define\n\\[\nT^C(e_s,e_t)=\\sum_{k=1}^n T^k_{st}e_k,\\qquad B_{i\\bar j}=\\sum_{s,t=1}^n T^j_{st}\\overline{T^i_{st}}.\n\\]\nThe rank of this Hermitian matrix is independent of the chosen unitary frame.\n\nDetermine the least positive integer \\(n\\) for which such a manifold and metric can simultaneously satisfy\n\\[\nd(\\omega^{n-1})=0,\\qquad \\nabla^bT^b=0,\\qquad \\operatorname{rank}B=n\\text{ at every point},\\qquad R^C\\not\\equiv0.\n\\]\nHere \\(\\omega^{n-1}\\) is the wedge product of \\(n-1\\) copies of \\(\\omega\\), with \\(\\omega^0=1\\). Return only the integer.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-10",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "7d06a73153ba429db47cc8ea7c372821",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "23d8f046151fe1d536b5421313c706de43f70f274b9be1729bc5c65d26aa635c",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(\\mathcal S\\) be the set of matrices \\(H\\in\\{-1,1\\}^{28\\times28}\\) satisfying \\(HH^T=28I_{28}\\) and \\(H=H^T\\), where \\(I_{28}\\) is the identity matrix and \\(T\\) denotes transpose. Declare \\(H,K\\in\\mathcal S\\) equivalent if \\(K=PHQ^T\\) for independently chosen signed permutation matrices \\(P,Q\\). A signed permutation matrix has exactly one nonzero entry in each row and each column, and every nonzero entry is either \\(1\\) or \\(-1\\). What is the exact number of equivalence classes in \\(\\mathcal S\\)?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-24",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "65c90c684e244a119f843108819922dc",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "93368f6bdda8d7b2a112a5ac58ea7a6fe15c566a6f9d02944ec99aa2d7efebfb",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nAll modules below are finitely generated over the indicated ring. For each positive integer \\(d\\), let \\(Q_d=\\mathbb C[[x_1,\\ldots,x_d]]\\) and \\(\\mathfrak m_d=(x_1,\\ldots,x_d)\\). Choose a nonzero element \\(f\\in\\mathfrak m_d^2\\) and a proper ideal \\(I\\subset Q_d\\) containing \\(f\\), with \\(M=Q_d/I\\) finite-dimensional over \\(\\mathbb C\\). Set \\(R=Q_d/(f)\\), and regard \\(M\\) as an \\(R\\)-module.\n\nThe socle of \\(M\\) is the \\(\\mathbb C\\)-vector subspace consisting of elements annihilated by every \\(x_i\\). Say that \\(M\\) is Serre-liftable to \\(Q_d\\) if there exists a \\(Q_d\\)-module \\(N\\) such that \\(N/fN\\cong M\\) as \\(R\\)-modules and \\(\\dim_{Q_d}N=1\\), where \\(\\dim_{Q_d}N\\) means the Krull dimension of \\(Q_d/\\operatorname{Ann}_{Q_d}(N)\\). Say that \\(M\\) is weakly liftable to \\(Q_d\\) if there exists a \\(Q_d\\)-module \\(L\\) on which multiplication by \\(f\\) is injective and such that \\(M\\) is an \\(R\\)-module direct summand of \\(L/fL\\).\n\nDetermine the smallest \\(d\\) for which such \\(f\\) and \\(I\\) exist with all three properties: the socle of \\(M\\) has dimension one over \\(\\mathbb C\\); \\(M\\) admits a finite resolution by finite-rank free \\(R\\)-modules; and \\(M\\) is Serre-liftable but not weakly liftable to \\(Q_d\\).\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-11",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "98ee3de926c04d89afccd4c7d8cd1692",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "dac44aef52b76bd2ba39f1d85a5f21339ddddc881ccde58bfb4191a99983446a",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(a=(a_1,\\ldots,a_r)\\), where \\(r\\ge1\\) and \\(a_1\\ge\\cdots\\ge a_r\\ge1\\) are integers. Form the finite graph \\(F(a)\\) as the disjoint union of \\(r\\) stars: the \\(i\\)-th star has one centre, \\(a_i\\) leaves, and precisely the edges joining that centre to its leaves.\n\nAn unknown edge \\(e\\) of \\(F(a)\\) must be identified, with every edge initially possible. A test chooses any subset \\(T\\) of the vertices and returns the number \\(|e\\cap T|\\in\\{0,1,2\\}\\) of endpoints of \\(e\\) in \\(T\\). Later tests may depend on all earlier outcomes. Let \\(M(F(a))\\) be the minimum, over strategies guaranteed to identify every possible unknown edge, of the maximum number of tests used. A graph with at most one edge requires zero tests.\n\nFor each integer \\(k\\ge0\\), define\n\\[\nV_k(j)=\\sum_{i=j}^{k}\\binom{k}{i}\\qquad(0\\le j\\le k).\n\\]\nLet \\(N(k)\\) be the nonincreasing list consisting of one entry \\(2^k\\) and, for each \\(j=1,\\ldots,k\\), exactly \\(2^{j-1}\\) entries equal to \\(V_k(j)\\). Thus \\(N(0)=(1)\\). For two finite nonincreasing lists \\(a,b\\), append zeros indefinitely and write \\(a\\preceq_w b\\) when\n\\[\n\\sum_{i=1}^{t}a_i\\le\\sum_{i=1}^{t}b_i\n\\qquad\\text{for every integer }t\\ge1.\n\\]\nWhat is the smallest nonnegative integer \\(k\\) for which there exists such a list \\(a\\) satisfying \\(a\\preceq_w N(k)\\) but \\(M(F(a))>k\\)? Return \\(+\\infty\\) if no such integer exists.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-17",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "18567368412f4c94b6b94dc91dee538d",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "be1ed51f548f95f7a9d6d17f1a8e25f9250e509b5387c1240235cd8d9add98f3",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork over \\(\\mathbb C\\). Let \\(S=\\mathbb C[x,y,z]\\) and let\n\\[\nJ=\\bigl((x)+(y,z)^2\\bigr)^2+(y^3-xz)\\subset S,\n\\]\nwhere sums and powers are operations on ideals. The quotient \\(S/J\\) has complex dimension \\(12\\). Let \\(X=\\operatorname{Hilb}^{12}(\\mathbb C^3)\\), the scheme parametrizing ideals of colength \\(12\\) in \\(S\\), and put \\(P=[J]\\).\n\nUse the following critical-locus presentation to specify the Behrend-function normalization. Set \\(V=\\mathbb C^{12}\\). Let \\(\\widetilde M\\subset\\operatorname{End}(V)^3\\times V\\) consist of quadruples \\((A,B,C,v)\\) such that the vectors \\(W(A,B,C)v\\), as \\(W\\) ranges over all words in three noncommuting letters, including the empty word, span \\(V\\). No commutativity condition is imposed on \\(A,B,C\\) in \\(\\widetilde M\\). The group \\(\\operatorname{GL}(V)\\) acts by\n\\[\ng\\cdot(A,B,C,v)=(gAg^{-1},gBg^{-1},gCg^{-1},gv).\n\\]\nThe quotient \\(M=\\widetilde M/\\operatorname{GL}(V)\\) is smooth of complex dimension \\(300\\). Define\n\\[\nf([A,B,C,v])=\\operatorname{Tr}(A(BC-CB)).\n\\]\nThe scheme cut out by \\(df=0\\) is naturally \\(X\\). Under any identification \\(S/J\\cong V\\), the point \\(P\\) is represented by multiplication by \\(x,y,z\\) and the vector \\(\\overline 1\\).\n\nFor sufficiently small \\(\\epsilon>0\\) and nonzero \\(\\eta\\in\\mathbb C\\) with \\(0<|\\eta|\\ll\\epsilon\\), let \\(F_P=f^{-1}(\\eta)\\cap B_\\epsilon(P)\\) be the local Milnor fiber, where the ball is taken in local analytic coordinates on \\(M\\). Write\n\\[\n\\chi(F_P)=\\sum_{j\\ge0}(-1)^j\\dim_{\\mathbb Q}H^j(F_P,\\mathbb Q),\n\\qquad\n\\nu_X(P)=(-1)^{\\dim_{\\mathbb C}M}(1-\\chi(F_P)),\n\\]\nusing ordinary cohomology, including \\(H^0\\). What is the exact integer \\(\\nu_X(P)\\)?\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-18",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "643ba2d4e83545198738652da85d41e2",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "af13191665ca5d58c0cc5a50c41cf2962848db2d29e26c932be9d3f6fc6b6f34",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a positive integer \\(n\\) and a matrix \\(A\\in\\mathbb C^{n\\times n}\\), let \\(A^*\\) denote the conjugate transpose and define the numerical range by\n\\[\nW(A)=\\{x^*Ax:x\\in\\mathbb C^n,\\ x^*x=1\\}.\n\\]\nCall \\(A\\) a partial isometry if \\((A^*A)^2=A^*A\\). Determine the least positive integer \\(n\\) for which there exist a partial isometry \\(A\\in\\mathbb C^{n\\times n}\\), a complex number \\(c\\ne0\\), and a real number \\(r>0\\) satisfying\n\\[\nW(A)=\\{z\\in\\mathbb C:|z-c|\\le r\\}.\n\\]\nIf no such integer exists, return \\(0\\).\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-19",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "b4562672db3d4c82b653e8d2090b7309",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "a02361d522319edbfe052aec14225fb3511d869a7f865d2d00c429454853b229",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork in the Euclidean plane with the lattice \\(\\mathbb Z^2\\) of points having integer coordinates. All circles may have arbitrary real centers and positive radii. For a nonnegative integer \\(n\\), an \\(n\\)-circle is a circle whose open interior contains exactly \\(n\\) lattice points; lattice points on its circumference are not counted. An \\(n\\)-circle is called largest if its radius is at least the radius of every other \\(n\\)-circle. Call \\(n\\) strong if a largest \\(n\\)-circle exists but no largest \\((n+1)\\)-circle exists.\n\nFor a circle \\(C\\), let \\(D(C)=C\\cap\\mathbb Z^2\\) be its set of boundary lattice points. Say that \\(D(C)\\) has a mirror symmetry if reflection across some affine line in the plane maps \\(D(C)\\) onto itself.\n\nDetermine the smallest strong integer \\(n\\) for which there exists a largest \\(n\\)-circle \\(C\\) such that \\(D(C)\\) has no mirror symmetry.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-05",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "15906fd6546047a1940da99d2b374549",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "40756ed2e6e2840be930ae47d5040fcc5d348f964a8d448c5f9c9922a8a89b18",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a graph $G=(V,E)$, a set $S \\subseteq V$ is called an isolating set of $G$ if the set $V \\setminus N[S]$ is an independent set. The isolation number of $G$, denoted by $\\iota(G)$, is the minimum cardinality of an isolating set in $G$. The isolation subdivision number of a graph $G$, denoted by ${\\rm sd}_\\iota(G)$, is defined as the minimum number of edges of $G$ that must be subdivided (with each edge subdivided at most once) in order to obtain a graph with an isolation number strictly greater than $\\iota(G)$. What is the maximum possible value of ${\\rm sd}_\\iota(T)$ over all trees $T$ that are not stars?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-24",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "9e000e9f4ce54996a9154deba6e612ce",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "bfad1ffc9b113ca8df651da4d6d777ec09513501c440eec67217bbe4f68ca0d6",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(K\\) range over fields finitely generated over \\(\\mathbb C\\) with transcendence degree \\(3\\). For each \\(K\\), consider all finite-dimensional associative unital \\(K\\)-algebras \\(D\\) such that every nonzero element is invertible, the center of \\(D\\) is exactly \\(K\\), \\(D\\not\\cong K\\), and \\(D\\otimes_K D\\cong M_m(K)\\) for some positive integer \\(m\\), where \\(M_m(K)\\) denotes the algebra of \\(m\\times m\\) matrices over \\(K\\). Determine the largest possible value of \\(\\sqrt{\\dim_K D}\\), as both \\(K\\) and \\(D\\) vary.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-07",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "0aadf5b5be5f4956bb9229f84ae53ca6",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "f3ed7b43f177d073d2adbee0b9a6c8172f84d78078e7230067e976df262e7281",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork over \\(\\mathbb C\\). For a Kähler metric \\(g=(g_{i\\bar j})\\), use the curvature convention\n\\[\nR_{i\\bar j k\\bar\\ell}=-\\partial_k\\partial_{\\bar\\ell}g_{i\\bar j}+\\sum_{p,q}g^{p\\bar q}(\\partial_k g_{i\\bar q})(\\partial_{\\bar\\ell}g_{p\\bar j}),\n\\]\nwhere \\(g^{p\\bar q}\\) are the inverse-metric coefficients. Say that \\(g\\) has strictly negative holomorphic bisectional curvature if \\(R^g(u,\\bar u,v,\\bar v)<0\\) for every pair of nonzero holomorphic tangent vectors \\(u,v\\) at the same point.\n\nConsider all data \\((X,C,\\pi,\\omega)\\) satisfying the following conditions:\n\n1. \\(X\\) is a smooth connected projective complex manifold, \\(C\\) is a smooth connected projective complex curve of genus two, and \\(\\pi:X\\to C\\) is a proper surjective holomorphic submersion with connected fibers \\(X_c=\\pi^{-1}(c)\\) of positive complex dimension.\n2. \\(\\omega\\) is a smooth real closed positive-definite \\((1,1)\\)-form on \\(X\\), and the Kähler metric induced by \\(\\omega|_{X_c}\\) has strictly negative holomorphic bisectional curvature for every \\(c\\in C\\).\n3. For every \\(c\\in C\\), the connecting homomorphism\n\\[\n\\rho_c:T_cC\\longrightarrow H^1(X_c,T_{X_c})\n\\]\nassociated with the exact sequence\n\\[\n0\\longrightarrow T_{X_c}\\longrightarrow T_X|_{X_c}\\xrightarrow{d\\pi}\\mathcal O_{X_c}\\otimes_{\\mathbb C}T_cC\\longrightarrow0\n\\]\nis injective. Here \\(T\\) denotes the holomorphic tangent bundle, \\(\\mathcal O\\) the sheaf of holomorphic functions, and \\(H^1\\) holomorphic sheaf cohomology; compactness and connectedness identify \\(H^0(X_c,\\mathcal O_{X_c}\\otimes_{\\mathbb C}T_cC)\\) with \\(T_cC\\).\n4. There is no Kähler metric on \\(X\\) with strictly negative holomorphic bisectional curvature, whether or not that metric is induced by \\(\\omega\\).\n\nLet \\(d_*\\) be the least possible value of \\(\\dim_{\\mathbb C}X\\) among these data, with \\(d_*=+\\infty\\) if no such data exist. Determine \\(d_*\\).\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-10",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "cb89b764a0464899acf5e46a3e066e31",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "06c7fa6107a9e682d107eba11fad8924ad20a953b984fc48a8da04352b4a3458",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a complex algebraic variety T, define its Hodge–Deligne polynomial by\n\\[\nE(T;u,v)=\\sum_{k,p,q}(-1)^k\\dim_{\\mathbb C}\\operatorname{Gr}_F^p\\operatorname{Gr}_{p+q}^W H_c^k(T,\\mathbb C)u^pv^q,\n\\]\nwhere u,v are independent indeterminates, H_c denotes singular cohomology with compact support, and W and F are its mixed Hodge structure's weight and Hodge filtrations. Here \\(\\operatorname{Gr}_m^W=W_m/W_{m-1}\\) and \\(\\operatorname{Gr}_F^p=F^p/F^{p+1}\\).\n\nLet Y range over normal integral complex projective varieties that are Cohen–Macaulay and have an invertible dualizing sheaf \\(\\omega_Y\\), represented by a Cartier canonical divisor \\(K_Y\\). Require Y to have canonical singularities, meaning that on a projective log resolution \\(f:\\widetilde Y\\to Y\\), the discrepancies in\n\\[\nK_{\\widetilde Y}=f^*K_Y+\\sum_{i\\in I}a_iD_i\n\\]\nare nonnegative integers. A log resolution here is a projective birational morphism from a smooth variety, isomorphic over the smooth locus of Y, whose reduced exceptional locus \\(\\bigcup_{i\\in I}D_i\\) is a divisor with simple normal crossings, locally a union of coordinate hyperplanes; the D_i are its irreducible components.\n\nFor \\(J\\subseteq I\\), put\n\\[\nD_J^\\circ=\\bigcap_{j\\in J}D_j\\setminus\\bigcup_{i\\in I\\setminus J}D_i,\n\\]\nwith the empty intersection interpreted as \\(\\widetilde Y\\). Define the resolution-independent stringy E-function by\n\\[\nE_{\\mathrm{st}}(Y;u,v)=\\sum_{J\\subseteq I}E(D_J^\\circ;u,v)\\prod_{j\\in J}\\frac{uv-1}{(uv)^{a_j+1}-1},\n\\]\nwhere an empty product equals 1. When this function belongs to \\(\\mathbb Z[u,v]\\), define\n\\[\nh_{\\mathrm{st}}^{p,q}(Y)=(-1)^{p+q}[u^pv^q]E_{\\mathrm{st}}(Y;u,v),\n\\]\nwhere brackets denote coefficient extraction.\n\nWhat is the smallest positive integer d for which such a Y of complex dimension d has polynomial stringy E-function and \\(h_{\\mathrm{st}}^{p,q}(Y)<0\\) for at least one pair of nonnegative integers p,q?\n\nIf no such integer exists, give \\(-1\\) as the answer.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-09",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "2957029ca55f4aa5aa74fad0b15f196f",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "a77e64eeb0e97711e3875aeb776252e0134b6b5d3469a509102468cd55104a02",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork in the Euclidean plane \\(\\mathbb R^2\\) with its standard metric. Set\n\\[\n\\delta=\\frac{1}{500000},\\qquad u(x,y)=\\frac{480x+31y}{481},\\qquad v(x,y)=\\frac{-31x+480y}{481}.\n\\]\nConsider the three conics\n\\[\n\\begin{aligned}\nQ_0:&\\quad x^2-\\frac{25}{3}xy+\\frac{600}{29}y^2-\\frac{15}{2}x-\\frac{2975}{29}y+\\frac{25}{2}=0,\\\\\nQ_1:&\\quad y^2-\\delta^2(x+\\frac34)^2+\\delta^4=0,\\\\\nQ_2:&\\quad v(x,y)^2-\\delta^2(u(x,y)-\\frac{297}{323})^2+\\delta^4=0.\n\\end{aligned}\n\\]\nA real circle means a locus\n\\[\nC_{a,b,r}:\\quad (x-a)^2+(y-b)^2=r^2,\n\\qquad a,b\\in\\mathbb R,\\quad r>0.\n\\]\nTangency to a conic means that the circle and the conic share a point in \\(\\mathbb R^2\\) at which their tangent lines coincide. Count each distinct circle once, without orientation or algebraic multiplicity and regardless of the choice of contact points. What is the exact number of real circles simultaneously tangent to \\(Q_0,Q_1,Q_2\\)?\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-20",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "8ac7e62d4bf44d9faa3c0fec00657ae6",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "ad31d69f9eef76ab2025872aa801bae054bac53168b925bb588807d85fa860d3",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor each integer \\(n\\geq1\\), let \\(V_n=\\mathbb R^{2n}\\), with coordinates \\(x_1,y_1,\\ldots,x_n,y_n\\) and symplectic form \\(\\omega_n=\\sum_{j=1}^n dx_j\\wedge dy_j\\). A Lagrangian subspace of a symplectic vector space of real dimension \\(2m\\) means an \\(m\\)-dimensional real subspace on which the symplectic form vanishes.\n\nLet \\(\\mathcal U_n\\) be the set of complex-valued alternating \\(n\\)-forms \\(\\Omega\\) on \\(V_n\\) such that \\(\\Omega\\wedge\\omega_n=0\\) and \\(\\Omega|_L\\neq0\\) for every Lagrangian subspace \\(L\\subset V_n\\). In the usual topology on coefficients of forms, let \\(\\mathcal U_n^+\\) be the connected component containing \\(Z_n=\\bigwedge_{j=1}^n(dx_j+i\\,dy_j)\\).\n\nA real-linear map \\(J:V_n\\to V_n\\) is compatible with \\(\\omega_n\\) if \\(J^2=-I\\), \\(\\omega_n(Ju,Jv)=\\omega_n(u,v)\\) for all \\(u,v\\), and \\(\\omega_n(v,Jv)>0\\) for every nonzero \\(v\\). Call \\(\\Omega\\in\\mathcal U_n^+\\) almost geometric if there exist a compatible \\(J\\), constants \\(c,d\\in\\mathbb C\\) with \\(|c|>|d|\\), and a nonzero complex-valued alternating \\(n\\)-form \\(\\Psi\\) such that\n\\[\n\\Psi(v_1,\\ldots,Jv_j,\\ldots,v_n)=i\\Psi(v_1,\\ldots,v_j,\\ldots,v_n)\n\\]\nfor every \\(j\\) and all real vectors \\(v_1,\\ldots,v_n\\), and \\(\\Omega=c\\Psi+d\\overline\\Psi\\). Here conjugation acts on the values of the form.\n\nFor \\(k\\geq2\\), equip \\(V_n^{\\oplus k}\\) with \\(\\omega_{n,k}=\\sum_{j=1}^k p_j^*\\omega_n\\), where \\(p_j\\) is projection onto the \\(j\\)-th summand, and define \\(\\Omega_k=p_1^*\\Omega\\wedge\\cdots\\wedge p_k^*\\Omega\\).\n\nWhat is the smallest positive integer \\(n\\) for which there exists an \\(\\Omega\\in\\mathcal U_n^+\\) that is not almost geometric and satisfies \\(\\Omega_k|_L\\neq0\\) for every integer \\(k\\geq2\\) and every Lagrangian subspace \\(L\\subset(V_n^{\\oplus k},\\omega_{n,k})\\)?\n\nIf no such integer exists, give \\(-1\\) as the answer.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-16",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "104a1320b9d7422e99d5290423a676d4",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "9d81acd842d9d6e7b44ab40692a373e90e58d7ee2a1cae1b5332090857970a9f",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nA Heyting algebra is a bounded distributive lattice \\((H,\\wedge,\\vee,0,1)\\) with an operation \\(\\to\\) satisfying \\(a\\wedge b\\le c\\) if and only if \\(a\\le b\\to c\\). Homomorphisms preserve these operations and constants. For each nonnegative integer \\(n\\), let \\(F_n\\) be the free Heyting algebra on generators \\(g_1,\\ldots,g_n\\): every assignment of these generators to elements of any Heyting algebra extends uniquely to a homomorphism.\n\nAn elementary topos is a locally small category \\(\\mathcal E\\) with finite limits, exponentials, and a subobject classifier. Exponentials satisfy \\(\\operatorname{Hom}(X,B^A)\\cong\\operatorname{Hom}(X\\times A,B)\\), naturally in \\(X\\). A subobject classifier consists of an object \\(\\Omega\\) and a monomorphism \\(t:1\\hookrightarrow\\Omega\\), where \\(1\\) is terminal, such that every monomorphism into an object \\(B\\) is a pullback of \\(t\\) along a unique morphism \\(B\\to\\Omega\\). Write \\(\\operatorname{Sub}_{\\mathcal E}(1)\\) for the isomorphism classes of monomorphisms into \\(1\\), ordered by factorization and equipped with the Heyting algebra structure determined by this order.\n\nDetermine the least nonnegative integer \\(n\\) for which there is no elementary topos \\(\\mathcal E\\) with \\(\\operatorname{Sub}_{\\mathcal E}(1)\\cong F_n\\) as Heyting algebras.\n\nIf no such integer exists, give \\(-1\\) as the answer.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-12",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "c91c19d3efc341da901bb184709c1b95",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "3ba5784a8becbf9088376f57cf60c902b58d9a7b0cdc58c1de04c2c1089cafe3",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(X\\) be a smooth projective complex fourfold deformation equivalent to \\(S^{[2]}\\), where \\(S\\) is a K3 surface (a simply connected smooth projective complex surface with trivial canonical bundle) and \\(S^{[2]}\\) parametrizes length-two zero-dimensional subschemes of \\(S\\). All cohomology below is singular cohomology, and multiplication means cup product.\n\nWrite \\(( , )\\) for the Beauville–Bogomolov form, positive on ample classes and normalized by\n\\[\n\\int_X xyzw=(x,y)(z,w)+(x,z)(y,w)+(x,w)(y,z)\n\\]\nfor \\(x,y,z,w\\) in \\(H^2(X,\\mathbb Q)\\). Here \\(H^2(X,\\mathbb Q)\\) has dimension 23, and cup product identifies its symmetric square with \\(H^4(X,\\mathbb Q)\\). Define \\(q^\\vee\\) in \\(H^4(X,\\mathbb Q)\\) by\n\\[\n\\int_X xyq^\\vee=25(x,y)\n\\]\nfor all \\(x,y\\) in \\(H^2(X,\\mathbb Q)\\).\n\nChoose integral classes \\(u_1,u_2,v_1,v_2\\) whose only nonzero pairings are \\((u_1,u_2)=(v_1,v_2)=1\\) and their symmetric reversals. Put \\(\\lambda=u_1+5u_2\\) and \\(b=v_1+v_2\\). Assume \\(\\lambda\\) is ample. For each \\(k\\), let \\(H^{k,k}_{\\mathbb Q}(X)\\) denote the intersection of \\(H^{2k}(X,\\mathbb Q)\\) with the Hodge summand \\(H^{k,k}(X)\\) in complex cohomology. Assume\n\\[\nH^{1,1}_{\\mathbb Q}(X)=\\mathbb Q\\lambda,\\qquad\nH^{2,2}_{\\mathbb Q}(X)=\\mathbb Q\\lambda^2\\oplus\\mathbb Qq^\\vee,\\qquad\nH^{3,3}_{\\mathbb Q}(X)=\\mathbb Q\\lambda^3.\n\\]\n\nLet \\(K^0_{\\mathrm{top}}(X)\\) be the Grothendieck group of complex topological vector bundles on \\(X\\). Use the Chern character normalized by \\(\\operatorname{ch}(L)=\\exp(c_1(L))\\) for a line bundle \\(L\\). Let \\(I\\) be the positive generator of the subgroup of \\(\\mathbb Z\\) consisting of ranks of all virtual classes \\(v\\) in \\(K^0_{\\mathrm{top}}(X)\\) such that, for every \\(k=0,1,2,3,4\\), the degree-\\(2k\\) component of\n\\[\n\\exp(b/5)\\operatorname{ch}(v)\n\\]\nbelongs to \\(H^{k,k}_{\\mathbb Q}(X)\\). The exponential is computed using cup products and truncated above degree eight. What is \\(I\\)?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-03",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "0328b4d4e87f41d4a3d54ce3162738ce",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "fa6aa03cd4e5b5311410d4a15ff071dbef6abf8ba381225edfff3ddd8a71aece",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConsider all finite simple undirected graphs G on exactly 19 vertices and all ordered partitions of their edge sets into parts M_1,...,M_t. Each part must consist of two edges with four distinct endpoints. For every i, form the graph H_i on the same vertices whose edge set is M_i∪M_{i+1}∪⋯∪M_t. Require that the subgraph of H_i induced by the four endpoints of M_i contains exactly the two edges of M_i. What is the largest possible value of t?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-02",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "cbfd51e1d7634aa58c83ca9741df0f34",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "f4232b863fb78922b83720aa1191f3baff3c38f1a1b7ff2a42c36011077754bf",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nAll graphs in this question are finite, nonempty, simple, and undirected. A graph is planar if it admits a drawing in the plane in which edges meet only at common endpoints.\n\nLet \\(\\mathcal B\\) be the class of graphs \\(G=(V,E)\\) satisfying both conditions:\n1. There exist planar graphs \\(P_1=(V,E_1)\\) and \\(P_2=(V,E_2)\\) such that \\(E=E_1\\cup E_2\\). The edge sets may overlap, and the two planar drawings are chosen independently.\n2. No three distinct vertices of \\(G\\) are pairwise nonadjacent.\n\nFor a graph \\(G\\), define its chromatic number \\(\\chi(G)\\) to be the least positive integer \\(k\\) for which there is a map \\(c:V\\to\\{1,\\ldots,k\\}\\) satisfying \\(c(u)\\ne c(v)\\) for every edge \\(uv\\in E\\).\n\nDetermine the exact value of \\(\\max_{G\\in\\mathcal B}\\chi(G)\\).\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-14",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "5435c6fa768c47fb87b01e1d772f31da",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "4ded1f4acab86756b09444813d1f80509a6441e752215eb6aae72f8298bc8206",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(\\Omega\\) be either \\(\\mathbb T^2=(\\mathbb R/\\mathbb Z)^2\\), with volume one, or \\(\\mathbb R^2\\), with Lebesgue measure. For \\(0<\\nu<e^{-1}\\), consider the unforced incompressible Navier–Stokes equations\n\\[\n\\partial_tu^\\nu+u^\\nu\\cdot\\nabla u^\\nu+\\nabla\\pi^\\nu=\\nu\\Delta u^\\nu,\\qquad \\nabla\\cdot u^\\nu=0,\\qquad u^\\nu(0)=u_0^\\nu.\n\\]\nTake distributional solutions belonging to \\(L^\\infty(0,S;L^2(\\Omega;\\mathbb R^2))\\cap L^2(0,S;H^1(\\Omega;\\mathbb R^2))\\) for every finite \\(S>0\\), attaining their initial data strongly in \\(L^2\\), and satisfying\n\\[\n\\frac12\\|u^\\nu(t)\\|_2^2+\\nu\\int_0^t\\|\\nabla u^\\nu(s)\\|_2^2\\,ds\\leq\\frac12\\|u_0^\\nu\\|_2^2.\n\\]\nHere \\(H^1\\) consists of square-integrable functions with square-integrable weak first derivatives, and all spatial norms are over \\(\\Omega\\).\n\nWrite \\(\\omega^\\nu=\\partial_1u_2^\\nu-\\partial_2u_1^\\nu\\). For parameters \\(1<p<\\infty\\) and \\(M>0\\), suppose the initial vorticities are finite signed measures admitting decompositions\n\\[\n\\omega_0^\\nu=\\mu_0^\\nu+f_0^\\nu,\n\\]\nwhere \\(\\mu_0^\\nu\\) is a finite nonnegative measure and \\(f_0^\\nu\\in L^1(\\Omega)\\cap L^p(\\Omega)\\), with\n\\[\n\\sup_{0<\\nu<e^{-1}}\\bigl(\\|u_0^\\nu\\|_2+|\\omega_0^\\nu|(\\Omega)+\\|f_0^\\nu\\|_1+\\|f_0^\\nu\\|_p\\bigr)\\leq M.\n\\]\nThe notation \\(|\\omega_0^\\nu|(\\Omega)\\) denotes total variation. Initial data may depend arbitrarily on \\(\\nu\\) subject to these bounds. Define\n\\[\nD_\\nu=\\nu\\int_{1/2}^{1}\\|\\omega^\\nu(t)\\|_2^2\\,dt.\n\\]\nCall \\(q\\geq0\\) admissible if, for every \\(p,M\\), there exist constants \\(C>0\\) and \\(\\nu_0\\in(0,e^{-1})\\), depending only on \\(q,p,M\\), such that\n\\[\nD_\\nu\\leq C[\\log(1/\\nu)]^{-q}\\qquad(0<\\nu<\\nu_0)\n\\]\nholds for both choices of \\(\\Omega\\) and every family satisfying the assumptions. The logarithm is natural. What is the supremum of the admissible exponents?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-01",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "781d45686ae54d5a8d76c62a2f20ca46",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "3b6c717eb4dde74c09ffe746effb61d3d0fc65a6740b67c1f1a73ba1c6b79cf0",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork over \\(\\mathbb C\\). A rank-\\(r\\) algebraic vector bundle \\(E\\) on \\(\\mathbb P^n_{\\mathbb C}\\) is called uniform if there are integers \\(a_1\\ge\\cdots\\ge a_r\\) such that, for every projective line \\(L\\subset\\mathbb P^n_{\\mathbb C}\\),\n\\[\nE|_L\\cong\\bigoplus_{i=1}^r\\mathcal O_L(a_i),\n\\]\nwhere \\(\\mathcal O_L(a)\\) denotes the line bundle of degree \\(a\\) on \\(L\\cong\\mathbb P^1\\). Call \\(E\\) homogeneous if \\(g^*E\\cong E\\) for every projective linear automorphism \\(g\\in\\operatorname{PGL}_{n+1}(\\mathbb C)\\).\n\nDetermine the exact value of\n\\[\nd=\\min\\left\\{n\\in\\mathbb Z_{\\ge2}:\\text{there exists a uniform, non-homogeneous algebraic vector bundle on }\\mathbb P^n_{\\mathbb C}\\text{ of some rank }1\\le r<2n\\right\\},\n\\]\nwith the convention \\(\\min\\varnothing=+\\infty\\).\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-15",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "234b0d7c28644a45bf948c4f0c644d3a",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "c766bf0451633ce1e5278ce026539827ca6daa0237dc2e8c72639938b5e6747c",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(X=(x_{ij})_{i,j=1}^{3}\\) and \\(Y=(y_{ij})_{i,j=1}^{3}\\) have eighteen algebraically independent commuting indeterminates over \\(\\mathbb R\\) as entries. For a \\(3\\times3\\) matrix \\(A=(a_{ij})\\), define its permanent by\n\\[\n\\operatorname{per}(A)=\\sum_{\\sigma\\in S_3}\\prod_{i=1}^{3}a_{i,\\sigma(i)},\n\\]\nwhere \\(S_3\\) is the set of all permutations of \\(\\{1,2,3\\}\\), and let \\(\\det(A)\\) denote the usual determinant. For a sign matrix \\(S=(s_{ij})\\in\\{-1,1\\}^{3\\times3}\\), define the entrywise product \\(S\\circ A=(s_{ij}a_{ij})\\).\n\nDetermine the smallest positive integer \\(k\\) for which there exist sign matrices \\(S_1,\\ldots,S_k,T_1,\\ldots,T_k\\in\\{-1,1\\}^{3\\times3}\\) and real constants \\(c_1,\\ldots,c_k\\), independent of all eighteen indeterminates, such that the polynomial identity\n\\[\n\\operatorname{per}(X)\\operatorname{per}(Y)=\\sum_{t=1}^{k}c_t\\det(S_t\\circ X)\\det(T_t\\circ Y)\n\\]\nholds.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-08",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "df1a9436975142a0afb283069c1911d7",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "b0baf681e87a05cd9e4d956ea36247a6ef6855d9e06705688a3ddbf9a4f464ff",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet $G$ be a finite simple graph. The girth $\\mathrm{g}(G)$ is the length of a shortest cycle in $G$ (with $\\mathrm{g}(G)=\\infty$ if $G$ is a forest). Let $F(s) = \\max\\{\\chi(G) \\mid \\omega(G)\\le s \\text{ and } \\mathrm{g}(\\overline{G})\\ge 6\\}$, where $\\chi(G)$ is the chromatic number of $G$, $\\omega(G)$ is the clique number of $G$, and $\\overline{G}$ is the complement of $G$. What is the exact value of $F(6)$?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-02",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "de2a43eaa3f34ed8863b262188037a8e",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "af15cff81dd61cafcd675f3dbfe85d39c171823dc828d8a18bc19b6d1a822bc9",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet $I_X$ be the defining ideal of a finite reduced set of points $X$ in the projective plane $\\mathbb{P}^2_k$ over an algebraically closed field $k$ of characteristic zero. The relation type of $I_X$, denoted $\\text{rt}(X)$, is defined as the maximal $T$-degree of a minimal generator of the defining ideal of the Rees algebra of $I_X$. If $X$ consists of exactly $11$ points in generic position in $\\mathbb{P}^2_k$, what is the value of $\\text{rt}(X)$?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-25",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "13eb9d9303cb4dada2311e26426dc6ee",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "b380c3273f6b4f590c2d6db13c62b68786eeaaec1bc13f31ecb74ba3f29546b1",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConsider finite simple undirected graphs with at least two vertices; connectivity is not required. A triangle is an unordered set of three distinct vertices with all three possible edges present. For each vertex v of a graph G, let τ_G(v) be the number of triangles containing v, counting each triangle once. Determine the least nonnegative integer r for which there exists such a graph G in which every vertex has exactly r neighbors and the numbers τ_G(v), as v ranges over all vertices, are pairwise distinct.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-06",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "1612ac2c1c8a4310815068a9b0e5b228",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "0f0a54d4c52eb027995203162b829fddfea8239b615d7ee493cdf7ab66e0fa79",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor an integer $q\\ge 2$ and a graph $F$ with $q \\mid e(F)$, the zero-sum Ramsey number $R(F,\\mathbb Z_q)$ is the least integer $n$ such that every edge-labeling of the complete graph $K_n$ with elements of $\\mathbb Z_q$ contains a copy of $F$ whose sum of edge labels is zero in $\\mathbb Z_q$. Let $K_{s,t}$ denote the complete bipartite graph with partition sizes $s$ and $t$. For $s \\ge 3$, the value of $R(K_{s,3},\\mathbb Z_3)$ is equal to $s+3$, except for a finite set of exceptional values of $s$ where it is equal to $s+4$. What is the sum of these  exceptional values of $s$?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-20",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "011422a6f66444fa84490ded42b0260a",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "1372c27c30f846616e3639a90f835a494552513bd1cbf39936b5879e389c0c07",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFix an algebraic closure \\(\\overline{\\mathbb Q}\\subset\\mathbb C\\), and let \\(\\mathbb Q^{\\mathrm{cyc}}=\\bigcup_{n\\geq1}\\mathbb Q(e^{2\\pi i/n})\\).\n\nLet \\(G=\\mathbb Z/5\\mathbb Z\\). Consider a unitary fusion category \\(\\mathcal C\\): a finite semisimple rigid \\(\\mathbb C\\)-linear tensor category with finite-dimensional morphism spaces, simple tensor unit, and a compatible \\(C^*\\)-structure. Its simple objects are \\(\\alpha_g\\) and \\(\\alpha_g\\rho\\), for \\(g\\in G\\), where \\(\\alpha_0=\\mathbf1\\), and juxtaposition denotes tensor product. Their fusion rules are\n\\[\n\\alpha_g\\alpha_h\\cong\\alpha_{g+h},\\qquad\n\\alpha_g\\rho\\cong\\rho\\alpha_{-g},\\qquad\n\\rho^2\\cong\\mathbf1\\oplus\\bigoplus_{g\\in G}\\alpha_g\\rho.\n\\]\nAssume that the tensor subcategory generated by the \\(\\alpha_g\\) is equivalent to the category of finite-dimensional \\(G\\)-graded vector spaces with trivial associator. Also assume that \\(Q=\\mathbf1\\oplus\\rho\\) admits a connected separable algebra structure: its multiplication \\(m:Q\\otimes Q\\to Q\\) is unital and associative, \\(\\dim\\operatorname{Hom}(\\mathbf1,Q)=1\\), and \\(m\\) has a right inverse that is a morphism of \\(Q\\)-\\(Q\\) bimodules. These assumptions determine a unique tensor-equivalence class; take an algebraic realization of this class over \\(\\overline{\\mathbb Q}\\).\n\nUse the canonical positive spherical structure, for which\n\\[\n\\dim(\\alpha_g)=1,\\qquad \\dim(\\alpha_g\\rho)=d=\\frac{5+\\sqrt{29}}2.\n\\]\nLet \\(\\mathcal B=Z(\\mathcal C)\\) be the Drinfeld center with its induced ribbon structure. Here a center object is an object \\(X\\) equipped with natural isomorphisms \\(c_Y:Y\\otimes X\\to X\\otimes Y\\), satisfying the unit condition and\n\\[\nc_{Y\\otimes Z}=(c_Y\\otimes\\operatorname{id}_Z)\\circ(\\operatorname{id}_Y\\otimes c_Z),\n\\]\nwith associativity identifications understood.\n\nPut \\(u=\\sqrt{d+9}>0\\), and fix an automorphism \\(\\tau\\) of \\(\\overline{\\mathbb Q}\\) that fixes \\(\\mathbb Q^{\\mathrm{cyc}}\\) pointwise and satisfies \\(\\tau(u)=-u\\). Write \\(\\mathcal B^\\tau\\) and \\(X^\\tau\\) for the category and object obtained by applying \\(\\tau\\) to their scalar structure coefficients in an algebraic presentation.\n\nFor each ribbon equivalence \\(F:\\mathcal B^\\tau\\to\\mathcal B\\), meaning a tensor equivalence preserving the braiding and ribbon twist, let \\(m(F)\\) be the number of isomorphism classes of simple objects \\(X\\in\\mathcal B\\) such that \\(\\dim(X)=1+d^2\\) and \\(F(X^\\tau)\\not\\cong X\\). What is the exact value of \\(\\min_F m(F)\\), with the minimum defined to be \\(+\\infty\\) if no such equivalence exists?\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-17",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "04addaa1a9d54a409c41c69ad7677ae1",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "22a0e2233c2cc317da75a25901c4221ed8d3386f27c59745096629cab689c7c1",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(I=\\{4,6,8,\\dots\\}\\cup\\{\\infty\\}\\). For each finite \\(m\\in I\\), set\n\\[\nR_m=\\sqrt{\\frac{2\\pi}{m\\sin(2\\pi/m)}},\n\\]\nand let \\(P_m\\subset\\mathbb R^2\\) be the interior of the convex hull of the points\n\\[\nR_m\\bigl(\\cos((2k+1)\\pi/m),\\sin((2k+1)\\pi/m)\\bigr),\\qquad k=0,\\dots,m-1.\n\\]\nSet \\(P_\\infty=\\{x\\in\\mathbb R^2:\\|x\\|_2<1\\}\\). Thus every member of this family is a centrally symmetric convex domain of area \\(\\pi\\).\n\nFor any domain \\(\\Omega\\) in this family, define\n\\[\nF_\\Omega(\\xi)=\\int_\\Omega e^{i\\xi\\cdot x}\\,dx,\\qquad\n\\kappa(\\Omega)=\\inf\\{\\|\\xi\\|_2:\\xi\\in\\mathbb R^2,\\ F_\\Omega(\\xi)=0\\},\n\\]\nwhere \\(dx\\) is planar Lebesgue measure, the inner product and norm are Euclidean, and \\(\\inf\\varnothing=+\\infty\\).\n\nDetermine the unique maximizing index \\(m_*\\in I\\) satisfying\n\\[\n\\kappa(P_{m_*})=\\sup_{m\\in I}\\kappa(P_m).\n\\]\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-11",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "db174b00c2b6402c90a701ff6f83c398",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "f4d15667526ef4c4df8cffdd49264025d0372f63bc622adfc0c7709e47e92469",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConsider finite algebras \\((S,+,\\cdot,\\uparrow,1)\\), where \\(1\\in S\\) is a distinguished element and each operation is a total map \\(S\\times S\\to S\\). Write \\(u^v=\\uparrow(u,v)\\). Require the following identities for every \\(u,v,w\\in S\\):\n\\[\n\\begin{aligned}\nu+v&=v+u, & (u+v)+w&=u+(v+w),\\\\\nu\\cdot1&=u, & u\\cdot v&=v\\cdot u,\\\\\n(u\\cdot v)\\cdot w&=u\\cdot(v\\cdot w), & u\\cdot(v+w)&=u\\cdot v+u\\cdot w,\\\\\n1^u&=1, & u^1&=u,\\\\\nu^{v+w}&=u^v\\cdot u^w, & (u\\cdot v)^w&=u^w\\cdot v^w,\\\\\n(u^v)^w&=u^{v\\cdot w}.\n\\end{aligned}\n\\]\nFor \\(x\\in S\\), define\n\\[\n\\begin{aligned}\nP(x)&=1+x,\\\\\nQ(x)&=1+x+x\\cdot x,\\\\\nR(x)&=1+x\\cdot x\\cdot x,\\\\\nT(x)&=1+x\\cdot x+x\\cdot x\\cdot x\\cdot x.\n\\end{aligned}\n\\]\nRestrict attention to algebras for which some \\(x,y\\in S\\) satisfy\n\\[\n(P(x)^y+Q(x)^y)^x\\cdot(R(x)^x+T(x)^x)^y\n\\ne\n(P(x)^x+Q(x)^x)^y\\cdot(R(x)^y+T(x)^y)^x.\n\\]\nTwo algebras are isomorphic when a bijection between their underlying sets preserves the distinguished element and all three operations. Among the algebras satisfying these conditions, how many isomorphism classes have the smallest possible cardinality?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-22",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "2e97feeb2e3b4d139ba293f803299675",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "28afae3c527493e0a510389b648d645b059d5dcbc5a9543590a8d9402cb60775",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a positive integer \\(n\\), let \\(X\\) be a simple undirected graph on the labelled vertex set \\(\\{1,\\ldots,n\\}\\). Its adjacency matrix \\(A_X\\) has zero diagonal, with \\((A_X)_{ij}=1\\) when vertices \\(i\\) and \\(j\\) are adjacent and \\((A_X)_{ij}=0\\) otherwise. Let \\(\\mathbf e_n=(1,\\ldots,1)^T\\), and define\n\\[\nW_X=[\\mathbf e_n,A_X\\mathbf e_n,A_X^2\\mathbf e_n,\\ldots,A_X^{n-1}\\mathbf e_n].\n\\]\nAll matrix ranks are taken over \\(\\mathbb R\\), and equality of walk matrices means literal equality in the common vertex labelling. Two graphs are non-isomorphic if no permutation of the vertices transforms one edge set into the other.\n\nDetermine the least positive integer \\(N\\) such that, for every integer \\(n\\ge N\\), there exist connected non-isomorphic graphs \\(G,H\\) on \\(\\{1,\\ldots,n\\}\\) satisfying\n\\[\nW_G=W_H,\\qquad \\operatorname{rank}_{\\mathbb R}W_G=n-2.\n\\]\nIf no such positive integer exists, return \\(+\\infty\\).\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-15",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "28cce57f3d2c45b8b5363cd5108aba0a",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "60ccc2386367a55601e6003fae225fd358170bbc36087bed591045e01574b0a6",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(k\\ge 4\\) be an integer, and let \\(N_k\\) be the closed connected surface obtained as the connected sum of \\(k\\) copies of the real projective plane. Fix a point \\(p\\in N_k\\), and let \\(S_3\\) be the group of all permutations of \\(\\{1,2,3\\}\\). Consider all group homomorphisms \\(\\varphi:\\pi_1(N_k,p)\\to S_3\\), including the trivial homomorphism. Declare two such homomorphisms \\(\\varphi\\) and \\(\\psi\\) equivalent if there exist a homeomorphism \\(h:N_k\\to N_k\\) fixing \\(p\\) and an element \\(s\\in S_3\\) such that \\(\\psi(\\gamma)=s\\varphi(h_*(\\gamma))s^{-1}\\) for every \\(\\gamma\\in\\pi_1(N_k,p)\\), where \\(h_*\\) is the induced automorphism of the fundamental group. Determine the exact number of equivalence classes for arbitrary \\(k\\ge4\\).\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-23",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "aee7af0c3a9b4a99881c6082b3e7398a",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "37aaa757e472e280a1ecf2af65d9032b3e033cf355865090f9919b5a67a6df82",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor positive integers \\(c\\le a\\le b\\), put \\(m=c+a+b\\) and partition \\(E=\\{1,\\ldots,m\\}\\) into three parts of sizes \\(c,a,b\\). Let \\(e_i\\) be the \\(i\\)-th standard coordinate vector in \\(\\mathbb R^m\\), and define \\(P_{c,a,b}\\subset\\mathbb R^m\\) to be the convex hull of all vectors \\(e_i+e_j\\) for which \\(i\\) and \\(j\\) belong to distinct parts. This is an integral polytope of dimension \\(m-1\\). For each integer \\(q\\ge0\\), let \\(L_{c,a,b}(q)\\) be the number of points in \\(qP_{c,a,b}\\cap\\mathbb Z^m\\), where \\(qP=\\{qx:x\\in P\\}\\). Define its Ehrhart numerator polynomial \\(h^*_{c,a,b}(t)\\) by the formal power-series identity\n\\[\n\\sum_{q=0}^{\\infty}L_{c,a,b}(q)t^q=\\frac{h^*_{c,a,b}(t)}{(1-t)^m}.\n\\]\nWhat is the least positive integer \\(c\\) for which there exist integers \\(a,b\\) with \\(c\\le a\\le b\\) such that \\(h^*_{c,a,b}(t)\\) has a nonreal complex zero?\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-18",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "db9fce02cada4557946a1a1e6a2f5ba4",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "6ca97cdc888ec2cfbba818760cfca5ccc23133e01e892608692349f83d754554",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork over \\(\\mathbb C\\). Let \\(\\mathcal M_{25}\\) be the Deligne–Mumford moduli stack of smooth, connected, projective curves of genus \\(25\\), and let \\(\\pi:\\mathcal C_{25}\\to\\mathcal M_{25}\\) be its universal curve. Write \\(\\mathrm{CH}^k(-;\\mathbb Q)\\) for the Chow group of codimension-\\(k\\) algebraic cycles with rational coefficients modulo rational equivalence. For each integer \\(i\\geq 1\\), define\n\\[\n\\kappa_i=\\pi_*\\bigl(c_1(\\omega_\\pi)^{i+1}\\bigr)\\in\\mathrm{CH}^i(\\mathcal M_{25};\\mathbb Q),\n\\]\nwhere \\(\\omega_\\pi\\) is the relative dualizing line bundle, \\(c_1\\) is the first Chern class, and \\(\\pi_*\\) is proper pushforward. Let \\(R^*(\\mathcal M_{25})\\) be the graded \\(\\mathbb Q\\)-subalgebra of \\(\\mathrm{CH}^*(\\mathcal M_{25};\\mathbb Q)\\) generated by these classes, with grading by codimension. What is the exact value of \\(\\dim_{\\mathbb Q}R^{12}(\\mathcal M_{25})\\)?\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-01",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "d8ccbed2a2dc4189a1c2dc8f89b64435",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "ca194a951b0947cacc28485132c0acd5c9b57ea33ec054839f7c7c1ca37d826f",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nIn the theory of knotted surfaces in $S^4$, the tri-plane crossing number is defined as the minimal number of crossings in a tri-plane diagram for a bridge trisection of the surface. What is the exact value of the tri-plane crossing number of the 2-twist spun trefoil?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-08",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "9795551bc0954c4fb050ed0ecd767a59",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "6111bc1b0e9cd9244c21c5d7c5670357cbbc319a89ff2fdcc5193e45525c0b15",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet C be a set of ordered 5-tuples with entries in {0,1,2,3,4,5}. Require that any two distinct tuples in C have equal entries in at most one coordinate position. What is the largest possible cardinality of C?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-03",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "7e110e0d93754b7580ab71e5d59f451a",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "626cae9b9e2bf9b5540bfc4c441a83f4f131f0998e766c28aece05453c6da622",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet $X_{10} \\subset \\mathbb{P}(1,2,3,5)$ be a general degree $10$ hypersurface over $\\mathbb{C}$, which is a log del Pezzo surface whose singularities are all of type $\\frac{1}{3}(1,1)$. Let $\\mathcal{X}_{10}$ be the canonical smooth Deligne--Mumford stack associated to $X_{10}$. What is the length of a full exceptional collection for the bounded derived category of coherent sheaves $\\mathrm{D}^{\\mathrm{b}}(\\operatorname{coh} \\mathcal{X}_{10})$?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-16",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "66120c9f83694419956cb88a6fbda5d8",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "c9a9f352bd48937d535f882ae7f3c99ee0c337affd2c7accab0c2d248d81e34a",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor each integer \\(n\\ge2\\), define \\(q_n(x)=x_1^2+\\cdots+x_n^2-x_{n+1}^2-x_{n+2}^2\\) on \\(\\mathbb R^{n+2}\\). Let \\(\\operatorname{SO}(q_n)\\) be the group of determinant-one real matrices preserving \\(q_n\\), and let \\(G_n\\) be its identity component. Writing \\(e_i\\) for the standard basis vectors, let \\(H_n\\) be the identity component of the subgroup of \\(G_n\\) fixing \\(e_{n+2}\\).\n\nSet \\(\\ell_0=\\operatorname{span}(e_1+e_{n+1})\\) and \\(E_0=\\operatorname{span}(e_1+e_{n+1},e_2+e_{n+2})\\). Define the flag space \\(B_n=G_n\\cdot(\\ell_0,E_0)\\), with action \\(g(\\ell,E)=(g\\ell,gE)\\). Here a flag consists of a line contained in a two-dimensional subspace on which \\(q_n\\) vanishes identically. Let \\(K_n=\\operatorname{SO}(n)\\times\\operatorname{SO}(2)\\), acting separately on the first \\(n\\) and last two coordinates. Equip \\(B_n\\) with the probability measure \\(\\nu_n\\) obtained by pushing normalized Haar measure on \\(K_n\\) forward under \\(k\\mapsto k(\\ell_0,E_0)\\).\n\nA subgroup is Zariski dense in \\(\\operatorname{SO}(q_n)\\) if every real polynomial in matrix entries vanishing on that subgroup vanishes on all of \\(\\operatorname{SO}(q_n)\\). A discrete subgroup \\(\\Delta<G_n\\) has infinite Haar covolume if \\(\\Delta\\backslash G_n\\) has infinite measure induced by Haar measure on \\(G_n\\). Its action on \\((B_n,\\nu_n)\\) is ergodic if every measurable set invariant modulo null sets has measure zero or one.\n\nDetermine the least integer \\(n\\ge2\\) for which there exist a discrete subgroup \\(\\Gamma<H_n\\) with compact quotient \\(\\Gamma\\backslash H_n\\), and homomorphisms \\(\\rho_j:\\Gamma\\to G_n\\) for \\(j=1,2,\\ldots\\), such that \\(\\rho_j(\\gamma)\\to\\gamma\\) as matrices for every \\(\\gamma\\in\\Gamma\\), while every image \\(\\rho_j(\\Gamma)\\) is discrete, Zariski dense in \\(\\operatorname{SO}(q_n)\\), has infinite Haar covolume in \\(G_n\\), and acts ergodically on \\((B_n,\\nu_n)\\).\n\nIf no such integer exists, give \\(-1\\) as the answer.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-09",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "6162c418bfea44c38a9448fa650ca286",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "a0caf1c609a74044520e19dfb82b5d204f6b6b9a77905e9f1d90a18230161fe7",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWhat is the exact number of labeled partially ordered sets on a set of 19 elements?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-05",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "496a98ff65c2450e82c6bef47aed802f",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "4ff5949aa64ee841f6169355741f5617b1255983870388d2956bddf5d3d30ff5",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(S^2=\\{x\\in\\mathbb R^3:|x|=1\\}\\) carry the symplectic area form \\(\\omega_{S^2,x}(\\xi,\\eta)=x\\cdot(\\xi\\times\\eta)\\) for \\(\\xi,\\eta\\in T_xS^2\\), so its total area is \\(4\\pi\\). Set \\(M=S^2\\times S^2\\) and \\(\\omega=\\pi_1^*\\omega_{S^2}+\\pi_2^*\\omega_{S^2}\\), where \\(\\pi_1,\\pi_2\\) are the two projections.\n\nFor every smooth real-valued Hamiltonian \\(H\\in C^\\infty((\\mathbb R/\\mathbb Z)\\times M)\\), write \\(H_t=H(t,\\cdot)\\), define its vector field by \\(\\omega(X_{H_t},\\cdot)=d_MH_t\\), and let \\(\\varphi_H^1\\) be the evolution map from time \\(0\\) to time \\(1\\) of \\(\\dot x=X_{H_t}(x)\\). Here \\(d_M\\) denotes differentiation in the spatial variable.\n\nAmong all such Hamiltonians for which \\(\\operatorname{Fix}(\\varphi_H^1)=\\{x\\in M:\\varphi_H^1(x)=x\\}\\) is finite, determine the minimum possible number of distinct fixed points. Count each fixed point once, without multiplicity; no invertibility condition is imposed on \\(D\\varphi_H^1(x)-I\\) at a fixed point.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-04",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "559a07ab78f94745a07071ed457e0d82",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "eba08313074ae3073f2b42ff1518f4c9c77f8745a81903b4b35cbbf4fba86674",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nHow many nonnegative integer solutions $(a,b,x)$ are there to the Diophantine inequality $1 \\le \\lvert x^{2} - 2^{a}\\cdot 3^{b}\\rvert < 3\\max\\{a, b\\}$?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-12",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "6eaa2109fae7490ab85e5bdab45846de",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "6fa4c965a50449397ddf16cb58b77e3ca4012cbc63c38abd3bac62b6a96933f1",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(\\Lambda\\) be the Leech lattice, characterized up to isometry as the unique positive-definite even unimodular lattice of rank \\(24\\) with no vector of squared norm \\(2\\). Write \\((x,y)\\) for its integer-valued bilinear form. Here even means \\((x,x)\\in2\\mathbb Z\\) for every \\(x\\in\\Lambda\\), and unimodular means that a Gram matrix in a lattice basis has determinant \\(1\\). Let \\(G\\) be the full group of linear isometries preserving \\(\\Lambda\\), and put \\(D=\\Lambda/4\\Lambda\\).\n\nFor a function \\(f:D\\to\\mathbb C\\), define its normalized Fourier transform by\n\\[\n(\\mathcal Ff)(\\bar y)=2^{-24}\\sum_{\\bar x\\in D}\\exp\\!\\bigl(-\\pi i(x,y)/2\\bigr)f(\\bar x),\n\\]\nwhere \\(i=\\sqrt{-1}\\) and \\(x,y\\in\\Lambda\\) represent \\(\\bar x,\\bar y\\). The summand is independent of these representatives.\n\nLet \\(V\\) be the complex vector space of all such functions satisfying:\n1. \\(f(g\\bar x)=f(\\bar x)\\) for every \\(g\\in G\\) and \\(\\bar x\\in D\\);\n2. \\(f(\\bar x)=0\\) whenever \\((x,x)\\) is not divisible by \\(8\\), a condition independent of the representative;\n3. \\(\\mathcal Ff=f\\).\n\nWhat is the exact value of \\(\\dim_{\\mathbb C}V\\)?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "supp-13",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "1d2149933bd448e0834af4ecf3e513bc",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "68979f4e621eaa74e6606d21cecadb6d2900e526c56e16c9872de70173ab1992",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor each positive integer \\(t\\), let \\(K_t\\) be the graph with vertex set \\(\\{0,1,\\ldots,t-1\\}\\) and an edge for every unordered pair of distinct vertices. Color every edge either blue or red. Call such a coloring cyclically invariant if adding \\(1\\) modulo \\(t\\) to both endpoints of any edge preserves its color. Determine the least positive integer \\(N\\) such that, for every integer \\(t\\ge N\\), every cyclically invariant coloring of \\(K_t\\) contains either three vertices whose pairwise edges are all blue or twenty vertices whose pairwise edges are all red.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "test-04",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "1f684036227d4d289f3f393a7fca0760",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "6b747f8a24372088c300517b332b4f9045ec896f903f0601186e27da551a9ba0",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(V=\\{S\\subseteq\\{1,2,\\ldots,7\\}:|S|=3\\}\\), and let \\(G\\) be the graph on \\(V\\) in which distinct vertices are adjacent exactly when they are disjoint as sets. Define \\(\\operatorname{box}(G)\\) to be the smallest positive integer \\(d\\) for which there exist boxes\n\\[\nB_S=\\prod_{j=1}^{d}[a_{S,j},b_{S,j}]\\subseteq\\mathbb R^d\\qquad(S\\in V),\n\\]\nwith real endpoints satisfying \\(a_{S,j}\\le b_{S,j}\\), such that for every pair of distinct \\(S,T\\in V\\),\n\\[\nB_S\\cap B_T\\ne\\varnothing\\quad\\Longleftrightarrow\\quad S\\cap T=\\varnothing.\n\\]\nThe intervals are closed and may be degenerate. Determine the exact value of \\(\\operatorname{box}(G)\\).\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  }
+]

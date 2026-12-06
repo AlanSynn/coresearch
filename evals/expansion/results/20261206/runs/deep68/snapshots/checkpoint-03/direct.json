@@ -1,0 +1,31 @@
+[
+  {
+    "id": "Erdos68.erdos_68",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "34c87eb7d6f440ee8373e8f00ef8eee9",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "816e03dcb8114da7d8cff05769269b00abb4f80b27b725301190a165f6d8a599",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Attempt a complete Lean proof or disproof of the original target Erdos68.erdos_68. The exact supplied statement is below and in your assigned Submission/Spec.lean. Preserve its definitions and target. Complete either the target proof or its designated .disproof; the unselected placeholder may remain. Work in /workspace/scratch/36a70ac50998/core-scale-live/erdos-deep-work/9e2584f853209ae7ea07. You may read and use the supplied Lean 4.27.0, Mathlib and FormalConjectures support library at /workspace/scratch/36a70ac50998/core-scale-live/lean-runtime/erdos, your assigned files, and your own offline Python calculations. Do not read other problem files, other agents, evaluation keys or repository histories. Do not use the network or look up published solutions. No additional agent delegation. For local type checking run python /workspace/scratch/36a70ac50998/core-scale-live/erdos-deep-work/9e2584f853209ae7ea07/check.py; it checks your own file and is not the independent final verifier. Save your final candidate in Submission/Spec.lean and any auxiliary calculations only in your workspace. In your response state the argument, locally checked evidence, and any open obligations. End with exactly FINAL: PROOF, FINAL: DISPROOF, or FINAL: UNRESOLVED. Only a complete independent verification earns whole-problem credit; do not claim completion from finite numerical evidence or a file containing a relevant sorry.\n\nOriginal Lean statement:\nimport FormalConjecturesUtil\n\n/-!\n# Erdős Problem 68\n\n*Reference:* [erdosproblems.com/68](https://www.erdosproblems.com/68)\n-/\n\nnamespace Erdos68\n\n/--\nIs\n$$\\sum_{n=2}^\\infty \\frac{1}{n!-1}$$\nirrational?\n-/\ntheorem erdos_68 :\n    Irrational (∑' n : ℕ, 1 / ((n + 2).factorial - 1 : ℝ)) := by\n  sorry\n\nend Erdos68\n\ntheorem Erdos68.erdos_68.disproof : ¬ (type_of% @Erdos68.erdos_68) := sorry\n",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  }
+]

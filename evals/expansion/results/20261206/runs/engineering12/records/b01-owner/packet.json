@@ -1,0 +1,51 @@
+{
+  "batch": "b01-owner",
+  "block": "b01",
+  "role": "owner",
+  "requests": [
+    {
+      "id": "d1e19c539d714980bfdd5515204ec829",
+      "item_id": "layered-profiles",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/f8d9b182be533341bc23/layered-profiles\n\n# Resolve inherited experiment profiles with deletions\n\nprofiles.resolve(profiles, name, overrides=None) returns an independent configuration dict. Each named profile has parents (an ordered list of names, default []) and values (a dict, default {}). Traverse only the requested profile and its ancestors in depth-first left-to-right postorder, applying each named profile exactly once even in a diamond. Apply overrides last. Missing requested/reachable parents and reachable cycles raise ValueError. Unused profiles may be invalid.\n\nlayers.apply_layer(base, patch) returns an independently owned dict after applying a nested configuration patch. When a patch value is a dictionary, merge recursively into an existing dict or into an empty dict if the old value is absent or of another type. A value equal in shape to the singleton dictionary {\"$delete\": true} removes the corresponding key at that level if present. It must also work when the enclosing subtree is newly created. Match the literal boolean true, not integer 1. Lists, scalars and null replace the old value. Lists are copied as literal data, so a deletion marker inside a list remains ordinary data. Empty dict patches preserve existing dict children. Neither function may alias mutable data in any input or mutate it. All configuration data is JSON-compatible.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "e57cbce97e9d2e5bca5d66fef22c8035bccece703dabfe69046d57fda23f4c4e",
+      "dispatched_at": "2026-12-06T03:54:51.050+00:00",
+      "group": "adaptive"
+    },
+    {
+      "id": "27d41c36488b451a85fc754eb7fbc5e3",
+      "item_id": "artifact-publication",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/b20b703d6b6975676224/artifact-publication\n\n# Publish verified artifact bundles\n\nA work directory contains blobs/<lowercase SHA-256 hex digest> and a current.json manifest mapping logical names to digests. In blobs.py, put(root, data) stores bytes and returns their digest. A repeat put must repair an existing corrupt blob. fetch(root, digest) returns verified bytes or raises ValueError for missing, malformed, or mismatched digests. Digests must be 64 lowercase ASCII hex characters.\n\nIn bundles.py, publish(root, entries) fully validates every referenced blob before replacing current.json. Rejected publication must preserve the previous manifest bytes exactly. Successful manifest replacement must be atomic for independent readers and must replace the existing directory entry (a pre-existing hard link to the old manifest must keep the old bytes). Blob installation and repairs must likewise publish completed bytes by atomic replacement. Independent writers must use separate temporary files and leave no temporary files after successful writes. An empty manifest is valid even in a new root.\n\nload(root) returns a dict mapping every logical name to its freshly verified bytes. Missing manifest, invalid JSON or manifest shape, and missing, malformed, or corrupt blob references raise ValueError. Logical names are nonempty strings. Public functions accept string or pathlib.Path roots. All operations are local.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "c7da02a0373add5399f933a42b479e63bdd40fdddd968b5148c52ff682e8cd48",
+      "dispatched_at": "2026-12-06T03:54:51.053+00:00",
+      "group": "adaptive"
+    },
+    {
+      "id": "417d8b1307ce4455ad6c7d99fcd41705",
+      "item_id": "lease-fencing",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/d01501ed374d831f1ab6/lease-fencing\n\n# Fence late workers in the SQLite job store\n\nKeep the public functions in leases.py and use the existing on-disk jobs schema in storage.py. A job starts absent. claim(path, job, owner, now, ttl) acquires any absent or expired unfinished job and returns its new integer epoch, starting at 1. A live lease, even for the same owner, or a completed job returns None. Lease time is half-open. A lease acquired at 10 with ttl 5 is live at 14 and expired at 15. Every acquisition increments the epoch, including a reacquisition by the same owner. A nonpositive ttl raises ValueError before any state change.\n\nrenew(path, job, owner, epoch, now, ttl) returns True only for the current live matching lease on an unfinished job. A valid renewal sets expiration to now + ttl. finish(path, job, owner, epoch, now) similarly accepts only a live matching lease and permanently completes it. For an absent job or a rejected operation, return False and preserve state. Both functions must work through separate database connections and across restarts. Parallel claims from different connections for one available job must produce exactly one winner. Each operation must close its connection. Integer times and nonempty string job/owner IDs are provided.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "ee3674b2bcb5985586b2c99a28f11c6a4320ec2fb2f016049e78cd80c4beff10",
+      "dispatched_at": "2026-12-06T03:54:51.055+00:00",
+      "group": "adaptive"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/7383a1d47cb83e86e05b/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/7383a1d47cb83e86e05b/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "473669a4645440827fcd25f0b317113afe328e2c28d4206cfc901a57fe648f54",
+  "packet_sha256": "d0d8307336a77b4882bc7e24310219d0dadbcfb5af935e6f2e37d1d4fcde9621",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/7383a1d47cb83e86e05b/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/7383a1d47cb83e86e05b/answers",
+  "shared_seconds_available": 960.0
+}

@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "frozen_at": "2026-12-06T03:39:23.525054+00:00",
+  "seed": "core-expand-20261205-engineering-v1",
+  "domain": "general",
+  "batch_size": 3,
+  "soft_seconds_per_block_arm": 960,
+  "execution": "fresh session-hosted context per nonempty block/arm/role packet",
+  "direct_only": false,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "question_file_sha256": "3c1fa6eba957e427a5fe4f48cb5877dd461bbbd07ee63e747069a01e38b3dcee",
+  "implementation_sha256": {
+    "evals/expansion/session.py": "588b7dc713edc2169493effb466b36c5c51c0e21a926f1e90dc7320bc12e7eb4",
+    "core/engine.py": "b3e1ed2b7afc30d3a8eba64822e2eb1ab34fb1cabe63cab271cb251ed9f52e8a",
+    "core/prompts.py": "39da14edfac9ae2cd00699a32ef1ecbb7596496476f2030cef37e582a2b3c51c"
+  },
+  "configs": {
+    "direct": {
+      "mode": "direct",
+      "owner": "gpt-6.2-astra",
+      "driver": "gpt-6.2-sol",
+      "effort": "max",
+      "driver_effort": "max",
+      "domain": "general",
+      "review": "adaptive",
+      "policy": "v3",
+      "max_probes": 0,
+      "max_calls": 12
+    },
+    "adaptive": {
+      "mode": "research",
+      "owner": "gpt-6.2-astra",
+      "driver": "gpt-6.2-sol",
+      "effort": "max",
+      "driver_effort": "max",
+      "domain": "general",
+      "review": "adaptive",
+      "policy": "v3",
+      "max_probes": 1,
+      "max_calls": 36
+    }
+  },
+  "items": {
+    "layered-profiles": {
+      "review": "adaptive",
+      "direct_question_sha256": "3874af0f1e221b72b3b1d31e3675064f317d283fb58f5277b5b4941987983214",
+      "core_question_sha256": "b6b84f3b711cdd2b95fedab45cb4559a375d4b3553d63ac8ca221493179c5813",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/3cce03dccdd9d5d3a193/layered-profiles",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/f8d9b182be533341bc23/layered-profiles"
+      }
+    },
+    "artifact-publication": {
+      "review": "adaptive",
+      "direct_question_sha256": "3bf7bd527b3aa0bb58a69f76e135e8568d3905ae431d3665d5bcb5d2ca8dbe5b",
+      "core_question_sha256": "aa19d1ea525e4556f7fe2a19309af16203a077d9ee7f05f14db1090837087854",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/d93da3d7a3a0d9cd2c13/artifact-publication",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/b20b703d6b6975676224/artifact-publication"
+      }
+    },
+    "lease-fencing": {
+      "review": "adaptive",
+      "direct_question_sha256": "04444f407ec4f131a349286cf2c8a3e052a1a109e584dab816a492fbb555960b",
+      "core_question_sha256": "f4f1ed9433ae0a746e0d3c31cf598f8b9a0905ac0f34f835fb4dfcad9d3e60f8",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/40bdc3aa3749d110347d/lease-fencing",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/d01501ed374d831f1ab6/lease-fencing"
+      }
+    },
+    "journal-replay": {
+      "review": "adaptive",
+      "direct_question_sha256": "a9461b51c6d7ef206ab8c147f6332fdc70e0aa669c671d890c61b8d40650d9fd",
+      "core_question_sha256": "da4a27a8ecb8e56cd0d0cd8e220214a6ed21e887e9b95fc5ef3598a8039a977c",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/933bf31ccadbc75cde67/journal-replay",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/48eb325a5552a52a5ccf/journal-replay"
+      }
+    },
+    "budget-reservations": {
+      "review": "adaptive",
+      "direct_question_sha256": "f6d50788cec1e7abd0078aac18a0929d8ca763a86461435c1143834909fa1086",
+      "core_question_sha256": "8b2926b1fd23e4ed2869b2a7ce03cfe7ad390000b2dbcf8c60817bc315821fb0",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/179a06d62aa55ade6688/budget-reservations",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/fbbdd0adf4fb7e8a1403/budget-reservations"
+      }
+    },
+    "json-frames": {
+      "review": "adaptive",
+      "direct_question_sha256": "01cb28064ef3fa2d232e3605c210f62328a7a51201836877657d9ae593a52aab",
+      "core_question_sha256": "7d9e3306a0709f4659a21f9a1a0dd2c81a66b2f99777d6b995b61a8f778310ed",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/c7a9f6b093852d24aecf/json-frames",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/c923cf01ef304b0efeec/json-frames"
+      }
+    },
+    "watermark-windows": {
+      "review": "adaptive",
+      "direct_question_sha256": "85941fc175d33e9ad42fd09e0f797814237a434293d2862ed7d59fc5ccd8d43b",
+      "core_question_sha256": "276ac1efac973534525159fdbef6c5ae6f2d2824ef01697c1e3d5277bb28d338",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/140d7e45b0e82834805d/watermark-windows",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/98ec05dad2693625ad43/watermark-windows"
+      }
+    },
+    "dag-dispatch": {
+      "review": "adaptive",
+      "direct_question_sha256": "66d6265d70d813089fb6047291c355f5cca54086b71ddb7467ab00e9a009dc4e",
+      "core_question_sha256": "5f337233f8c9c1b1c22ee43f391b2ae537f85bf3613bcf93df87107bb7c8ba56",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/4ade5367fbb9172a8d3e/dag-dispatch",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/f7f82f79602494d69e68/dag-dispatch"
+      }
+    },
+    "paired-outcomes": {
+      "review": "adaptive",
+      "direct_question_sha256": "0235a446cc0528f7db929c204f294827e78aa7132a1981212d93e4b38714777f",
+      "core_question_sha256": "6a0c0b7fd2cda25491e07b05d953c42604354a88b135f33d13e01fb01e15c983",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/dfb91c24674fe26ed887/paired-outcomes",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/893f027836baa67f9625/paired-outcomes"
+      }
+    },
+    "capped-allocation": {
+      "review": "adaptive",
+      "direct_question_sha256": "cffdaed7a2a3fc3c84555df1e0843482096d7077095bf6e653fbd68bb89d3bf7",
+      "core_question_sha256": "38adec0cc45099f858938a7986de6831b841f166f29a3f020a4ad6220659455c",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/c878766759f2c359a025/capped-allocation",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/277e206cf461703579f7/capped-allocation"
+      }
+    },
+    "pooled-covariance": {
+      "review": "adaptive",
+      "direct_question_sha256": "5e81163e132fde7f0b6ef0f9576b79f23a97a5fba2c901d33bc8c304bd109a4d",
+      "core_question_sha256": "8bc5de6c462d33467217766e4c0afa6563767b83aa0812ddb191c1faa1f06357",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/1c4d413c303d5c781944/pooled-covariance",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/1e220746cac6e538e97e/pooled-covariance"
+      }
+    },
+    "span-attribution": {
+      "review": "adaptive",
+      "direct_question_sha256": "b17a4ea5e96cc19bff82882c3ad001ce05bf25477c8ff7b5c4cd6de99b5a0ff4",
+      "core_question_sha256": "c7d277bcb73838af4c8b9f8d654ec4b6e92c2227e455a621e6827471d62a25f6",
+      "metadata": {
+        "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+        "provenance": "Constructed offline research-harness components authored for this comparison."
+      },
+      "workspaces": {
+        "direct": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/9c365e432f3cd210b5d9/span-attribution",
+        "core": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/a5f3885ae7118d6bfc06/span-attribution"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "id": "b01",
+      "items": [
+        "layered-profiles",
+        "artifact-publication",
+        "lease-fencing"
+      ],
+      "initial_order": [
+        "direct",
+        "owner"
+      ]
+    },
+    {
+      "id": "b02",
+      "items": [
+        "journal-replay",
+        "budget-reservations",
+        "json-frames"
+      ],
+      "initial_order": [
+        "owner",
+        "direct"
+      ]
+    },
+    {
+      "id": "b03",
+      "items": [
+        "watermark-windows",
+        "dag-dispatch",
+        "paired-outcomes"
+      ],
+      "initial_order": [
+        "direct",
+        "owner"
+      ]
+    },
+    {
+      "id": "b04",
+      "items": [
+        "capped-allocation",
+        "pooled-covariance",
+        "span-attribution"
+      ],
+      "initial_order": [
+        "owner",
+        "direct"
+      ]
+    }
+  ]
+}

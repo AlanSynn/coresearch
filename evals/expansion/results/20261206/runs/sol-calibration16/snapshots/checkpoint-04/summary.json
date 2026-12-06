@@ -1,0 +1,108 @@
+{
+  "planned_items": 16,
+  "planned_blocks": 4,
+  "planned_initial_arms": 16,
+  "plan_sha256": "317980449422d04f3becdd9ab5f0e6f24dbe1c8911ca902cdf423a7e7407217e",
+  "source_hashes_match_current_checkout": true,
+  "host_invocations_started": 1,
+  "core_logical_reservations": 4,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "per_item_worker_seconds": null,
+  "worker_occupancy_basis": "operator launch/return markers, including unseparated host overhead",
+  "statuses": {
+    "direct": {
+      "state": "active",
+      "items": {
+        "active": 12,
+        "complete": 4
+      },
+      "requests": {
+        "completed": 4,
+        "ready": 12
+      },
+      "calls_reserved": 4,
+      "config": {
+        "domain": "math",
+        "driver": "gpt-6.2-sol",
+        "driver_effort": "low",
+        "effort": "low",
+        "max_calls": 16,
+        "max_probes": 0,
+        "mode": "direct",
+        "owner": "gpt-6.2-sol",
+        "policy": "v3",
+        "review": "adaptive"
+      }
+    }
+  },
+  "block_arms": [
+    {
+      "block": "b01",
+      "arm": "direct",
+      "host_invocations_started": 1,
+      "observed_occupancy_seconds": 748.102768,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b02",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b03",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b04",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    }
+  ],
+  "packets": [
+    {
+      "id": "b01-direct",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 4,
+      "available_seconds": 960.0,
+      "packet_sha256": "e290398f3a019271b6f8ab0b66a4752492c0faa53b4013713f9f8101a3face8c",
+      "assignment_sha256": "663aa06a0ae6f1a23b5da396230c455d96ad412817ae44832b5154f7b7634750",
+      "source_ref": "/root/sol_cal_01_direct",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "started_at": "2026-12-06T05:12:25.529242+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T05:24:53.632010+00:00",
+      "observed_occupancy_seconds": 748.102768,
+      "accepted_item_responses": 4,
+      "item_reasons": {}
+    },
+    {
+      "id": "b02-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b03-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b04-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    }
+  ]
+}

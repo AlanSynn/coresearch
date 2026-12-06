@@ -1,0 +1,63 @@
+{
+  "batch": "b02-direct",
+  "block": "b02",
+  "role": "direct",
+  "requests": [
+    {
+      "id": "93f410b0534544189a405307a898c654",
+      "item_id": "cert-04",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConstruct two disjoint sets A and B, each consisting of exactly 10 distinct integers, such that for every k=1,...,9 the sum of the k-th powers of the members of A equals the sum of the k-th powers of the members of B. FINAL: a JSON array [A,B] consisting of the two arrays of 10 integers.",
+      "prompt_sha256": "3d233d64ab15795cfd3c05a9a2c3ebcd6b28aad6e3757e332dac09a4b7601813",
+      "dispatched_at": "2026-12-06T04:43:21.623+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "1487c75bac3f498aafb19971f7a0162a",
+      "item_id": "cert-03",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nGive a basis for a 12-dimensional subspace C of F_2^24 that equals its orthogonal complement for the usual dot product. Every codeword must have Hamming weight divisible by 4, and every nonzero codeword must have Hamming weight at least 8. FINAL: a JSON array of 12 nonnegative integers below 2^24 encoding the basis vectors as bitmasks.",
+      "prompt_sha256": "a443d4107a8112e519e779d10251688606b3e2e5d12c94b4ffa9b61d0c35fd06",
+      "dispatched_at": "2026-12-06T04:43:21.627+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "ad3c7855cc954d36abb01dac33d671f8",
+      "item_id": "cert-05",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nDesign a bilinear algorithm over F_2 for multiplying arbitrary 3-by-3 matrices A and B using at most 23 scalar multiplications. Flatten each matrix in row-major order, starting at bit 0. A term [u,v,w] consists of three nonzero 9-bit integer masks. It contributes the output vector w times parity(u & A) times parity(v & B), interpreting flattened A and B as bitmasks. XOR the contributions. The result must equal the row-major product A B for every A,B. FINAL: a JSON array of at most 23 such triples.",
+      "prompt_sha256": "d6cc977c89d0b144a0919f9d79501ab119a2dd75c8ed657b9632cbc453cac9c3",
+      "dispatched_at": "2026-12-06T04:43:21.629+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "effd5596a0a04982bdcf7b7315e09ac9",
+      "item_id": "cert-02",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConstruct a simple undirected graph on vertices 0,...,23 having no four pairwise adjacent vertices and no five pairwise nonadjacent vertices. FINAL: a JSON array M of 24 nonnegative integer bitmasks. Bit j of M[i], with bit 0 least significant, is 1 exactly when {i,j} is an edge. The masks must encode a symmetric, loop-free graph. Any labeled solution is accepted.",
+      "prompt_sha256": "0aed574882c2460df0378d1465e261e52d45146bc4b12009fd60510a8abd3627",
+      "dispatched_at": "2026-12-06T04:43:21.632+00:00",
+      "group": "direct"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/cert8/packets/c34b9492ff8b8e2bcf9f/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/cert8/packets/c34b9492ff8b8e2bcf9f/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "fb83d72a21e2bfb97e9e5d19b46fb4e13ffb23b7d76df475a7d0612f14f53ebe",
+  "packet_sha256": "3a549c85f415415bc4f054d1b5beeb727d7ab64afce0f1556f4c264374727b92",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/cert8/packets/c34b9492ff8b8e2bcf9f/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/cert8/packets/c34b9492ff8b8e2bcf9f/answers",
+  "shared_seconds_available": 960.0
+}

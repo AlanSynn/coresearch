@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "frozen_at": "2026-12-06T04:43:59.056516+00:00",
+  "seed": "core-expand-20261205-journal-diagnostic-v1",
+  "domain": "general",
+  "batch_size": 1,
+  "soft_seconds_per_block_arm": 960,
+  "execution": "fresh session-hosted context per nonempty block/arm/role packet",
+  "direct_only": true,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "question_file_sha256": "16a5a908ead2ba1e8fbedd9e2c715c2d1e6d80788db7aac3c0081e93d483d888",
+  "implementation_sha256": {
+    "evals/expansion/session.py": "588b7dc713edc2169493effb466b36c5c51c0e21a926f1e90dc7320bc12e7eb4",
+    "core/engine.py": "b3e1ed2b7afc30d3a8eba64822e2eb1ab34fb1cabe63cab271cb251ed9f52e8a",
+    "core/prompts.py": "39da14edfac9ae2cd00699a32ef1ecbb7596496476f2030cef37e582a2b3c51c"
+  },
+  "configs": {
+    "direct": {
+      "mode": "direct",
+      "owner": "gpt-6.2-astra",
+      "driver": "gpt-6.2-sol",
+      "effort": "max",
+      "driver_effort": "max",
+      "domain": "general",
+      "review": "adaptive",
+      "policy": "v3",
+      "max_probes": 0,
+      "max_calls": 1
+    }
+  },
+  "items": {
+    "journal-replay": {
+      "review": "adaptive",
+      "direct_question_sha256": "574d184d05d20b5898e3849d45e49962575a5e48ad9f969acbe9a89904083562",
+      "core_question_sha256": "574d184d05d20b5898e3849d45e49962575a5e48ad9f969acbe9a89904083562",
+      "metadata": {
+        "stratum": "post_hoc_native_alone_fault_diagnostic",
+        "primary_score_unchanged": true,
+        "prior_answer_or_fault_feedback_supplied": false,
+        "allowance": "960 observed seconds for this one issue, unlike the original three-issue batch"
+      },
+      "workspace": "/workspace/scratch/36a70ac50998/core-scale-live/engineering-work/78fe938c2690912dcdc4/journal-replay"
+    }
+  },
+  "blocks": [
+    {
+      "id": "b01",
+      "items": [
+        "journal-replay"
+      ],
+      "initial_order": [
+        "direct"
+      ]
+    }
+  ]
+}

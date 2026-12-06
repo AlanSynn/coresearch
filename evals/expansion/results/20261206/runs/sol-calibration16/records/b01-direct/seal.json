@@ -1,0 +1,52 @@
+{
+  "batch": "b01-direct",
+  "source_ref": "/root/sol_cal_01_direct",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "outcome": "returned",
+  "started_at": "2026-12-06T05:12:25.529242+00:00",
+  "finished_at": "2026-12-06T05:24:53.632010+00:00",
+  "deadline_at": "2026-12-06T05:28:25.529242+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 748.102768,
+  "observed_elapsed_seconds": 748.102768,
+  "assignment_sha256": "4b1ebf8cba03cd18008413090adc1d52a9e7096f723f4c39c35770b86eba7cac",
+  "packet_sha256": "e290398f3a019271b6f8ab0b66a4752492c0faa53b4013713f9f8101a3face8c",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "test-17": {
+      "response_file": "answers/test-17.txt",
+      "response_sha256": "626fbcbdfe8ca6f5a40a7dd6955b3350a725b9c5b77ad1784a383374ce730e31",
+      "artifacts": [],
+      "response_bytes": 5522,
+      "response_mtime_ns": 1796534020198169326,
+      "reason": null
+    },
+    "test-18": {
+      "response_file": "answers/test-18.txt",
+      "response_sha256": "cb5438d2fa27e1c7f974b1adbe46f847758307706594a14c9a0dda4c0cca3c05",
+      "artifacts": [],
+      "response_bytes": 8944,
+      "response_mtime_ns": 1796534616816945950,
+      "reason": null
+    },
+    "supp-19": {
+      "response_file": "answers/supp-19.txt",
+      "response_sha256": "b3ea52c4520a8809ddfe9cadcd078d8c7b1768e966d9c5dbe96bf5dc8ed8f15a",
+      "artifacts": [],
+      "response_bytes": 5080,
+      "response_mtime_ns": 1796534295818075621,
+      "reason": null
+    },
+    "supp-05": {
+      "response_file": "answers/supp-05.txt",
+      "response_sha256": "132a2edb7c1c2e47113fb8d1f23b18d2e336a2ce05df35acc9a26c9e708ba5bf",
+      "artifacts": [],
+      "response_bytes": 6931,
+      "response_mtime_ns": 1796534380541540950,
+      "reason": null
+    }
+  }
+}

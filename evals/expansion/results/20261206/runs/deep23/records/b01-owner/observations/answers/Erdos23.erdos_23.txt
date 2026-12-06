@@ -1,0 +1,12 @@
+The universal statement remains unresolved. In `Submission/Spec.lean` I proved the requested bound for every triangle-free graph with N = 5n vertices and m edges when m ≤ N²/12 or m ≥ N²/5. I also proved an unconditional upper bound of (625/10752)N² deletions and proved that the supplied balanced C₅ blow-up requires exactly n².
+
+For the upper bounds, let k(v) be the sum of the degrees of the neighbors of v. The neighborhood is independent, so its cut keeps exactly k(v) edges. Summing over v gives the sum of squared degrees. Thus, when N > 0, some v has k(v) ≥ 4m²/N². Keeping this cut proves the dense case. For the sparse case, fix the neighborhood on one side and independently put each remaining vertex on the other side with probability 5/8. The expected number of deletions is (17m − 5k(v))/32. This is at most N²/25 when m ≤ N²/12. Using probability 7/8 instead gives (25m − 21k(v))/32, whose resulting quadratic upper bound has maximum 625N²/10752.
+
+For sharpness, deleting one consecutive pair of classes in the balanced blow-up costs n² edges and leaves a bipartite graph. For n > 0, the n² choices (a,b) modulo n give edge-disjoint pentagons with within-class coordinates (a,b,a,b,a+b) in cyclic order. Every bipartite subgraph omits an edge from each. Lean also verifies the upper bound for any graph on 5n vertices admitting a homomorphism to C₅.
+
+The supplied `check.py` exited successfully. The supporting theorems and the reduction use only `propext`, `Classical.choice`, and `Quot.sound` according to `#print axioms`. Both original declarations still depend on `sorryAx`. The remaining obligation concerns edge-maximal triangle-free graphs with N²/12 < m < N²/5, maximum degree at most 3n − 2, and no homomorphism to C₅, for which the independent-set cuts and their biased variants do not certify n² deletions.
+
+Separately, exhaustive offline Python generation found 31 edge-maximal triangle-free graphs up to isomorphism on 10 vertices and 5,036 on 15. Each met the requested bound. Only the balanced C₅ blow-up required nine deletions among the 15-vertex representatives. This finite computation does not settle arbitrary n.
+
+CHECK: Independently enumerate the edge-maximal triangle-free graphs on 20 vertices and certify their maximum cuts. A maximum cut smaller than m − 16 in any one of them would disprove the target.
+FINAL: UNRESOLVED

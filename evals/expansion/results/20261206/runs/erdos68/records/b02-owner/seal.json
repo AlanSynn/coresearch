@@ -1,0 +1,84 @@
+{
+  "batch": "b02-owner",
+  "source_ref": "/root/e68_02_owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T04:47:28.059414+00:00",
+  "finished_at": "2026-12-06T05:01:38.035124+00:00",
+  "deadline_at": "2026-12-06T05:03:28.059414+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 849.97571,
+  "observed_elapsed_seconds": 849.97571,
+  "assignment_sha256": "f262fdbe54cc7f93f0ef0a13c12f4492e3ae1dad38dd9c9d37276354cc17ee3d",
+  "packet_sha256": "46751d58c112f432de032d453b31d128f43354fbd21d5b345c314105102819b1",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "Erdos5.erdos_5": {
+      "response_file": "answers/Erdos5.erdos_5.txt",
+      "response_sha256": "a9ba7d186d113f430af8ffa5e82bd30f3c3e275cebe557e4f1ac0f6384234cba",
+      "artifacts": [
+        {
+          "file": "artifacts/Erdos5.erdos_5/candidate.json",
+          "bytes": 8589,
+          "sha256": "445e01fbbb6b6f7432cb5cfeb3fc848a4ad55c357c63648a1b0b12ca73cb66bd",
+          "source_mtime_ns": 1796533297992106052,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1159,
+      "response_mtime_ns": 1796532576592647090,
+      "reason": null
+    },
+    "Erdos713.erdos_713.parts.i": {
+      "response_file": "answers/Erdos713.erdos_713.parts.i.txt",
+      "response_sha256": "44a1e21437a9d7aea6178332697325b9bb9dc2ff5714bfa0df3194885281d0d8",
+      "artifacts": [
+        {
+          "file": "artifacts/Erdos713.erdos_713.parts.i/candidate.json",
+          "bytes": 7255,
+          "sha256": "427689e5d194e55c2bf74a59699bbee6f477c9f001f4b58057cd665c72b3adac",
+          "source_mtime_ns": 1796533297993383739,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 925,
+      "response_mtime_ns": 1796532764665885418,
+      "reason": null
+    },
+    "Erdos1057.erdos_1057": {
+      "response_file": "answers/Erdos1057.erdos_1057.txt",
+      "response_sha256": "11bad0163ca0012757ed8b2748dc3c87c4017c3d8e167b9be5cbc8ca9b3c67c0",
+      "artifacts": [
+        {
+          "file": "artifacts/Erdos1057.erdos_1057/candidate.json",
+          "bytes": 8627,
+          "sha256": "427c717ceb6c063a56ffc67217855842f43403907a2e64734ecfb62c715cb939",
+          "source_mtime_ns": 1796533297994438298,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 997,
+      "response_mtime_ns": 1796532944021370387,
+      "reason": null
+    },
+    "Erdos1159.erdos_1159": {
+      "response_file": "answers/Erdos1159.erdos_1159.txt",
+      "response_sha256": "f6756c4c6ca0307a8b5eed17728068643c3246b6996eac688de554ade8968b10",
+      "artifacts": [
+        {
+          "file": "artifacts/Erdos1159.erdos_1159/candidate.json",
+          "bytes": 10350,
+          "sha256": "00afa517cb117f373f286a14f270f26efc928c4c39f0415fd6504c035a6a890b",
+          "source_mtime_ns": 1796533297994989113,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1642,
+      "response_mtime_ns": 1796533276563732754,
+      "reason": null
+    }
+  }
+}

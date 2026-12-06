@@ -1,0 +1,36 @@
+{
+  "batch": "b01-owner",
+  "source_ref": "/root/deep23_owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T05:19:31.244642+00:00",
+  "finished_at": "2026-12-06T05:50:55.846422+00:00",
+  "deadline_at": "2026-12-06T06:19:31.244642+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 1884.60178,
+  "observed_elapsed_seconds": 1884.60178,
+  "assignment_sha256": "cc6e0decf53d83881e186d72a54b0f0dc87a5cf99fb4fe25e4652a771dc350e1",
+  "packet_sha256": "a8e24889d2ba55f174b127f9eb6c46d6867db10a01615b63a75107f5d98bf7f4",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "Erdos23.erdos_23": {
+      "response_file": "answers/Erdos23.erdos_23.txt",
+      "response_sha256": "11e4a78390720fbfae279300d4cd4a7a9bef9e29d76a94a1a798e4b48c83d2ab",
+      "artifacts": [
+        {
+          "file": "artifacts/Erdos23.erdos_23/candidate.json",
+          "bytes": 50815,
+          "sha256": "c70a805b9dd9050e9ff6178141e1f4f582a4bf29e3b89c3e3433c0f8cf56a348",
+          "source_mtime_ns": 1796536255773394485,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 2402,
+      "response_mtime_ns": 1796536233212738071,
+      "reason": null
+    }
+  }
+}

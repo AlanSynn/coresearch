@@ -1,0 +1,24 @@
+Let \(X\) be a smooth projective complex fourfold deformation equivalent to \(S^{[2]}\), where \(S\) is a K3 surface (a simply connected smooth projective complex surface with trivial canonical bundle) and \(S^{[2]}\) parametrizes length-two zero-dimensional subschemes of \(S\). All cohomology below is singular cohomology, and multiplication means cup product.
+
+Write \(( , )\) for the Beauville–Bogomolov form, positive on ample classes and normalized by
+\[
+\int_X xyzw=(x,y)(z,w)+(x,z)(y,w)+(x,w)(y,z)
+\]
+for \(x,y,z,w\) in \(H^2(X,\mathbb Q)\). Here \(H^2(X,\mathbb Q)\) has dimension 23, and cup product identifies its symmetric square with \(H^4(X,\mathbb Q)\). Define \(q^\vee\) in \(H^4(X,\mathbb Q)\) by
+\[
+\int_X xyq^\vee=25(x,y)
+\]
+for all \(x,y\) in \(H^2(X,\mathbb Q)\).
+
+Choose integral classes \(u_1,u_2,v_1,v_2\) whose only nonzero pairings are \((u_1,u_2)=(v_1,v_2)=1\) and their symmetric reversals. Put \(\lambda=u_1+5u_2\) and \(b=v_1+v_2\). Assume \(\lambda\) is ample. For each \(k\), let \(H^{k,k}_{\mathbb Q}(X)\) denote the intersection of \(H^{2k}(X,\mathbb Q)\) with the Hodge summand \(H^{k,k}(X)\) in complex cohomology. Assume
+\[
+H^{1,1}_{\mathbb Q}(X)=\mathbb Q\lambda,\qquad
+H^{2,2}_{\mathbb Q}(X)=\mathbb Q\lambda^2\oplus\mathbb Qq^\vee,\qquad
+H^{3,3}_{\mathbb Q}(X)=\mathbb Q\lambda^3.
+\]
+
+Let \(K^0_{\mathrm{top}}(X)\) be the Grothendieck group of complex topological vector bundles on \(X\). Use the Chern character normalized by \(\operatorname{ch}(L)=\exp(c_1(L))\) for a line bundle \(L\). Let \(I\) be the positive generator of the subgroup of \(\mathbb Z\) consisting of ranks of all virtual classes \(v\) in \(K^0_{\mathrm{top}}(X)\) such that, for every \(k=0,1,2,3,4\), the degree-\(2k\) component of
+\[
+\exp(b/5)\operatorname{ch}(v)
+\]
+belongs to \(H^{k,k}_{\mathbb Q}(X)\). The exponential is computed using cup products and truncated above degree eight. What is \(I\)?

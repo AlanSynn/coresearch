@@ -1,0 +1,9 @@
+Implemented `solution.py` for both datasets. It computes the original revenue, finds the minimum achievable revenue by matching each exit to the latest available entry card, and returns the difference modulo 1000002013.
+
+For distance x, the fare is f(x) = x(2N + 1 - x)/2. Consider two available cards from a and b and two exits c and d, with a <= b <= c <= d. Using the older card at the earlier exit costs f(c - a) + f(d - b). Switching to the newer card at that exit reduces the total by (b - a)(d - c), which is nonnegative. Thus an optimal assignment can always make the greedy choice at the next exit. The choice is physically achievable because passengers present at the station can exchange their cards before anyone exits.
+
+Entries and exits at the same station can match at zero fare. The implementation cancels them by recording the net passenger change at each station, then scans the occupied stations in order. A stack holds entry stations and multiplicities. Each matching step either removes a stack entry or finishes the current exit group, giving O(M log M) time including sorting and O(M) space. All amounts use exact integer arithmetic.
+
+Verification matched all three sample outputs. An independent subset dynamic program tried every feasible card assignment for all 15,503 traffic multisets with one to five passengers on six stations. A 20-case end-to-end input with 1,000 groups and one billion stations per case also matched independently calculated losses, including values requiring modular reduction.
+
+Conclusion. The implementation covers the full published constraints and passed the sample, exhaustive small instances, and maximum-group tests.

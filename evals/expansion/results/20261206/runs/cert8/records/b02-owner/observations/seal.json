@@ -1,0 +1,52 @@
+{
+  "batch": "b02-owner",
+  "source_ref": "/root/cert8_02_owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T04:46:53.012142+00:00",
+  "finished_at": "2026-12-06T05:03:17.986795+00:00",
+  "deadline_at": "2026-12-06T05:02:53.012142+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 984.974653,
+  "observed_elapsed_seconds": 984.974653,
+  "assignment_sha256": "0c9f29c3176c3eaee6b7ac9ee22bf8f15ba9899869ec509941c195ad2cc5a733",
+  "packet_sha256": "eaceb9a7f827cee2e6dc7d406b8fb4156781d4b64656f7cac33f40d7372f0e87",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "cert-04": {
+      "response_file": "answers/cert-04.txt",
+      "response_sha256": "ea907429f13538b753f0828f911eb3a0e21a6887958a055ee580d396f17b62e4",
+      "artifacts": [],
+      "response_bytes": 1161,
+      "response_mtime_ns": 1796533372537047607,
+      "reason": null
+    },
+    "cert-03": {
+      "response_file": "answers/cert-03.txt",
+      "response_sha256": "37eb9991504ebc3c317a6c473cd79f396af3b54afa648d6796297572259f60c6",
+      "artifacts": [],
+      "response_bytes": 838,
+      "response_mtime_ns": 1796533276941220402,
+      "reason": null
+    },
+    "cert-05": {
+      "response_file": "answers/cert-05.txt",
+      "response_sha256": "c577789766486d84d5c9f8ad7ec8d98b96bf14160479d0aa062804b136b256a0",
+      "artifacts": [],
+      "response_bytes": 1000,
+      "response_mtime_ns": 1796533297001025427,
+      "reason": null
+    },
+    "cert-02": {
+      "response_file": "answers/cert-02.txt",
+      "response_sha256": "649c5cb0989bebfd33bbdd66621254ce9bf49d38fa23fbff71ce6916e045bca9",
+      "artifacts": [],
+      "response_bytes": 963,
+      "response_mtime_ns": 1796533312259322388,
+      "reason": null
+    }
+  }
+}

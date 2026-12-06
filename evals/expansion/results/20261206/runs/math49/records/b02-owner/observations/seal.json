@@ -1,0 +1,52 @@
+{
+  "batch": "b02-owner",
+  "source_ref": "/root/m49_02_owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "interrupted",
+  "started_at": "2026-12-06T04:28:22.198837+00:00",
+  "finished_at": "2026-12-06T04:44:32.925331+00:00",
+  "deadline_at": "2026-12-06T04:44:22.198837+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 970.726494,
+  "observed_elapsed_seconds": 970.726494,
+  "assignment_sha256": "9214e76872b9e887433fdd0e3a62e8d637e37900a833821a741113c413380c0a",
+  "packet_sha256": "bae1b780a3d77ae95400fd0e2aa89496868659c8318cf85b00388b1d4b6a327a",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "test-22": {
+      "response_file": "answers/test-22.txt",
+      "response_sha256": "cad6f06eb31dfd6313eae6070503c7cd5927318a5d21edced607a1a65fc4f930",
+      "artifacts": [],
+      "response_bytes": 5492,
+      "response_mtime_ns": 1796532088282934167,
+      "reason": null
+    },
+    "test-23": {
+      "response_file": "answers/test-23.txt",
+      "response_sha256": "77ac9b63542a18b8450891188f38fae64cd36ffafc752245b598e307fe216999",
+      "artifacts": [],
+      "response_bytes": 2332,
+      "response_mtime_ns": 1796532210190328522,
+      "reason": null
+    },
+    "supp-07": {
+      "response_file": "answers/supp-07.txt",
+      "response_sha256": "dcfc32ab247c06e12139c8745e677f5da8356b1989d2bb73458e779909a57d7e",
+      "artifacts": [],
+      "response_bytes": 2902,
+      "response_mtime_ns": 1796532210190411612,
+      "reason": null
+    },
+    "test-19": {
+      "response_file": "answers/test-19.txt",
+      "response_sha256": "0471c93fbf46267bc1177384954cbb01b212565a4a9a129377f100dedbfe2682",
+      "artifacts": [],
+      "response_bytes": 2652,
+      "response_mtime_ns": 1796532261881521184,
+      "reason": null
+    }
+  }
+}

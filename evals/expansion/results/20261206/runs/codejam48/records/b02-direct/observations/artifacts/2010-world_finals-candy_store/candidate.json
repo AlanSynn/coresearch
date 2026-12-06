@@ -1,0 +1,7 @@
+{
+  "solution.py": {
+    "text": "import sys\n\n\ndef minimum_boxes(customers, limit):\n    target = customers * limit\n    total = 0\n    count = 0\n    while total < target:\n        # All customers could ask for one gram less than the new box.\n        # The earlier boxes must cover those orders on their own.\n        total += total // customers + 1\n        count += 1\n    return count\n\n\ndef main():\n    tokens = iter(map(int, sys.stdin.buffer.read().split()))\n    for case in range(1, next(tokens) + 1):\n        customers, limit = next(tokens), next(tokens)\n        print(f\"Case #{case}: {minimum_boxes(customers, limit)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "sha256": "d4988831efa8dbeb194548e8348f639a63233e9941e6448e0f268aa602f3742a",
+    "mtime_ns": 1796533391276174885
+  }
+}

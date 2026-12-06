@@ -1,0 +1,199 @@
+{
+  "as_of": "2026-12-06T06:02:09.791195+00:00",
+  "cohorts": {
+    "math49": {
+      "label": "Integer agreement",
+      "planned_tasks": 49,
+      "sealed_initial_task_assignments": 28,
+      "host_invocations_started": 8,
+      "host_invocations_sealed": 7,
+      "in_budget_responses": 25,
+      "initial_pairs_sealed": 12,
+      "closed_task_pairs": 12,
+      "closed_blocks": [
+        "b01",
+        "b02",
+        "b03"
+      ]
+    },
+    "cert8": {
+      "label": "Exact certificates",
+      "planned_tasks": 8,
+      "sealed_initial_task_assignments": 16,
+      "host_invocations_started": 4,
+      "host_invocations_sealed": 4,
+      "in_budget_responses": 16,
+      "initial_pairs_sealed": 8,
+      "closed_task_pairs": 8,
+      "closed_blocks": [
+        "b01",
+        "b02"
+      ]
+    },
+    "engineering12": {
+      "label": "Research-harness implementation",
+      "planned_tasks": 12,
+      "sealed_initial_task_assignments": 18,
+      "host_invocations_started": 9,
+      "host_invocations_sealed": 8,
+      "in_budget_responses": 20,
+      "initial_pairs_sealed": 9,
+      "closed_task_pairs": 9,
+      "closed_blocks": [
+        "b01",
+        "b02",
+        "b03"
+      ]
+    },
+    "erdos68": {
+      "label": "Erdos complete targets",
+      "planned_tasks": 68,
+      "sealed_initial_task_assignments": 16,
+      "host_invocations_started": 6,
+      "host_invocations_sealed": 6,
+      "in_budget_responses": 17,
+      "initial_pairs_sealed": 8,
+      "closed_task_pairs": 8,
+      "closed_blocks": [
+        "b01",
+        "b02"
+      ],
+      "registered_deferred_unattempted": 60
+    },
+    "codejam48": {
+      "label": "Official Code Jam acceptance",
+      "planned_tasks": 48,
+      "sealed_initial_task_assignments": 18,
+      "host_invocations_started": 9,
+      "host_invocations_sealed": 9,
+      "in_budget_responses": 21,
+      "initial_pairs_sealed": 9,
+      "closed_task_pairs": 9,
+      "closed_blocks": [
+        "b01",
+        "b02",
+        "b03"
+      ]
+    }
+  },
+  "active": [
+    {
+      "run": "math49",
+      "batch": "b04-owner",
+      "source": "/root/m49_04_owner",
+      "deadline": "2026-12-06T06:10:30.229844+00:00",
+      "response_files": 1
+    },
+    {
+      "run": "engineering12",
+      "batch": "b04-owner",
+      "source": "/root/eng12_04_owner",
+      "deadline": "2026-12-06T06:15:34.532740+00:00",
+      "response_files": 1
+    },
+    {
+      "run": "deep23",
+      "batch": "b01-driver",
+      "source": "/root/deep23_driver",
+      "deadline": "2026-12-06T06:19:37.198866+00:00",
+      "response_files": 0
+    }
+  ],
+  "queued": [],
+  "provider_tokens": null,
+  "transport": "session-hosted, not authenticated native Codex",
+  "diagnostics": [
+    {
+      "run": "deep213",
+      "planned_items": 1,
+      "planned_initial_arms": 2,
+      "direct_only": false,
+      "started_packets": 0,
+      "sealed_packets": 0
+    },
+    {
+      "run": "deep23",
+      "planned_items": 1,
+      "planned_initial_arms": 2,
+      "direct_only": false,
+      "started_packets": 2,
+      "sealed_packets": 1
+    },
+    {
+      "run": "deep68",
+      "planned_items": 1,
+      "planned_initial_arms": 2,
+      "direct_only": false,
+      "started_packets": 0,
+      "sealed_packets": 0
+    },
+    {
+      "run": "rescue-journal",
+      "planned_items": 1,
+      "planned_initial_arms": 1,
+      "direct_only": true,
+      "started_packets": 1,
+      "sealed_packets": 1
+    },
+    {
+      "run": "rescue-math-test10",
+      "planned_items": 1,
+      "planned_initial_arms": 1,
+      "direct_only": true,
+      "started_packets": 0,
+      "sealed_packets": 0
+    },
+    {
+      "run": "rescue-math-test13",
+      "planned_items": 1,
+      "planned_initial_arms": 1,
+      "direct_only": true,
+      "started_packets": 1,
+      "sealed_packets": 1
+    },
+    {
+      "run": "rescue-math-test19",
+      "planned_items": 1,
+      "planned_initial_arms": 1,
+      "direct_only": true,
+      "started_packets": 1,
+      "sealed_packets": 1
+    },
+    {
+      "run": "sol-calibration16",
+      "planned_items": 16,
+      "planned_initial_arms": 16,
+      "direct_only": true,
+      "started_packets": 1,
+      "sealed_packets": 1
+    }
+  ],
+  "prospective_reallocation": {
+    "at": "2026-12-06T05:12:09.320482+00:00",
+    "kind": "prospective_execution_reallocation",
+    "decision_source": "campaign-review.md; explicitly assigned GPT-6.2 Astra max design lead",
+    "reason": "Preserve all registered rows; prioritize117 finite pairs and increase per-problem frontier depth after eight paired scouts yielded zero complete targets. No outcome from an unattempted row is imputed.",
+    "erdos68_plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d",
+    "primary_registered_ids": 185,
+    "primary_registered_arm_outcomes": 370,
+    "finite_primary_target_pairs": 117,
+    "retained_scout_blocks": [
+      "b01",
+      "b02"
+    ],
+    "deferred_scout_blocks_inclusive": [
+      "b03",
+      "b17"
+    ],
+    "deferred_primary_pairs": 60,
+    "deferred_primary_status": "registered_deferred_unattempted",
+    "secondary_deep_ids": [
+      "Erdos23.erdos_23",
+      "Erdos68.erdos_68",
+      "Erdos213.erdos_213"
+    ],
+    "deep_observed_seconds_per_arm_per_item": 3600,
+    "planned_primary_closed_pairs_at_allocation_completion": 125,
+    "cross_protocol_distinct_ids_at_allocation_completion": 127
+  }
+}

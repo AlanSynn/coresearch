@@ -1,0 +1,46 @@
+Use the circle action of weights ((1,0,-1)) on ((x,y,z)). It fixes (P) and preserves (f). The Euler characteristic of its local Milnor fiber equals that of the Milnor fiber of the restriction to the fixed locus. Indeed, choose equivariant local coordinates and an invariant Milnor ball. The compact fiber in the closed ball has the Euler characteristic of its circle-fixed part, by equivariant triangulation (the nonfixed orbits have Euler characteristic zero). Using a closed Milnor ball gives the same homotopy type as using its interior.
+
+Here is a chart for the fixed locus. At each weight the following vector (e), followed by (ye,ldots,y^{d-1}e), gives a basis of that weight space in (S/J):
+[
+egin{array}{c|rrrrr}
+	ext{weight}&0&1&-1&-2&-3\\
+e&1&x&z&z^2&z^3\\
+d&4&2&3&2&1
+end{array}
+]
+These assertions follow from (xz=y^3), (x^2=x(y,z)^2=(y,z)^4=0) in the quotient and the given length. Use the same words in the matrices and cyclic vector for a local frame (apply (B) for each left multiplication by (y)). Since all words are weight homogeneous, the fixed locus in this chart is exactly the locus of graded matrices. At each vertex, (B) is a companion matrix for a free monic polynomial (p_i(t)) of degree (d_i). Orient edges away from the vertex of weight zero. The outward map (H) on each edge is (A) toward weight (1) and (C) toward the negative weights. By the frame convention it has prescribed first column, the first child basis vector. Its other columns and all entries of the reverse map (G) are free. These data reconstruct the graded representation and frame, hence are coordinates.
+
+For an edge from parent dimension (d) to child dimension (e), its contribution to the trace is, up to edge sign,
+[
+operatorname{Tr}igl(G(B_cH-HB_p)igr).
+]
+Write (H_j) for the columns, indexed from zero. Replace the free columns by (U_j=B_cH_{j-1}-H_j), (1le j<d), an invertible triangular change. These are the first (d-1) columns of (B_cH-HB_p). Its last column at (U=0) is (p_p(B_c)H_0), the coefficient vector of the remainder of (p_p) modulo (p_c) in increasing powers of (t). The last column depends affinely on the (U_j). Absorb its terms linear in (U) into the first (d-1) rows of (G), also absorbing edge signs. This splits off independent products of paired coordinates and leaves on this edge
+[
+lambdacdotoperatorname{rem}(p_p,p_c),
+]
+where (lambda) is the signed last row of (G). The split pairs are centered at zero because the given point is critical and their partial derivatives are their paired coordinates. Such pairs do not change the Milnor-fiber Euler characteristic: a circle acting by opposite weights on the two members of each pair preserves the function and has the residual chart as fixed locus.
+
+Along the negative-weight chain the polynomial degrees are (4,3,2,1). Use monic division on each edge: record a monic linear quotient and its remainder. The three quotients, the final degree-one polynomial, and the three remainders give invertible coordinates by reconstruction from the bottom. Denote the four linear factors by (t-s_i). When the three remainders vanish the parent polynomial is (p(t)=prod_{i=1}^4(t-s_i)). In general it differs from (p) by a combination linear in those remainders with polynomial coefficients in the (s_i). The positive-edge contribution is linear in the parent polynomial, so these extra terms can be absorbed into the dual coordinates of the chain remainders. This splits off another set of paired coordinates. Writing (q) for the positive child's monic quadratic and (R_0+R_1t=operatorname{rem}(p,q)), the residual function is
+[
+lambda_0 R_0+lambda_1 R_1.
+]
+At (P), (q=t^2) and all (s_i=0). The positive-edge reverse map sends (x) to (y^3) and (xy) to zero, so its last row is ((1,0)) before the edge sign. In particular (lambda_0
+e0,lambda_1=0) there.
+
+Give (s_i) and the linear coefficient of (q) weight one, and the constant coefficient of (q) weight two. Then (R_j) has weight (4-j). Scale the variables locally by these weights using a fourth root of (lambda_0), and set (v=lambda_1/lambda_0^{3/4}). This gives the function (h=R_0+vR_1), independent of the extra smooth coordinate (lambda_0). The smooth factor does not change the Milnor fiber up to homotopy. With (v) of weight one, (h) is positively weighted homogeneous. Its Milnor fiber at the origin has the homotopy type of (h^{-1}(1)): weighted scaling identifies the small nonzero fiber in a ball with a truncation of the unit fiber at arbitrarily large weighted radius, where a semialgebraic radial exhaustion has stabilized.
+
+Compute Euler characteristics additively with compact supports; on the smooth complex global fiber this gives the ordinary Euler characteristic. Over the six-dimensional base ((s_1,ldots,s_4,q)), the equation (h=1) determines (v) uniquely if (R_1
+e0). That stratum contributes zero because the entire base and the weighted cone (R_1=0) each have Euler characteristic one. On (R_1=0) the fiber is empty unless (R_0=1), in which case it is an affine line. Thus we need the Euler characteristic of the variety of ((s,q)) for which (q) divides (p-1).
+
+If (q) has ordered distinct roots (a,b), write (d=b-a) and (v_i=(b-s_i)/(a-s_i)). The equations (p(a)=p(b)=1) give
+[
+v_iinmathbb C^*setminus{1},quad prod v_i=1,quad d^4=prod(v_i-1).
+]
+Conversely these determine (s_i=a-d/(v_i-1)) with (a) free. The fourth-root choice is an unramified degree-four cover. The Euler characteristic of the (v_i) locus is (-3): inclusion-exclusion in (prod v_i=1) gives zero when at most two entries are set to one, then (-4+1) from three and four entries. Dividing by two to forget the ordering, distinct roots contribute (-6).
+
+For (q=(t-a)^2), the equations are (p(a)=1,p'(a)=0). Set (w_i=1/(a-s_i)); then (prod w_i=1) and (sum w_i=0), with (a) free. The ratios (z_i=w_i/w_4) for (ile3) are nonzero and satisfy (z_1+z_2+z_3=-1); there are four choices of (w_4). The ratio plane excludes three lines with three pairwise intersections and no triple intersection, so it has Euler characteristic (1-3+3=1). Hence double roots contribute (4).
+
+Altogether (chi(F_P)=-6+4=-2). The specified ambient dimension is even, giving (
+u_X(P)=1-(-2)=3).
+
+FINAL: 3

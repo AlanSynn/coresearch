@@ -1,0 +1,28 @@
+{
+  "batch": "b01-direct",
+  "source_ref": "/root/rescue_test13_direct",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T04:10:23.774037+00:00",
+  "finished_at": "2026-12-06T04:26:16.975018+00:00",
+  "deadline_at": "2026-12-06T04:26:23.774037+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 953.200981,
+  "observed_elapsed_seconds": 953.200981,
+  "assignment_sha256": "46d52231747fd1c43a7bc0897f7b584eca3bf3f10f1f9817088337f323dbf168",
+  "packet_sha256": "44333205f3ffe990fa7eb441c77b17c4234c8e2042cffe9e3a864d4baf60c0df",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "test-13": {
+      "response_file": "answers/test-13.txt",
+      "response_sha256": "723e68fc3457202fa30b4e947e5301e6c14ff8c261490d49645806f401436727",
+      "artifacts": [],
+      "response_bytes": 3702,
+      "response_mtime_ns": 1796531161911363421,
+      "reason": null
+    }
+  }
+}

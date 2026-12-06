@@ -1,0 +1,63 @@
+{
+  "batch": "b03-owner",
+  "block": "b03",
+  "role": "owner",
+  "requests": [
+    {
+      "id": "0f696fd1fe544a869fac1ae2219fcca6",
+      "item_id": "test-21",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\((M,J,g)\\) be a compact connected complex manifold of complex dimension \\(n\\geq1\\), equipped with a Hermitian metric, and set \\(\\omega(X,Y)=g(JX,Y)\\). For a connection \\(D\\), use the torsion and curvature conventions\n\\[\nT^D(X,Y)=D_XY-D_YX-[X,Y],\\qquad R^D(X,Y)Z=D_XD_YZ-D_YD_XZ-D_{[X,Y]}Z.\n\\]\nThe Chern connection \\(\\nabla^C\\) is the unique connection preserving \\(g\\) and \\(J\\) whose torsion satisfies \\(T^C(X,\\overline Y)=0\\) for vectors \\(X,Y\\) of type \\((1,0)\\). The Bismut connection \\(\\nabla^b\\) is the unique connection preserving \\(g\\) and \\(J\\) for which \\(g(T^b(X,Y),Z)\\) is alternating in the real tangent vectors \\(X,Y,Z\\).\n\nExtend \\(g\\) complex bilinearly. In any local frame \\(e_1,\\ldots,e_n\\) of the \\(i\\)-eigenbundle \\(T^{1,0}M\\) of \\(J\\) satisfying \\(g(e_i,\\overline e_j)=\\delta_{ij}\\), define\n\\[\nT^C(e_s,e_t)=\\sum_{k=1}^n T^k_{st}e_k,\\qquad B_{i\\bar j}=\\sum_{s,t=1}^n T^j_{st}\\overline{T^i_{st}}.\n\\]\nThe rank of this Hermitian matrix is independent of the chosen unitary frame.\n\nDetermine the least positive integer \\(n\\) for which such a manifold and metric can simultaneously satisfy\n\\[\nd(\\omega^{n-1})=0,\\qquad \\nabla^bT^b=0,\\qquad \\operatorname{rank}B=n\\text{ at every point},\\qquad R^C\\not\\equiv0.\n\\]\nHere \\(\\omega^{n-1}\\) is the wedge product of \\(n-1\\) copies of \\(\\omega\\), with \\(\\omega^0=1\\). Return only the integer.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "3afd8ce1aabc23a316582354891699599617c4ae4df2eba9aa37e2a8df5ac064",
+      "dispatched_at": "2026-12-06T05:05:09.496+00:00",
+      "group": "adaptive"
+    },
+    {
+      "id": "7d06a73153ba429db47cc8ea7c372821",
+      "item_id": "test-10",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(\\mathcal S\\) be the set of matrices \\(H\\in\\{-1,1\\}^{28\\times28}\\) satisfying \\(HH^T=28I_{28}\\) and \\(H=H^T\\), where \\(I_{28}\\) is the identity matrix and \\(T\\) denotes transpose. Declare \\(H,K\\in\\mathcal S\\) equivalent if \\(K=PHQ^T\\) for independently chosen signed permutation matrices \\(P,Q\\). A signed permutation matrix has exactly one nonzero entry in each row and each column, and every nonzero entry is either \\(1\\) or \\(-1\\). What is the exact number of equivalence classes in \\(\\mathcal S\\)?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "23d8f046151fe1d536b5421313c706de43f70f274b9be1729bc5c65d26aa635c",
+      "dispatched_at": "2026-12-06T05:05:09.500+00:00",
+      "group": "adaptive"
+    },
+    {
+      "id": "65c90c684e244a119f843108819922dc",
+      "item_id": "supp-24",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nAll modules below are finitely generated over the indicated ring. For each positive integer \\(d\\), let \\(Q_d=\\mathbb C[[x_1,\\ldots,x_d]]\\) and \\(\\mathfrak m_d=(x_1,\\ldots,x_d)\\). Choose a nonzero element \\(f\\in\\mathfrak m_d^2\\) and a proper ideal \\(I\\subset Q_d\\) containing \\(f\\), with \\(M=Q_d/I\\) finite-dimensional over \\(\\mathbb C\\). Set \\(R=Q_d/(f)\\), and regard \\(M\\) as an \\(R\\)-module.\n\nThe socle of \\(M\\) is the \\(\\mathbb C\\)-vector subspace consisting of elements annihilated by every \\(x_i\\). Say that \\(M\\) is Serre-liftable to \\(Q_d\\) if there exists a \\(Q_d\\)-module \\(N\\) such that \\(N/fN\\cong M\\) as \\(R\\)-modules and \\(\\dim_{Q_d}N=1\\), where \\(\\dim_{Q_d}N\\) means the Krull dimension of \\(Q_d/\\operatorname{Ann}_{Q_d}(N)\\). Say that \\(M\\) is weakly liftable to \\(Q_d\\) if there exists a \\(Q_d\\)-module \\(L\\) on which multiplication by \\(f\\) is injective and such that \\(M\\) is an \\(R\\)-module direct summand of \\(L/fL\\).\n\nDetermine the smallest \\(d\\) for which such \\(f\\) and \\(I\\) exist with all three properties: the socle of \\(M\\) has dimension one over \\(\\mathbb C\\); \\(M\\) admits a finite resolution by finite-rank free \\(R\\)-modules; and \\(M\\) is Serre-liftable but not weakly liftable to \\(Q_d\\).\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "93368f6bdda8d7b2a112a5ac58ea7a6fe15c566a6f9d02944ec99aa2d7efebfb",
+      "dispatched_at": "2026-12-06T05:05:09.502+00:00",
+      "group": "adaptive"
+    },
+    {
+      "id": "98ee3de926c04d89afccd4c7d8cd1692",
+      "item_id": "test-11",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(a=(a_1,\\ldots,a_r)\\), where \\(r\\ge1\\) and \\(a_1\\ge\\cdots\\ge a_r\\ge1\\) are integers. Form the finite graph \\(F(a)\\) as the disjoint union of \\(r\\) stars: the \\(i\\)-th star has one centre, \\(a_i\\) leaves, and precisely the edges joining that centre to its leaves.\n\nAn unknown edge \\(e\\) of \\(F(a)\\) must be identified, with every edge initially possible. A test chooses any subset \\(T\\) of the vertices and returns the number \\(|e\\cap T|\\in\\{0,1,2\\}\\) of endpoints of \\(e\\) in \\(T\\). Later tests may depend on all earlier outcomes. Let \\(M(F(a))\\) be the minimum, over strategies guaranteed to identify every possible unknown edge, of the maximum number of tests used. A graph with at most one edge requires zero tests.\n\nFor each integer \\(k\\ge0\\), define\n\\[\nV_k(j)=\\sum_{i=j}^{k}\\binom{k}{i}\\qquad(0\\le j\\le k).\n\\]\nLet \\(N(k)\\) be the nonincreasing list consisting of one entry \\(2^k\\) and, for each \\(j=1,\\ldots,k\\), exactly \\(2^{j-1}\\) entries equal to \\(V_k(j)\\). Thus \\(N(0)=(1)\\). For two finite nonincreasing lists \\(a,b\\), append zeros indefinitely and write \\(a\\preceq_w b\\) when\n\\[\n\\sum_{i=1}^{t}a_i\\le\\sum_{i=1}^{t}b_i\n\\qquad\\text{for every integer }t\\ge1.\n\\]\nWhat is the smallest nonnegative integer \\(k\\) for which there exists such a list \\(a\\) satisfying \\(a\\preceq_w N(k)\\) but \\(M(F(a))>k\\)? Return \\(+\\infty\\) if no such integer exists.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "dac44aef52b76bd2ba39f1d85a5f21339ddddc881ccde58bfb4191a99983446a",
+      "dispatched_at": "2026-12-06T05:05:09.508+00:00",
+      "group": "adaptive"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/math49/packets/874bb687741262ed9ae3/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/math49/packets/874bb687741262ed9ae3/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "44e0c6b38c4da72870cf084528ceff40e4866f3eab0f1122f7357f45cb547edb",
+  "packet_sha256": "b98af6b40b7e35a23d942c5c571b124c052f39b12d175bda94435f742e236a7c",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/math49/packets/874bb687741262ed9ae3/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/math49/packets/874bb687741262ed9ae3/answers",
+  "shared_seconds_available": 960.0
+}

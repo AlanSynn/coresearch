@@ -1,0 +1,16 @@
+{
+  "workflow_run_id": 46505288169,
+  "job_id": 142153788472,
+  "artifact_id": 15420708237,
+  "commit": "8b4f5fa170cf1fd95ba062b86ef144d8a4725e60",
+  "workflow_url": "https://github.com/AlanSynn/coresearch/actions/runs/46505288169",
+  "artifact_sha256": "7f90fbafaacca5f820001b88f9a320e3250ab2984ef26ad9dc7d65676b6ca504",
+  "outcome": "five_controls_passed",
+  "benchmark_attempts": 0,
+  "dataset": "erdos_autoformalized",
+  "cohort_profile_statements": 18,
+  "notes": [
+    "All five synthetic control outcomes matched expectations in real fresh Docker containers.",
+    "This calibrates the pinned profile; it is not an Erdos conjecture solution or a model benchmark score."
+  ]
+}

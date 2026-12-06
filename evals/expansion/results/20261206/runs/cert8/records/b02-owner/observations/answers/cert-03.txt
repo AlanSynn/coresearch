@@ -1,0 +1,12 @@
+Let g = 1 + x + x^5 + x^6 + x^7 + x^9 + x^11. The twelve rows use the first 23 coordinates for the coefficients of x^i g for i = 0,...,11, followed by an even parity bit. Their distinct lowest occupied bits prove linear independence. The following exact enumeration verifies the weights and dot products, with R equal to the final list.
+
+    words = [0]
+    for r in R:
+        words += [w ^ r for w in words]
+    from collections import Counter
+    assert Counter(w.bit_count() for w in words) == {0:1, 8:759, 12:2576, 16:759, 24:1}
+    assert all((r & s).bit_count() % 2 == 0 for r in R for s in R)
+
+Consequently the span lies in its orthogonal complement and both have dimension 12. The minimum nonzero weight is 8.
+
+FINAL: [8391395, 8394182, 8399756, 8410904, 8433200, 8477792, 8566976, 8745344, 9102080, 9815552, 11242496, 14096384]

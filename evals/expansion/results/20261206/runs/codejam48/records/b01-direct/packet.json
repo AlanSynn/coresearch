@@ -1,0 +1,51 @@
+{
+  "batch": "b01-direct",
+  "block": "b01",
+  "role": "direct",
+  "requests": [
+    {
+      "id": "d99c9cf6d50f44f4a41c6be3999ba7d1",
+      "item_id": "2015-world_finals-taking_over_the_world",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/d11275e0c5d9734572f9. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+      "prompt_sha256": "4e4fdd89b8d83bc454f535ef03d1c05527290a0b72dfd1892e879a1befba8981",
+      "dispatched_at": "2026-12-06T04:04:50.979+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "e67852b070894de49cde08ccb18c4485",
+      "item_id": "2016-round_3-teaching_assistant",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/eb7877a7dd3034267e9a. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+      "prompt_sha256": "5ec7f5455484e03e95193d9d5a2d75bedaad97f59bcb2c0454fea9d33bb671d3",
+      "dispatched_at": "2026-12-06T04:04:50.982+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "74f287438f6f40f095993d67c3bf04ea",
+      "item_id": "2013-round_2-ticket_swapping",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/80653df759bc5eb8479d. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+      "prompt_sha256": "534a7e074624fcdab0ab30795766cc0ec4aced6320a30b8af6ab539623eba7e2",
+      "dispatched_at": "2026-12-06T04:04:50.984+00:00",
+      "group": "direct"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/codejam48/packets/dd21740777f4b9129c1b/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/codejam48/packets/dd21740777f4b9129c1b/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "ca6eac757b53ab49a2f5b54a0b36e585af2faf778ed1fec58aebdad83808223c",
+  "packet_sha256": "2ecf4ce95b7535977b47a7c6431b6d11244b41dc47d5d00ef3e999451eeb8653",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/codejam48/packets/dd21740777f4b9129c1b/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/codejam48/packets/dd21740777f4b9129c1b/answers",
+  "shared_seconds_available": 960.0
+}

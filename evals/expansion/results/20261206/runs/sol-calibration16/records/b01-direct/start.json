@@ -1,0 +1,10 @@
+{
+  "source_ref": "/root/sol_cal_01_direct",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+  "launch_message_sha256": "4b1ebf8cba03cd18008413090adc1d52a9e7096f723f4c39c35770b86eba7cac",
+  "at": "2026-12-06T05:12:25.529242+00:00",
+  "deadline_at": "2026-12-06T05:28:25.529242+00:00",
+  "basis": "operator pre-dispatch clock marker"
+}

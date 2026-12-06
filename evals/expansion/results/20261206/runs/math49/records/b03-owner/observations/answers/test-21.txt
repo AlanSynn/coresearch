@@ -1,0 +1,29 @@
+Write \(D=\nabla^b\), \(T=T^b\), and \(t=T|_{\Lambda^2 V}\), where \(V=T^{1,0}_pM\). Integrability gives \(t(\Lambda^2 V)\subset V\). If \(A=D-\nabla^C\), the mixed Chern torsion vanishes, so \(A_X\bar Z=T(X,\bar Z)^{0,1}\). Metricity and alternation give \(g(A_XY,\bar Z)=g(T(X,Y),\bar Z)\). Consequently \(A_X|_V=t(X,\cdot)\), \(A_{\bar X}|_V=-t(X,\cdot)^*\), and \(T^C(X,Y)=-t(X,Y)\).
+
+For parallel skew torsion the first Bianchi identity reads
+\[
+\mathop{\rm cyc}_{XYZ}g(R^D(X,Y)Z,W)=\sigma(X,Y,Z,W),\qquad \sigma=\mathop{\rm cyc}_{XYZ} g(T(X,Y),T(Z,W)).
+\]
+The right side is a 4-form. Subtracting \(\sigma/3\) from the curvature tensor gives the ordinary algebraic Bianchi identity and hence pair interchange symmetry. Thus \(R^D\) itself has pair symmetry and, by Hermitianity, type \((1,1)\) in both pairs. Evaluating the identity on three holomorphic vectors and one antiholomorphic vector gives precisely Jacobi for \(t\). Full rank of \(B\) says the resulting complex Lie algebra is perfect. In dimensions at most four the only nonzero perfect complex Lie algebra is \(\mathfrak{sl}_2\): by Levi decomposition the semisimple part must be \(\mathfrak{sl}_2\), and a one-dimensional radical would be abelian with trivial action.
+
+In dimension three write \(t(e_2,e_3)=a_1e_1\) and cyclic permutations, with \(a_i>0\), in a unitary frame. Indeed the matrix of the bracket with input basis \((e_2\wedge e_3,e_3\wedge e_1,e_1\wedge e_2)\) is symmetric by unimodularity, and unitary congruence diagonalizes it by Takagi factorization (a common phase is absorbed into the frame). The unitary stabilizer of the bracket has determinant one by taking determinants of its action on \(\Lambda^2 V\to V\). It therefore preserves the diagonal matrix by unitary congruence. Its Lie algebra acts by real skew matrices inside the equal-singular-value blocks and kills each singleton block. Curvature takes values in this Lie algebra since \(Dt=0\).
+
+For distinct \(i,j,k\) one computes
+\[
+\sigma(e_i,\bar e_i,e_j,\bar e_j)=a_i^2+a_j^2-a_k^2.
+\]
+Indeed \(T(e_i,\bar e_i)=0\), while \(T(e_i,\bar e_j)\) has squared norm \(a_i^2+a_j^2\) by alternation. If all three values differ, curvature vanishes, contradicting this formula with \(a_k\) smallest. If just two values agree, take \(i\) the singleton and \(j,k\) the equal pair. All curvature terms involving \(e_i\) vanish by pair symmetry, whereas the formula gives \(a_i^2>0\). Thus all three agree. Now each \(\operatorname{ad}_{e_i}\) is a real skew matrix, so both it and its adjoint are derivations. The connection difference above shows \(\nabla^C t=0\). Chern curvature preserves the nondegenerate Killing form \(q\) of \(t\). The Chern Bianchi identity on \((X,\bar Y,Z)\) gives \(R^C(X,\bar Y)Z=R^C(Z,\bar Y)X\), since the torsion is parallel, has zero mixed term, and curvature has type \((1,1)\). With \(\bar Y\) fixed, \(q(R^C(X,\bar Y)Z,W)\) is symmetric in \(X,Z\) and skew in \(Z,W\). These symmetries force it to vanish, ruling out dimension three.
+
+Here is a dimension-five construction. Take \(G=SU(3)\times SL_2(\mathbb C)\) and let \(H\) be the compact image of \((A,z)\mapsto (\operatorname{diag}(zA,z^{-2}),A)\) for \(A\in SU(2),\ z\in U(1)\). The complexified Lie algebra of \(G\) is \(\mathfrak{sl}_3\oplus\mathfrak{sl}_2\oplus\mathfrak{sl}_2\), with compact conjugation on the first summand and compact conjugation interchanging the last two. Use the real invariant bilinear form whose complexification is
+\[
+Q((X,Y,Z),(X',Y',Z'))=-\operatorname{tr}(XX')+\operatorname{tr}(YY')+\operatorname{tr}(ZZ').
+\]
+Let \(\iota\) denote the upper left block embedding, \(U=\langle E_{13},E_{23}\rangle\), and \(\mathfrak m=\mathfrak h^\perp\). Its complexification splits as \(V\oplus\bar V\) with
+\[
+ V=\{(\iota(S)+u,S,0):S\in\mathfrak{sl}_2,\ u\in U\}.
+\]
+Indeed these complementary five-dimensional summands are orthogonal to \(\mathfrak h\) and individually isotropic. The Hermitian form \(Q(v,\bar v)\) is positive: it equals \(\operatorname{tr}(SS^*)+\operatorname{tr}(uu^*)\). This specifies an invariant Hermitian structure on \(G/H\). The subspace \(V\) is \(H\)-invariant and closed under bracket, giving integrability. The canonical reductive connection preserves this structure; its torsion is \(-[\ ,\ ]_{\mathfrak m}\), alternating by invariance of \(Q\), and parallel because it is an invariant tensor for the canonical connection. Thus it is the Bismut connection. The bracket on \(V\) is \(\mathfrak{sl}_2\ltimes\mathbb C^2\) with standard action, up to overall sign for \(t\). It is perfect and unimodular, giving full rank and balance. Here we use the Hermitian identity that balance is equivalent to \(\sum_j(T^C)^j_{ij}=0\) for each \(i\), obtained by wedging \(\partial\omega\) with \(\omega^{n-2}\).
+
+Quotient by a torsion-free uniform lattice in the second factor (such lattices in \(SL_2(\mathbb C)\) exist, for example from closed orientable hyperbolic three-manifolds with a spin lift). This is compact and smooth since \(H\) is compact, and all structures descend. If the Chern connection were flat, it would have local holomorphic unitary parallel frames. In them Chern torsion has holomorphic coefficients given by frame brackets and constant norm by \(Dt=0\). Hence it would be Chern-parallel. The connection difference would then make every \(\operatorname{ad}_u^*\) a derivation. For nonzero \(u\in\mathbb C^2\), \(\operatorname{ad}_u\) maps the orthogonal \(\mathfrak{sl}_2\) factor nontrivially into \(\mathbb C^2\) and kills \(\mathbb C^2\). Its adjoint fails to preserve the radical \(\mathbb C^2\), which every derivation preserves. This proves the required nonflatness.
+
+FINAL: 5

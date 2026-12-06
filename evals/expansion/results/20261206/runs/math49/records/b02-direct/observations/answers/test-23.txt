@@ -1,0 +1,43 @@
+I obtain two candidate nonregular classes. I reduced completeness to an explicit real polynomial calculation below. My root enumeration was numerical, so global exclusion of additional real roots is the outstanding verification.
+
+Normalize the putative regular inner tetrahedron to have vertices $P_j=e_j-\mathbf1/4$ in the three-space $\mathbf1^\perp\subset\mathbb R^4$. Denote by $d_i$ signed distance to the outer face opposite vertex $i$, positive in the interior. Write $t_i=d_i(P_i)$ and $c_{ij}=2\cos(\theta_{ij}/3)$, where here $ij$ indexes the two incident *faces*. In a section perpendicular to their common edge, distances from a trisector point to those faces are in the ratio $\sin(\theta/3):\sin(2\theta/3)=1:c_{ij}$. Thus $d_i(P_j)=c_{ij}t_j$ for $i\ne j$. Each $t_j$ is positive: the four face distances at the intersection are positive multiples of a common value, and their face-area-weighted sum is the positive constant three times the outer volume.
+
+Let $C=(c_{ij})$ have diagonal 1, $J=I-\mathbf1\mathbf1^T/4$, and $N=C\operatorname{diag}(t)J$. The rows of $N$ are the gradients of the four distances, since centering a row of values on the $P_j$ gives the gradient of its affine interpolation. Consequently the exact equations are
+\[
+ (NN^T)_{ii}=1,\qquad (NN^T)_{ij}=(3c_{ij}-c_{ij}^3)/2,\qquad 1<c_{ij}<2.
+\]
+The second equation comes from the negative cosine of the interior dihedral angle. For a converse, require all four signed maximal minors of the first three columns of $N$ to have the same strict sign. This says the four normals have rank three and a strictly positive dependence. Their four inward halfspaces then form a bounded tetrahedron, with interior containing each $P_j$ because all its face distances are positive. The distance ratios and triple-angle formula prove that its Morley vertices are exactly the $P_j$. Thus every feasible solution gives an outer tetrahedron uniquely in the given normalization. Relabeling permutes $t$ and simultaneously permutes the rows and columns of $C$.
+
+Every nontrivial permutation group arising here contains a transposition or a double transposition. A four-cycle has such a square. A three-cycle forces three equal edges on its three-element orbit and three equal edges to the remaining vertex, so interchanging two of the first three vertices is also an isometry. It therefore suffices to impose the permutation $(12)$ or $(12)(34)$ on $C,t$.
+
+In my numerical search the two nonregular representatives both had diagonal $t$-data $(t,t,u,u)$ and $c_{13}=c_{14}=c_{23}=c_{24}=b$. The approximate tuples $(t,u,c_{12},b,c_{34})$ were
+\[
+(1.350690,1.395077,1.648727,1.844868,1.892477),\quad
+(1.356342,1.356342,1.679330,1.898979,1.679330).
+\]
+The multisets of dihedral angles distinguish them. For the single transposition there were four feasible labeled roots in the search, including the regular one. For the double transposition there were six, again including the regular one. The following exact Wolfram Language specification independently tests the root counts and identifications. I have not executed the real quantifier elimination.
+
+```wl
+Clear[t,u,v,a,b,c,d];
+solve[double_]:=Module[{tt,cc,vars,n,g,h,m,eq,ineq,ans,per,canon},
+ tt=If[double,{t,t,u,u},{t,t,u,v}];
+ cc=If[double,{{1,a,b,c},{a,1,c,b},{b,c,1,d},{c,b,d,1}},
+               {{1,a,b,c},{a,1,b,c},{b,b,1,d},{c,c,d,1}}];
+ vars=DeleteDuplicates@Join[tt,{a,b,c,d}];
+ n=cc.DiagonalMatrix[tt].(IdentityMatrix[4]-ConstantArray[1/4,{4,4}]);
+ g=n.Transpose[n]; h=Map[(3#-#^3)/2&,cc,{2}];
+ m=Table[(-1)^i Det[Delete[n[[All,1;;3]],i]],{i,4}];
+ eq=DeleteCases[DeleteDuplicates[Flatten[Expand[g-h]]],0];
+ ineq=And@@Join[Thread[tt>0],Thread[{a,b,c,d}>1],Thread[{a,b,c,d}<2],
+                Thread[First[m] Rest[m]>0]];
+ ans=Solve[Reduce[ineq && And@@Thread[eq==0],vars,Reals],vars,Reals];
+ per=Permutations[Range[4]];
+ canon[rr_]:=First@Sort[Table[RootReduce[Join[tt[[p]],Flatten[cc[[p,p]]]]/.rr],{p,per}]];
+ {Length[ans],canon/@ans}];
+x=solve[False];y=solve[True];
+{x[[1]],y[[1]],Length[DeleteDuplicates[Join[x[[2]],y[[2]]]]]-1}
+```
+
+The last subtraction removes the regular outer tetrahedron. The numerical prediction for these three integers is $(4,6,2)$.
+
+FINAL: 2

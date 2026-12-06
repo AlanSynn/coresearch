@@ -1,0 +1,9 @@
+Use F(t) = (t+1)(t+1/2)^2 t^2 (t-1/2). It is monic of degree six. On [-1,1/2] the factor t-1/2 is nonpositive, and every other factor is nonnegative.
+
+Substituting the given recurrence yields the polynomial identity
+640 F = 6 P_0 + 48 P_1 + 150 P_2 + 312 P_3 + 399 P_4 + 360 P_5 + 165 P_6.
+This can be checked by expansion: both sides equal 640t^6 + 960t^5 + 160t^4 - 240t^3 - 80t^2. In particular f_0 = 6/640, all coefficients are positive, and F(1) = 9/4.
+
+For any N vectors from the set, sum F over all N^2 ordered pairs. The P_0 term contributes f_0 N^2. Each other Gegenbauer term contributes a nonnegative quantity by applying its positive semidefinite matrix to the vector of all ones. On the other hand, the diagonal contributes N F(1), and each off-diagonal summand is nonpositive. Thus f_0 N^2 <= N F(1), which for N > 0 gives N <= (9/4)/(6/640) = 240.
+
+FINAL: [[-1,1],[-1,2],[-1,2],[0,1],[0,1],[1,2]]

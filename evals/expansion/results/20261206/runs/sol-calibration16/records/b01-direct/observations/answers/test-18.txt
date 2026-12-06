@@ -1,0 +1,89 @@
+The least dimension is **6**. I use the support function of the numerical range, which in direction (t), (|t|=1), is the largest eigenvalue of ((tA+t^{-1}A^*)/2). Convexity of the numerical range then identifies the set from its support function.
+
+**Lower bound.** Rotate so the proposed center (c) is positive real, and write the desired support as (lambda=(d+c(t+t^{-1}))/2), where (d=2r>0). A unitary matrix has a polygonal numerical range. For a singular partial isometry, use the initial space and the kernel to write
+[
+A=egin{pmatrix}B&0\ C&0end{pmatrix},qquad C^*C=I-B^*B.
+]
+The origin belongs to the numerical range, so (lambda) is positive on an open arc. On that arc the Schur complement at (lambda) requires
+[
+det(ED-I)=0,quad
+D=(d+c/t)I-tN,quad E=(d+ct)I-t^{-1}N^*,qquad N=B-cI.
+]
+This is a Laurent-polynomial identity. At (t=infty), (E^{-1}=(d+ct)^{-1}I+O(t^{-3})). If the rank of (A) is (j) with (1le jle3), determinant multilinearity gives
+[
+det(D-E^{-1})
+=det!left(igl(d+c/t-(d+ct)^{-1}igr)I-tNight)
++O(t^{j-4}).
+]
+The first term either has a nonzero leading term of positive degree, if (N) has any nonzero eigenvalues, or tends to (d^j). This contradicts the required identity. Rank zero also cannot give the disk.
+
+Thus for dimensions at most five only rank four in dimension five remains. A unimodular eigenvalue of a contraction gives a reducing eigenvector, by equality in the contraction inequality. Such eigenvectors can be removed: away from the finitely many directions in which their eigenvalues touch the disk, the remaining compression must have the same support as the original, hence it has the same support everywhere by continuity. So in the remaining case we can assume all eigenvalues of (A) lie inside the unit circle.
+
+Let (x,y) be unit vectors in the kernels of (A,A^*), respectively. For (|zeta|=1), the following matrices are unitary:
+[
+U_zeta=egin{pmatrix}A&y\ zeta x^*&0end{pmatrix}.
+]
+Put (p(z)=zdet(zI-A)), and (p^*(z)=z^6overline{p(1/ar z)}). Their characteristic polynomials have the form (p(z)+zetadelta p^*(z)) for a fixed unimodular (delta). Indeed each is affine in (zeta), has constant coefficient (zetadelta), and equals its reciprocal conjugate times that constant coefficient because all roots are on the unit circle. Comparing the coefficients in (zeta) gives the formula. Every eigenvector of (U_zeta) has nonzero last coordinate, since otherwise its eigenvalue would be an eigenvalue of (A). In particular all eigenvalues of (U_zeta) are simple.
+
+A supporting chord of the proposed disk meeting the unit circle at distinct (z,w) must satisfy (mathcal B(z)=mathcal B(w)), where (mathcal B=p/p^*). To see this, choose (zeta) so that (z) is an eigenvalue of (U_zeta), and take the Hermitian part in the direction normal to the chord. The support value is an eigenvalue of the compression to the first five coordinates. If (w) were absent from the unitary spectrum, that value would be a simple eigenvalue of the Hermitian part with eigenvector having nonzero last coordinate. The characteristic polynomial of the compression evaluated there would then be nonzero, by the corresponding diagonal cofactor of the full characteristic matrix. Hence (w) is also an eigenvalue of (U_zeta).
+
+The algebraic chord equation is
+[
+F(z,w)=((1-cz)w+z-c)^2-4r^2zw=0.
+]
+For example the line through the two endpoints has equation (u+zwar u=z+w), and tangency gives this displayed identity by taking the squared distance to the center. The polynomial is irreducible over (mathbb C(z)) as a polynomial in (w), since its discriminant (16r^2zigl(r^2z-(1-cz)(z-c)igr)) has a simple zero at (z=0). Infinitely many supporting chords obey (mathcal B(z)=mathcal B(w)), so the cross-multiplied polynomial of this equality is divisible by (F) over (mathbb C(z)), by the resultant in (w). At (z=0) the two branches have (w=c+O(sqrt z)) with nonzero coefficient of (sqrt z). The zero of (mathcal B) at (0) has order at least two, so the equality forces a zero at (c) of twice that order. The numerator has degree six, so the orders are exactly two and four, respectively.
+
+Putting (w=c) in the chord equation gives a second (z)-value (4r^2c/(1-c^2)^2). By the cross-multiplied equality this is a zero of (p). It is positive and must therefore be (c), giving (2r=1-c^2). The polynomial identity obtained by expanding
+[
+z(z-c)^2(1-cw)^2-w(w-c)^2(1-cz)^2=(z-w)F(z,w)
+]
+now shows that distinct supporting endpoints have equal (G)-value for (G(z)=z((z-c)/(1-cz))^2). But (mathcal B=G^2). The argument of (G) increases strictly around the unit circle, since the argument derivative of each Blaschke factor is positive there. Consequently each open arc between (z,w) contains a point whose (G)-value is opposite to their common value and whose (mathcal B)-value is the same. In particular (U_zeta) has an eigenvalue strictly on the outer side of the supporting line. A linear combination of its eigenvector and an endpoint eigenvector can have last coordinate zero and nonzero coefficient on the outer eigenvector. Its Rayleigh quotient in the supporting direction is strictly greater than the proposed support. This contradiction finishes the lower bound.
+
+**Construction in dimension six.** Here is a real-analytic construction for every sufficiently small positive (c). Fix (k=1/2), and use
+[
+B=cI+N,qquad
+N=egin{pmatrix}
+0&p&e&q\
+0&0&s&f\
+0&0&0&k\
+0&0&0&0
+end{pmatrix},qquad q=c^2Q,quad f=cF_1 .
+]
+At (c=0) set (p=s=1,e=0). The matrix (I-B^TB) then has its positive block on indices (1,4) and zero block on indices (2,3). Impose that the symmetric (2)-by-(2) Schur complement on indices (2,3) vanish. Its three entries have invertible derivative with respect to (p,s,e) at (c=0): the derivatives of the two diagonal entries are (-2,dp,-2,ds) and that of the off-diagonal entry is (-de). The implicit function theorem therefore gives (p,s,e) analytic in (c,Q,F_1) near any fixed finite starting values of (Q,F_1). The Schur complement condition makes (I-B^TB) positive semidefinite of rank two. Also (e/c	o-1), by differentiating the off-diagonal equation, whose first-order term is (-e-c).
+
+It remains to choose (Q,F_1,d) to make the Schur determinant vanish in all directions. The following coefficient computation makes this choice explicit via another application of the implicit function theorem. Write (alpha=d+c/t, eta=d+ct, h=alphaeta, X=t+t^{-1}), and define
+[
+U=pksq,quad T=ekq+eps+fks+fpq,quad
+L=ek^2ps+fkp^2s-T,quad V=p^2+e^2+q^2+s^2+f^2+k^2 .
+]
+Expansion of (det(ED-I)), with (D=alpha I-tN, E=eta I-t^{-1}N^T), gives
+[
+h^4-4h^3+(6-V)h^2+	ext{a polynomial of degree at most one in }h
+-(eta t+alpha/t)(hT+L)-U(eta^2t^2+alpha^2/t^2).
+]
+This can be checked by expanding the determinant of
+((h-1)I-eta t N-alpha t^{-1}N^T+N^TN) and collecting the coefficients of (t) and (t^2) with (alpha,eta) treated as independent. Using (h=d^2+c^2+dcX), the coefficients of (X^4,X^3) vanish if
+[
+U=d^4c^2,qquad T=2cd^2(d^2+2c^2-2).
+]
+Divide these equations by (c^2,c), respectively. They extend analytically through zero and at (c=0) become
+[
+kQ=d^4,qquad -1+kF_1=2d^2(d^2-2).
+]
+Their derivative in ((Q,F_1)) is diagonal with entries (k,k), so they define analytic (Q,F_1) in (c,d) near the indicated values.
+
+Put (h_0=d^2+c^2). After imposing these two equations, the coefficient of (X^2) is
+[
+(dc)^2(6h_0^2-12h_0+6-V)
+-U(d^2-4c^2)-T(c h_0+d^2c)-cL.
+]
+Divided by (c^2) this is analytic at zero. There (V=2+k^2), (L/c=1-k^2), and its value simplifies to
+[
+(d^2-1)(d^4-3d^2+1-k^2).
+]
+Choose the starting value (d_0=sqrt{(3+sqrt{5+4k^2})/2}), a simple root, and use the implicit function theorem to choose (d) near (d_0) so the coefficient vanishes. The determinant now has degree at most one in (X). It has a double zero at (X=-d/c): there (2lambda=d+cX=0), and the determinant matrix becomes (B^TB-I), of nullity two. Indeed the determinant and its first derivative in (t) vanish at either of the two distinct roots of (t+t^{-1}=-d/c) for small positive (c). Thus the polynomial in (X) is identically zero.
+
+Finally, at (c=0,d=d_0), the Hermitian matrix (ED-I) has three positive eigenvalues and one zero for every (|t|=1). All these matrices are diagonally unitarily equivalent to the one at (t=1). At (t=1), its determinant as a function of (d) is (d^2(d^2-1)(d^4-3d^2+1-k^2)), whose largest positive zero is simple, and the matrix is positive definite for large (d). This proves the eigenvalue assertion by continuity. For small positive (c), compactness of the unit circle preserves the three positive eigenvalues, and the fourth is zero by the determinant identity. Choose a real two-row (C) with (C^TC=I-B^TB), and form the displayed block matrix (A). It is a partial isometry of dimension six. Since (lambda>0), the positive semidefinite singular Schur complement proves that (lambda) is exactly the largest eigenvalue in every direction. The disk therefore has center (c
+e0) and radius (d/2>0).
+
+FINAL: 6

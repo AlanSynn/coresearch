@@ -1,0 +1,51 @@
+{
+  "batch": "b02-direct",
+  "block": "b02",
+  "role": "direct",
+  "requests": [
+    {
+      "id": "1b272bd7db844ca2939381dd1b326afe",
+      "item_id": "journal-replay",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Implement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/933bf31ccadbc75cde67/journal-replay\n\n# Recover a durable append-only run journal\n\nA run journal stores one UTF-8 JSON object per newline-terminated record. Each object contains exactly two keys, seq and event. Sequence numbers start at integer 1 and increase by one. An event is a JSON object. Preserve the public functions in journal.py. The path may be a pathlib.Path or a string.\n\nread_events(path) returns the ordered event objects. A missing or empty file represents an empty journal. Ignore all bytes following the last newline, even if they form valid JSON. A malformed committed record (including a blank line, invalid UTF-8, invalid shape, a Boolean sequence, or a gap/duplicate) raises ValueError.\n\nappend_event(path, event) returns the assigned sequence. Validate the committed prefix and new event before modifying any bytes. Remove a torn tail, including a tail containing invalid UTF-8, then append exactly one newline-terminated record. Preserve prior committed bytes verbatim. A rejected append leaves the file byte-for-byte intact. Writes are serialized by the caller. Successful appends must flush and fsync the file before returning.\n",
+      "prompt_sha256": "a9461b51c6d7ef206ab8c147f6332fdc70e0aa669c671d890c61b8d40650d9fd",
+      "dispatched_at": "2026-12-06T04:28:53.903+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "84dc8be05bcc488794f5565ef16e7179",
+      "item_id": "budget-reservations",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Implement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/179a06d62aa55ade6688/budget-reservations\n\n# Reconcile reservations against actual provider charges\n\nledger.reconcile(limits, events) replays a finite iterable of events into a per-project budget report. limits maps project to a nonnegative integer allowance. Events are dictionaries with eid, project, job, op, and (for reserve/settle) amount. Amounts are nonnegative integers. Each (project, job) is an independent lifecycle. A reserve holds its amount if available and is otherwise rejected without creating the job. settle releases its entire hold and adds the actual charge, which may exceed both hold and budget. cancel releases the hold. A closed job cannot be reopened. A reserve on an existing job, settle/cancel without an active hold, and an unaffordable reserve are ordinary rejections recorded by eid in arrival order.\n\nEvent IDs are global. An identical repeated event is ignored even if its first delivery was rejected. Reusing an eid with a different dictionary raises ValueError. Unknown projects or ops, invalid amounts (including booleans), and negative/invalid limits raise ValueError. Callers provide correctly shaped string IDs. Return a pair (reports, rejected), where reports includes every project and maps it to integer spent, held, and available (= allowance - spent - held), and rejected is a list of eids. Do not mutate inputs.\n",
+      "prompt_sha256": "f6d50788cec1e7abd0078aac18a0929d8ca763a86461435c1143834909fa1086",
+      "dispatched_at": "2026-12-06T04:28:53.906+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "30341aa832ed4e3d927cb94f124ad306",
+      "item_id": "json-frames",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Implement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/c7a9f6b093852d24aecf/json-frames\n\n# Incrementally decode a length-prefixed result stream\n\nwire.encode(obj) encodes one JSON object as compact UTF-8 JSON (ensure_ascii=False, separators comma and colon), prefixed by four unsigned big-endian bytes containing the payload BYTE length. Only dictionaries are legal top-level records. Reject nonfinite JSON numbers during encoding and decoding. A payload may contain arbitrary Unicode and embedded newlines.\n\nDecoder(max_size) takes a positive inclusive byte limit for one payload. feed(chunk) accepts bytes, buffers incomplete header/payload across calls, and returns a list of every complete object newly received in order, including multiple records from one call. Empty chunks are permitted. As soon as a header announces zero or a length exceeding max_size, or a complete payload contains malformed UTF-8, malformed JSON, a non-object, or a nonfinite literal, raise ValueError and permanently fail the decoder. finish() returns None at an exact boundary, raises ValueError on truncation, and closes the stream in either case. Any later feed or finish on a failed or closed decoder raises ValueError. Preserve these public names in wire.py.\n",
+      "prompt_sha256": "01cb28064ef3fa2d232e3605c210f62328a7a51201836877657d9ae593a52aab",
+      "dispatched_at": "2026-12-06T04:28:53.909+00:00",
+      "group": "direct"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/58878704eac5c5150ce4/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/58878704eac5c5150ce4/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "a82b1f7a830bf004460b4a17175a966ef70c5bbd3081baf109e341dc2f6b4113",
+  "packet_sha256": "3639cb9baf37b63a9cf3f721077eeff98540183b2325b410deeed703830c3389",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/58878704eac5c5150ce4/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/58878704eac5c5150ce4/answers",
+  "shared_seconds_available": 960.0
+}

@@ -1,0 +1,3 @@
+Updated `windows.py` to close each integer window when its end reaches the watermark. Events arriving behind the watermark are accepted while their window is open. Duplicate IDs are checked across open windows and released on closure. Results are sorted by start and key. JSON snapshots preserve the watermark and open events, allowing restoration of both aggregates and duplicate detection.
+
+Verified negative and very large timestamps, exact closing boundaries, deterministic emission, ID conflicts and reuse, backward-watermark rejection, and independent mutation after snapshot restoration. All targeted checks and 18,000 seeded operations against an independent reference model passed.

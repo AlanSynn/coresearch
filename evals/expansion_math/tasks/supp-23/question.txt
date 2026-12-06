@@ -1,0 +1,5 @@
+For positive integers \(c\le a\le b\), put \(m=c+a+b\) and partition \(E=\{1,\ldots,m\}\) into three parts of sizes \(c,a,b\). Let \(e_i\) be the \(i\)-th standard coordinate vector in \(\mathbb R^m\), and define \(P_{c,a,b}\subset\mathbb R^m\) to be the convex hull of all vectors \(e_i+e_j\) for which \(i\) and \(j\) belong to distinct parts. This is an integral polytope of dimension \(m-1\). For each integer \(q\ge0\), let \(L_{c,a,b}(q)\) be the number of points in \(qP_{c,a,b}\cap\mathbb Z^m\), where \(qP=\{qx:x\in P\}\). Define its Ehrhart numerator polynomial \(h^*_{c,a,b}(t)\) by the formal power-series identity
+\[
+\sum_{q=0}^{\infty}L_{c,a,b}(q)t^q=\frac{h^*_{c,a,b}(t)}{(1-t)^m}.
+\]
+What is the least positive integer \(c\) for which there exist integers \(a,b\) with \(c\le a\le b\) such that \(h^*_{c,a,b}(t)\) has a nonreal complex zero?

@@ -1,0 +1,5 @@
+For an adjacent equal-totient pair, let m be its odd member and 2k its even member. The bound φ(2k) ≤ k gives 2φ(m) ≤ m + 1. If m is an odd prime power, then φ(m) ≥ 2m/3, so m ≤ 3. If m is a product of positive powers of two distinct odd primes p < q, then p ≥ 3 and q ≥ 5. Multiplicativity gives φ(m)/m = (1 − 1/p)(1 − 1/q) ≥ 8/15, forcing m ≤ 15. The bound is attained by 15 and 16.
+
+The local checker accepted the bounds and the example. Thus any solution with odd member greater than 15 requires at least three distinct odd prime factors. The remaining obligation is to prove the existence of arbitrarily large solutions or an upper bound on all solutions. Both target placeholders remain.
+
+FINAL: UNRESOLVED

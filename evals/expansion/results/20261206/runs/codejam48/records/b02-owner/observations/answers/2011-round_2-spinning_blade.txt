@@ -1,0 +1,8 @@
+Implemented solution.py for grids up to 500 by 500. The uniform mass D contributes zero moment about either centerline because the retained cells occur in opposite pairs. For each square, the program sums the digit weights times their doubled, signed row and column offsets, then subtracts the four corners' contributions. Both sums must vanish. Testing side lengths in descending order makes the first successful size maximal.
+
+The implementation packs consecutive column prefixes into 32-bit lanes of a Python integer, so each row interval and size checks all horizontal placements together. For horizontal prefixes of length u, it stores H(u) = sum((2u - 2j - 1) w), along with the prefix mass M(u). For endpoints a and b separated by k, the horizontal moment before corner removal is H(a) - H(b) + k(M(a) + M(b)). A row-weighted prefix gives the vertical moment directly. Each final signed moment has magnitude at most 9 × 500² × 499, below 2³¹. Biasing it by 2³¹ permits an exact zero test in each lane. The search uses O(R min(R,C)) packed operations of O(C) bits apiece and O(RC) storage.
+
+The supplied sample matched exactly. An independent direct cell sum agreed on every binary 3-by-3 grid and 2,000 additional randomized grids, including repeated rows and columns. Two random 500-by-500 grids and one 250-by-480 grid with 620,000 total cells took about 4.0 seconds collectively in local solver timings.
+
+CHECK: The independent official-file evaluation can confirm end-to-end timing on the actual input distribution.
+FINAL: solution.py implements an exact maximum-size search over the full published range and passed the sample and all 2,512 direct comparisons.

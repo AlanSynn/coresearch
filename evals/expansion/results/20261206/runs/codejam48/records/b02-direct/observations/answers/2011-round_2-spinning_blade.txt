@@ -1,0 +1,9 @@
+Implemented the standard-library solver in `solution.py`. It reads standard input and writes one case line per grid.
+
+For each candidate square, the solver checks whether both doubled first moments about its center vanish after subtracting the four corner contributions. The uniform mass D contributes zero by symmetry, so the input digits suffice. Doubling the coordinates keeps every calculation integral, including for even side lengths.
+
+Mass and moment prefix sums give the two moments for any square. The solver checks side lengths in decreasing order and packs adjacent column positions into 32-bit integer lanes to test an entire row of candidate positions together. The published bounds keep each doubled moment below 9 × 500³ in absolute value, which fits in a signed lane. The first successful size is therefore the maximum, and exhausting the sizes yields `IMPOSSIBLE`. The worst-case work is O(R C min(R,C)) in lane operations and storage is O(R C).
+
+The supplied sample matched exactly. Independent direct summation agreed on all 512 binary 3-by-3 grids and 2,000 seeded random rectangular grids. Constant squares through side 500 returned their full side length. One locally generated random 500-by-500 grid ran in 0.93 seconds.
+
+The implementation covers both published datasets.

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "base": "9982d2155819101dac930f4052cfbbe51228a20e",
+  "selection": "two known, distinct pre-change defects chosen before worker dispatch",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "transport": "session-hosted",
+  "max_worker_seconds_per_arm": 540,
+  "one_worker_per_arm": true,
+  "metered_tokens": null,
+  "arm_order_seed": "core-engineering-paired-v1:802313c4f561dabaffe1ef20c9a409d9602dc62b",
+  "tasks": [
+    {
+      "id": "idle-run",
+      "order": [
+        "session-owner",
+        "core-v3-zero-probe"
+      ],
+      "workspace": "/workspace/scratch/36a70ac50998/core-engineering-live/work/idle-run",
+      "worker_prompt_sha256": "0b5a6ed4fd049f0b607df11d1cfd75a5b3bae015e022963bc63fdaf518a90249",
+      "worker_prompt_bytes": 838
+    },
+    {
+      "id": "resumed-usage",
+      "order": [
+        "core-v3-zero-probe",
+        "session-owner"
+      ],
+      "workspace": "/workspace/scratch/36a70ac50998/core-engineering-live/work/resumed-usage",
+      "worker_prompt_sha256": "63a0324086d30649543f0d9af657ec79909328e3b8b4ee7f33723fad8981fbcc",
+      "worker_prompt_bytes": 861
+    }
+  ],
+  "sha256": {
+    "bench.py": "7f90e613d7699cf8596f436a4ef4eb463fdf1386d12c02525c4fcfe7c028a64e",
+    "grade.py": "2f0b679b67e5562612d86bf92e91667aacba50ee604de3a3a1e8a0451ad62b22",
+    "peer.py": "d6781862350f7c6dfb5da8b45d0b192406c7f66e3567f376406479b1e8573c61",
+    "README.md": "6b0c7396de5187a5bfa53f28b2912b1cd0390c9d5f4e02e2651d479b1b54b39b",
+    "tasks/frame.txt": "ef49a3c005ee8a018b1adb0db7a068920d8e4260d51af6a58c1d85127d89c89e",
+    "tasks/idle-run.txt": "98ba53c46d32460e45fdab4c76f7aa081883c6a2a11213667ae5dbb3deb33c09",
+    "tasks/resumed-usage.txt": "4a26984d7e42a7200c94e8f40135be6f82be43f360a731237b6d9eaeb0914484",
+    "reference/idle-run.patch": "0dd36a1e706f8807a5f80948adc4f935f70d5102bbc5fb06d911d880f392b909",
+    "reference/resumed-usage.patch": "7c07e2e4aa8e3cbdeb3e61e79511348acb6e455ebe058bfc5cbd21189dc37528"
+  },
+  "local_base": "802313c4f561dabaffe1ef20c9a409d9602dc62b",
+  "base_tree": "cb07e9ed08f725585cd768a61038aebc76561a45"
+}

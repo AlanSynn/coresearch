@@ -1,0 +1,3 @@
+Updated `report.py` to validate every observation, collapse identical retry records, reject conflicting records, and select the earliest non-invalid attempt for each task and arm. A selected timeout stays censored. The report preserves task order, records both states for exclusions, and computes right-minus-left statistics from completed pairs. The mean is `None` when there are no pairs.
+
+Verified retry selection, duplicate conflicts, score and attempt validation, ignored timeout scores, input immutability, and numeric edge cases. All 1,000 seeded retry histories matched an independent selection model in both forward and reverse input order.

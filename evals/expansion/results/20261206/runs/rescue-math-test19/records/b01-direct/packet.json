@@ -1,0 +1,27 @@
+{
+  "batch": "b01-direct",
+  "block": "b01",
+  "role": "direct",
+  "requests": [
+    {
+      "id": "3fdfe71a8bee403e9125e49d8ef2aa6f",
+      "item_id": "test-19",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a positive integer \\(s\\), consider the following iteration in exact real arithmetic. Let \\(n\\ge1\\), let \\(A\\in\\mathbb R^{n\\times n}\\) satisfy \\(A^\\top=A\\) and \\(v^\\top Av>0\\) for every nonzero \\(v\\in\\mathbb R^n\\), and choose \\(b,x_0\\in\\mathbb R^n\\). Define\n\\[\nx_*=A^{-1}b,\\qquad r_k=b-Ax_k,\\qquad \\|v\\|_A=(v^\\top Av)^{1/2}.\n\\]\nIf \\(r_k=0\\), terminate. Otherwise, set\n\\[\n\\mathcal K_s(A,r_k)=\\operatorname{span}\\{r_k,Ar_k,\\ldots,A^{s-1}r_k\\}\n\\]\nand let \\(x_{k+1}\\) be the unique minimizer of \\(\\|x_*-z\\|_A\\) over \\(z\\in x_k+\\mathcal K_s(A,r_k)\\). Each such minimization is one restart block, so \\(k\\) counts blocks. For a nonterminating orbit, define\n\\[\ny_k=\\frac{r_k}{\\|r_k\\|_2},\\qquad \\|v\\|_2=(v^\\top v)^{1/2}.\n\\]\nDetermine the smallest positive integer \\(s\\) for which there exist \\(n,A,b,x_0\\) as above such that \\(r_k\\ne0\\) for every \\(k\\ge0\\), but \\((y_{2k})_{k\\ge0}\\) does not converge in Euclidean norm. Return \\(+\\infty\\) if no such integer exists.",
+      "prompt_sha256": "c8fa5d1c9383387666c59b1fdedc8ae0725219ea891e309b0268f4658063e291",
+      "dispatched_at": "2026-12-06T05:04:11.405+00:00",
+      "group": "direct"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/rescue-math-test19/packets/0ac511abbc5c1202208a/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/rescue-math-test19/packets/0ac511abbc5c1202208a/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "9269f5eb33e09b9f81cb8d518e248c86c6dc8ea04520021a9c3b0a593345bde4",
+  "packet_sha256": "8cbe5444cabfccc915bc830e827cf3aea79a892197fe93abf2bf48c65b882618",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/rescue-math-test19/packets/0ac511abbc5c1202208a/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/rescue-math-test19/packets/0ac511abbc5c1202208a/answers",
+  "shared_seconds_available": 960.0
+}

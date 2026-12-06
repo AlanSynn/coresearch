@@ -1,0 +1,187 @@
+{
+  "plan_sha256": "0dfe2c8a569ad580cd9d96b6779385611df7ce395f3fe8c9513a4b286ad9318d",
+  "kind": "engineering",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 12,
+  "rows": [
+    {
+      "id": "journal-replay",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "e06dad550b0237d1605a8ccceedeb9f88be89e110409c14160fa67b0b49db580",
+          "source_ref": "/root/eng12_02_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "journal-replay",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_bad_committed_records",
+              "test_initial_and_appends",
+              "test_reject_without_changes",
+              "test_repair_preserves_prefix",
+              "test_syncs_committed_record",
+              "test_valid_uncommitted_tail"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "revisit",
+          "response_sha256": "744ca52e464e50733a671c21b081297dadb955f6e0935a7db1b6a466e863e1cc",
+          "source_ref": "/root/eng12_02_revisit",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "journal-replay",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_bad_committed_records",
+              "test_initial_and_appends",
+              "test_reject_without_changes",
+              "test_repair_preserves_prefix",
+              "test_syncs_committed_record",
+              "test_valid_uncommitted_tail"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "budget-reservations",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "5b7f5c92a5e6facd9d8b0518a0b03867d8c6d20213e595253a935bd992120028",
+          "source_ref": "/root/eng12_02_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "budget-reservations",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_conflicting_eid",
+              "test_denied_can_retry_new_delivery",
+              "test_duplicate_deliveries_both_outcomes",
+              "test_invalid_inputs",
+              "test_lifecycle_and_zero_hold",
+              "test_overrun_and_isolation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "864ccfe720e1df768690681c78389060179b7ad5c69cfd65e23c7592195a2b31",
+          "source_ref": "/root/eng12_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "budget-reservations",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_conflicting_eid",
+              "test_denied_can_retry_new_delivery",
+              "test_duplicate_deliveries_both_outcomes",
+              "test_invalid_inputs",
+              "test_lifecycle_and_zero_hold",
+              "test_overrun_and_isolation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "json-frames",
+      "block": "b02",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "f0876d0f744db134c21183a06690a705abb0b9a48989477e1c9b497641902f74",
+          "source_ref": "/root/eng12_02_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "json-frames",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_all_splits_and_coalescing",
+              "test_eof_states",
+              "test_exact_limit_and_early_length_fail",
+              "test_exact_unicode_encoding",
+              "test_malformed_permanent",
+              "test_object_finite_and_limit_validation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "677299467bbb2e8026d34dd2737cc6f4e50f684e2740e70c31cb5d2c50e15146",
+          "source_ref": "/root/eng12_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "json-frames",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_all_splits_and_coalescing",
+              "test_eof_states",
+              "test_exact_limit_and_early_length_fail",
+              "test_exact_unicode_encoding",
+              "test_malformed_permanent",
+              "test_object_finite_and_limit_validation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "accepted": 3
+    },
+    "core": {
+      "accepted": 3
+    }
+  },
+  "paired": {
+    "both": 3
+  }
+}

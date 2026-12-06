@@ -1,0 +1,5 @@
+FINAL: Implemented critical-path dispatch in scheduler.py. A reverse topological traversal computes each task's longest downstream duration and detects cycles across the entire graph, including completed tasks.
+
+The scheduler validates task references and running occupancy. It ranks tasks ready at the start of the pass by descending critical-path duration and ascending ID, then skips any task that exceeds the remaining slots. The implementation preserves the inputs.
+
+An independent path-enumeration oracle matched 51,840 dispatches across all 64 DAGs compatible with a fixed four-node topological order, all assignments of pending, done, and running states, five capacities, and two declaration orders. This included 22,594 expected capacity errors. Directed checks also covered unknown references, overlapping states, cycles among completed nodes, and a 5,000-node chain.

@@ -1,0 +1,74 @@
+{
+  "plan_sha256": "317980449422d04f3becdd9ab5f0e6f24dbe1c8911ca902cdf423a7e7407217e",
+  "kind": "math",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 16,
+  "rows": [
+    {
+      "id": "test-17",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "626fbcbdfe8ca6f5a40a7dd6955b3350a725b9c5b77ad1784a383374ce730e31",
+          "source_ref": "/root/sol_cal_01_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "test-18",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "cb5438d2fa27e1c7f974b1adbe46f847758307706594a14c9a0dda4c0cca3c05",
+          "source_ref": "/root/sol_cal_01_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "supp-19",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "b3ea52c4520a8809ddfe9cadcd078d8c7b1768e966d9c5dbe96bf5dc8ed8f15a",
+          "source_ref": "/root/sol_cal_01_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "supp-05",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "132a2edb7c1c2e47113fb8d1f23b18d2e336a2ce05df35acc9a26c9e708ba5bf",
+          "source_ref": "/root/sol_cal_01_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "correct_integer": 4
+    }
+  },
+  "paired": {}
+}

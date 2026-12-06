@@ -1,0 +1,7 @@
+{
+  "solution.py": {
+    "text": "import sys\n\n\ndef longest_cycle(parents):\n    # For each edge, count the internal vertices of its longest processed\n    # detour. An absent entry represents the direct street.\n    best = {}\n    answer = 3\n    for index in range(len(parents) - 1, -1, -1):\n        vertex = index + 3\n        a, b = parents[index]\n        if a > b:\n            a, b = b, a\n        detour = 1 + best.get((a, vertex), 0) + best.get((b, vertex), 0)\n        edge = (a, b)\n        previous = best.get(edge, 0)\n        # Other detours on this edge share only its two endpoints.\n        answer = max(answer, 2 + previous + detour)\n        best[edge] = max(previous, detour)\n    return answer\n\n\ndef main():\n    read = sys.stdin.buffer.readline\n    for case in range(1, int(read()) + 1):\n        n = int(read())\n        # View the initial triangle as vertex 3 attached to edge (1, 2).\n        parents = [(1, 2)]\n        parents.extend(tuple(map(int, read().split())) for _ in range(n - 3))\n        print(f\"Case #{case}: {longest_cycle(parents)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "sha256": "d0ee0b8c6705e886f314a76e9dfe3c9ebdcbb459c78bcd5944241403db593b8b",
+    "mtime_ns": 1796533479076568164
+  }
+}

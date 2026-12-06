@@ -1,0 +1,13 @@
+{
+  "archived_at": "2026-12-06T05:16:57.596196+00:00",
+  "source_run": "/workspace/scratch/36a70ac50998/core-scale-live/sol-calibration16",
+  "sealed_or_empty_packets": [],
+  "provider_tokens": null,
+  "files": {
+    "plan.json": "317980449422d04f3becdd9ab5f0e6f24dbe1c8911ca902cdf423a7e7407217e",
+    "plan.sha256": "0ee2f5e83d3445fab491d254af44b2e50a557aa7e9313f182d0c889ce35adf00",
+    "questions.jsonl": "0d911959b7013665a31647cb919639bb3d3b5b2053f8666500b208d1e7808615",
+    "snapshots/checkpoint-03/direct.json": "2b397afb2a773ab5ce25fb50020558a93041f188299401dd5842ce8f8628ca1d",
+    "snapshots/checkpoint-03/summary.json": "6eaa554043917dfd170d6e55532b15faae5b56cc6c3529e4a8bb5c49fcc32bef"
+  }
+}

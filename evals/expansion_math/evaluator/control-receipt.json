@@ -1,0 +1,29 @@
+{
+  "positive_certificates": {
+    "cert-01": "verified_certificate",
+    "cert-02": "verified_certificate",
+    "cert-03": "verified_certificate",
+    "cert-04": "verified_certificate",
+    "cert-05": "verified_certificate",
+    "cert-06": "verified_certificate",
+    "cert-07": "verified_certificate",
+    "cert-08": "verified_certificate"
+  },
+  "damaged_certificates": {
+    "cert-01": "rejected_certificate",
+    "cert-02": "rejected_certificate",
+    "cert-03": "rejected_certificate",
+    "cert-04": "rejected_certificate",
+    "cert-05": "rejected_certificate",
+    "cert-06": "rejected_certificate",
+    "cert-07": "rejected_certificate",
+    "cert-08": "rejected_certificate"
+  },
+  "integer_reference_and_wrong_value_pairs": 49,
+  "frozen_task_files_verified": 125,
+  "instances": {
+    "integer": 49,
+    "certificate": 8,
+    "erdos": 68
+  }
+}

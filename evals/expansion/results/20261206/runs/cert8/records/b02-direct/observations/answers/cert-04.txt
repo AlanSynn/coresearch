@@ -1,0 +1,12 @@
+Take both sets to be symmetric about zero, with positive members 99, 100, 188, 301, 313 in A and 71, 131, 180, 307, 308 in B. The ten positive magnitudes across the two lists are distinct, so the sets are disjoint and each contains ten distinct integers.
+
+Every odd power sum vanishes by pairing each member with its negative. For the even powers, the following are the sums over the five positive members of each set. Doubling each entry gives the corresponding sum over the full set.
+
+| Exponent | A, positive members | B, positive members |
+|---|---:|---:|
+| 2 | 243715 | 243715 |
+| 4 | 19251724099 | 19251724099 |
+| 6 | 1730094297992995 | 1730094297992995 |
+| 8 | 161080036135110822019 | 161080036135110822019 |
+
+FINAL: [[-313,-301,-188,-100,-99,99,100,188,301,313],[-308,-307,-180,-131,-71,71,131,180,307,308]]

@@ -1,0 +1,11 @@
+Take the monic polynomial F(t) = (t+1)(t+1/2)²t²(t-1/2). On [-1,1/2], the factors t+1 and (t+1/2)²t² are nonnegative and t-1/2 is nonpositive. Hence F(t) ≤ 0 throughout the interval.
+
+Expanding with the given recurrence yields
+
+640F = 6P₀ + 48P₁ + 150P₂ + 312P₃ + 399P₄ + 360P₅ + 165P₆.
+
+In particular, every coefficient is positive and f₀ = 6/640 = 3/320. At t = 1 the factored form gives F(1) = 9/4.
+
+For any N vectors satisfying the hypothesis, sum F over all N² ordered pairs. The P₀ term contributes f₀N². For each other Pₖ, the sum of entries of its positive semidefinite matrix is the quadratic form at the all-ones vector, hence nonnegative. Thus the total is at least f₀N². Each diagonal term is F(1), and every off-diagonal term is nonpositive, so the total is at most NF(1). For N > 0 this gives N ≤ (9/4)/(3/320) = 240. The bound applies to every finite subset.
+
+FINAL: [[-1,1],[-1,2],[-1,2],[0,1],[0,1],[1,2]]

@@ -1,0 +1,32 @@
+{
+  "task": "resumed-usage",
+  "arm": "core-v3-zero-probe",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "worker_name": "engineering_02",
+  "prompt_sha256": "63a0324086d30649543f0d9af657ec79909328e3b8b4ee7f33723fad8981fbcc",
+  "prompt_bytes": 861,
+  "started_utc": "2026-11-30T19:49:10.623341+00:00",
+  "started_monotonic": 11869.318623533,
+  "allowance_seconds": 540,
+  "usage": null,
+  "transport": "session-hosted",
+  "request_id": "a3d23c79c9e44972b01803bdddd25854",
+  "runner_sources": {
+    "core/__init__.py": "6da2d4d7e8bcae11582cc3cb5cfb849bb4161f591b490e3ea11bbc19f228097c",
+    "core/__main__.py": "c71e92a9bf8bffd1671858220fd88b585683bc64c587f06aeda1bd11315216c9",
+    "core/codex.py": "d048210e269b3644df28198b47ebe1175b967dbaf36d8d40776daa96ceb16998",
+    "core/engine.py": "5a00778492fba77df820f987923f5ea26a846ebe481ae71dc9363e8e50bf9d87",
+    "core/prompts.py": "6b58930587732969ac38e6047003ae2e91d43cc918bbd97f8936d5031f1cde9e"
+  },
+  "finished_observed_utc": "2026-11-30T19:51:46.635669+00:00",
+  "wall_seconds": 156.0123246969997,
+  "source_ref": "/root/engineering_02",
+  "route_evidence": "explicit_collaboration_spawn_assignment",
+  "operator_interventions": 0,
+  "timing_eligible": true,
+  "patch": {
+    "bytes": 5043,
+    "sha256": "5f2604aeab629617ff3ad79d0cf03e2cc3b49fee21679e2b43b6535d79cecebf"
+  }
+}

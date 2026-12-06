@@ -1,0 +1,108 @@
+The maximum is 11. The upper bound uses a small exhaustive calculation over binary vector spaces. The code below reproduces it.
+
+For the lower bound take the binary matrices of the maps on $\mathbb F_{32}$ given by $x\mapsto ax+bx^2+cx^4$, using any binary basis. Every nonzero coefficient triple gives a map with kernel of size at most four, by the polynomial root bound. These matrices thus form a 15-dimensional space of $5\times5$ matrices of minimum rank three. Impose zeros in the bottom four positions of the fifth column and append a zero sixth column. The four equations leave dimension at least 11.
+
+Deleting the top two rows gives an injection into $3\times4$ matrices, so only dimension 12 needs to be excluded. Suppose it holds. Write $B$ for the bottom $4\times4$ block. Projection onto $B$ is injective, and its image $D$ has minimum rank at least two. The four parity checks for $D$ take the form $\sum_{j=0}^3 T_j b_j=0$, with $b_j$ the four rows viewed as four-bit vectors and $T_j$ binary $4\times4$ matrices. Every nonzero binary combination of the $T_j$ is invertible, since a kernel vector would give a rank-one word. Change syndrome basis to make $T_0=I$. Fix the first standard vector $e=1$ (in bit-mask notation). The map $T\mapsto Te$ is an isomorphism from the span of the checks' four coefficient matrices to $\mathbb F_2^4$. By changing the basis of the four bottom rows we can take $T_j e=2^j$ for all $j$. Write $T_x$ for the linear combination indexed by $x$, so $T_xe=x$.
+
+The first loop below enumerates all normalized triples $T_1,T_2,T_3$ (the indices here are row indices). It retains one representative under the operations $T_x\mapsto Q^{-1}T_{Qx}Q$ for $Qe=e$. These amount to changing the common four-bit coordinate basis, the syndrome basis, and the basis of bottom rows. They preserve extendibility. We index $B\in D$ by its last three rows, a 12-bit mask $v$.
+
+For a two-dimensional subspace $U$ of the four-bit column domain, let $E_U=\{B\in D:B|_U=0\}$. This has dimension four: the ambient space of blocks killing $U$ has dimension eight, so four checks leave at least four dimensions, and evaluation on any additional column direction is injective on $E_U$ because $D$ excludes rank one. Each nonzero member has kernel exactly $U$. Let $h,k$ be the two linear functionals supplying the extra two top entries. On $E_U$, the evaluations of the first four top entries on $U$ and the bits $h,k$ together must give an injective map to four bits. Indeed, a nonzero element in its kernel would yield a full matrix of rank two. Thus $h,k$ map $E_U$ onto two bits. This is exactly the test that $h,k,h+k$ each restrict nontrivially to every $E_U$. A change of basis in the last two columns allows each such span to be tested once.
+
+Set $D_0=\ker(h,k)$ in $D$. It has dimension ten, and $F_U=D_0\cap E_U$ has dimension two. For each four-bit vector $x$, let $l_x$ be the evaluation on $x$ of the first four top entries, a linear functional on $D_0$. The map $x\mapsto l_x$ is linear. For the top row to raise every rank-two block in $D_0$ to rank three, $F_U\to U^*$ must be invertible for every $U$. By transposing this two-dimensional map, the condition is precisely that $l_x$ restrict nontrivially to $F_U$ for every nonzero $x\in U$. The routine builds all allowed values for each $l_x$ and tries all linear maps satisfying them. The optional symmetry reduction for $l_1$ adds bottom rows to the top row, which preserves rank.
+
+The following Python/NumPy calculation prints `24 70 0`: 24 representatives, 70 pairs of tail functionals up to the specified basis changes, and zero pairs allowing a top row. All operations are on integers or Boolean masks.
+
+```python
+import numpy as np
+
+def basis(xs):
+    piv = {}
+    for v in xs:
+        while v and v.bit_length() in piv:
+            v ^= piv[v.bit_length()]
+        if v:
+            piv[v.bit_length()] = v
+    return list(piv.values())
+
+def dot(a,b):
+    return (int(a)&int(b)).bit_count() % 2
+
+# A matrix is packed by columns in four successive nibbles.
+M = np.arange(65536); I = 0x8421
+act = np.zeros((16,len(M)),dtype=int)
+inv = np.ones(len(M),bool)
+for x in range(1,16):
+    j = (x&-x).bit_length()-1
+    act[x] = act[x^(1<<j)] ^ ((M>>(4*j))&15)
+    inv &= act[x]!=0
+G = M[inv & ((M&15)==1)]
+gi = np.argsort(act[:,G],axis=0)
+T = [M[inv & inv[M^I] & ((M&15)==j)] for j in (2,4,8)]
+seen=set(); reps=[]
+for a in T[0]:
+    for b in T[1][inv[T[1]^a] & inv[T[1]^a^I]]:
+        cands=T[2]
+        for y in (a,a^I,b,b^I,a^b,a^b^I):
+            cands=cands[inv[cands^y]]
+        for c in cands:
+            if (a,b,c) in seen: continue
+            reps.append((a,b,c))
+            D=[0]
+            for y in (I,a,b,c): D += [v^y for v in D]
+            D=np.array(D); orbit=[]
+            for j in (2,4,8):
+                L=D[act[j,G]]; w=np.zeros(len(G),int)
+                for k in range(4):
+                    w |= gi[act[act[1<<k,G],L],np.arange(len(G))] << (4*k)
+                orbit.append(w)
+            seen.update(zip(*orbit))
+
+def has_lift(R,h,k,planes):
+    bs=basis(v for v in range(4096) if dot(v,h)==dot(v,k)==0)
+    coords=[0]
+    for b in bs: coords += [v^b for v in coords]
+    ind={v:i for i,v in enumerate(coords)}
+    nums=np.arange(1024); P=np.array([dot(i,i) for i in nums])
+    ok=np.ones((16,1024),bool)
+    for U,V in planes.items():
+        a,b,c=[ind[v] for v in V if v in ind]
+        ok[list(U)] &= (P[nums&a] | P[nums&b]).astype(bool)
+    # Extend x -> l_x one coordinate at a time.
+    # Adding any combination of bottom rows gauges l_1 to a coset minimum.
+    gauge=[0]
+    for j in range(4):
+        q=sum(dot(R[b][j],1)<<i for i,b in enumerate(bs))
+        gauge += [v^q for v in gauge]
+    def extend(vals):
+        i=len(vals)
+        if i==16: return True
+        cand=np.flatnonzero(ok[i])
+        for j in range(1,i): cand=cand[ok[i+j,cand^vals[j]]]
+        for t in cand:
+            if i==1 and any((t^q)<t for q in gauge): continue
+            if extend(vals+[v^t for v in vals]): return True
+        return False
+    return extend([0])
+
+pairs=solutions=0
+for a,b,c in reps:
+    R=[]; planes={}
+    for v in range(4096):
+        p,q,r=v&15,(v>>4)&15,v>>8
+        rows=(int(act[p,a]^act[q,b]^act[r,c]),p,q,r); R.append(rows)
+        if v:
+            U=tuple(x for x in range(1,16) if all(dot(x,y)==0 for y in rows))
+            if len(U)==3: planes.setdefault(U,[]).append(v)
+    nums=np.arange(4096); P=np.array([dot(i,i) for i in nums])
+    good=np.ones(4096,bool)
+    for V in planes.values():
+        good &= np.logical_or.reduce([P[nums&v] for v in basis(V)])
+    S=np.flatnonzero(good)
+    for h in S:
+        for k in S:
+            if h<k<(h^k) and good[h^k]:
+                pairs+=1; solutions+=has_lift(R,h,k,planes)
+print(len(reps),pairs,solutions)
+```
+
+FINAL: 11

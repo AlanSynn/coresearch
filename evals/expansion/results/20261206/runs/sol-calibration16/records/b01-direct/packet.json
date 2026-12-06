@@ -1,0 +1,63 @@
+{
+  "batch": "b01-direct",
+  "block": "b01",
+  "role": "direct",
+  "requests": [
+    {
+      "id": "d8d533ff991e4c58ac9c7b14e465ba02",
+      "item_id": "test-17",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork over \\(\\mathbb C\\). Let \\(S=\\mathbb C[x,y,z]\\) and let\n\\[\nJ=\\bigl((x)+(y,z)^2\\bigr)^2+(y^3-xz)\\subset S,\n\\]\nwhere sums and powers are operations on ideals. The quotient \\(S/J\\) has complex dimension \\(12\\). Let \\(X=\\operatorname{Hilb}^{12}(\\mathbb C^3)\\), the scheme parametrizing ideals of colength \\(12\\) in \\(S\\), and put \\(P=[J]\\).\n\nUse the following critical-locus presentation to specify the Behrend-function normalization. Set \\(V=\\mathbb C^{12}\\). Let \\(\\widetilde M\\subset\\operatorname{End}(V)^3\\times V\\) consist of quadruples \\((A,B,C,v)\\) such that the vectors \\(W(A,B,C)v\\), as \\(W\\) ranges over all words in three noncommuting letters, including the empty word, span \\(V\\). No commutativity condition is imposed on \\(A,B,C\\) in \\(\\widetilde M\\). The group \\(\\operatorname{GL}(V)\\) acts by\n\\[\ng\\cdot(A,B,C,v)=(gAg^{-1},gBg^{-1},gCg^{-1},gv).\n\\]\nThe quotient \\(M=\\widetilde M/\\operatorname{GL}(V)\\) is smooth of complex dimension \\(300\\). Define\n\\[\nf([A,B,C,v])=\\operatorname{Tr}(A(BC-CB)).\n\\]\nThe scheme cut out by \\(df=0\\) is naturally \\(X\\). Under any identification \\(S/J\\cong V\\), the point \\(P\\) is represented by multiplication by \\(x,y,z\\) and the vector \\(\\overline 1\\).\n\nFor sufficiently small \\(\\epsilon>0\\) and nonzero \\(\\eta\\in\\mathbb C\\) with \\(0<|\\eta|\\ll\\epsilon\\), let \\(F_P=f^{-1}(\\eta)\\cap B_\\epsilon(P)\\) be the local Milnor fiber, where the ball is taken in local analytic coordinates on \\(M\\). Write\n\\[\n\\chi(F_P)=\\sum_{j\\ge0}(-1)^j\\dim_{\\mathbb Q}H^j(F_P,\\mathbb Q),\n\\qquad\n\\nu_X(P)=(-1)^{\\dim_{\\mathbb C}M}(1-\\chi(F_P)),\n\\]\nusing ordinary cohomology, including \\(H^0\\). What is the exact integer \\(\\nu_X(P)\\)?",
+      "prompt_sha256": "c1e51a42aca9dd4eadc728a8a359d15e7f397c7027e4919ead7bbc5a410e96e8",
+      "dispatched_at": "2026-12-06T05:12:25.462+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "2553946933a049b9b50cddfedc430662",
+      "item_id": "test-18",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a positive integer \\(n\\) and a matrix \\(A\\in\\mathbb C^{n\\times n}\\), let \\(A^*\\) denote the conjugate transpose and define the numerical range by\n\\[\nW(A)=\\{x^*Ax:x\\in\\mathbb C^n,\\ x^*x=1\\}.\n\\]\nCall \\(A\\) a partial isometry if \\((A^*A)^2=A^*A\\). Determine the least positive integer \\(n\\) for which there exist a partial isometry \\(A\\in\\mathbb C^{n\\times n}\\), a complex number \\(c\\ne0\\), and a real number \\(r>0\\) satisfying\n\\[\nW(A)=\\{z\\in\\mathbb C:|z-c|\\le r\\}.\n\\]\nIf no such integer exists, return \\(0\\).\n",
+      "prompt_sha256": "4adbb3c0221672fe6fcf6499321d77824901a28e3f140a350a915f737ea241a0",
+      "dispatched_at": "2026-12-06T05:12:25.464+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "4393f533fa524959b4f9f9270f482d53",
+      "item_id": "supp-19",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork in the Euclidean plane with the lattice \\(\\mathbb Z^2\\) of points having integer coordinates. All circles may have arbitrary real centers and positive radii. For a nonnegative integer \\(n\\), an \\(n\\)-circle is a circle whose open interior contains exactly \\(n\\) lattice points; lattice points on its circumference are not counted. An \\(n\\)-circle is called largest if its radius is at least the radius of every other \\(n\\)-circle. Call \\(n\\) strong if a largest \\(n\\)-circle exists but no largest \\((n+1)\\)-circle exists.\n\nFor a circle \\(C\\), let \\(D(C)=C\\cap\\mathbb Z^2\\) be its set of boundary lattice points. Say that \\(D(C)\\) has a mirror symmetry if reflection across some affine line in the plane maps \\(D(C)\\) onto itself.\n\nDetermine the smallest strong integer \\(n\\) for which there exists a largest \\(n\\)-circle \\(C\\) such that \\(D(C)\\) has no mirror symmetry.",
+      "prompt_sha256": "546a08bcfcf80ba217b08ece340a8bdc7a8ac5cf763a196c9b403de585e6dadc",
+      "dispatched_at": "2026-12-06T05:12:25.466+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "9a2052e77b22419c8b526c661bdd6d52",
+      "item_id": "supp-05",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a graph $G=(V,E)$, a set $S \\subseteq V$ is called an isolating set of $G$ if the set $V \\setminus N[S]$ is an independent set. The isolation number of $G$, denoted by $\\iota(G)$, is the minimum cardinality of an isolating set in $G$. The isolation subdivision number of a graph $G$, denoted by ${\\rm sd}_\\iota(G)$, is defined as the minimum number of edges of $G$ that must be subdivided (with each edge subdivided at most once) in order to obtain a graph with an isolation number strictly greater than $\\iota(G)$. What is the maximum possible value of ${\\rm sd}_\\iota(T)$ over all trees $T$ that are not stars?\n",
+      "prompt_sha256": "5df69504dd44a2e2d2de4e241ddddaaf22763e31a6cf054b9c6de8aebd686c63",
+      "dispatched_at": "2026-12-06T05:12:25.468+00:00",
+      "group": "direct"
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/sol-calibration16/packets/982a53d9fa0cf9230bf5/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/sol-calibration16/packets/982a53d9fa0cf9230bf5/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "663aa06a0ae6f1a23b5da396230c455d96ad412817ae44832b5154f7b7634750",
+  "packet_sha256": "e290398f3a019271b6f8ab0b66a4752492c0faa53b4013713f9f8101a3face8c",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/sol-calibration16/packets/982a53d9fa0cf9230bf5/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/sol-calibration16/packets/982a53d9fa0cf9230bf5/answers",
+  "shared_seconds_available": 960.0
+}

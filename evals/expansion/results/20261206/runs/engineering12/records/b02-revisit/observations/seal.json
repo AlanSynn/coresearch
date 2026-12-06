@@ -1,0 +1,36 @@
+{
+  "batch": "b02-revisit",
+  "source_ref": "/root/eng12_02_revisit",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T04:38:07.844873+00:00",
+  "finished_at": "2026-12-06T04:43:21.355316+00:00",
+  "deadline_at": "2026-12-06T04:43:35.522491+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 313.510443,
+  "observed_elapsed_seconds": 313.510443,
+  "assignment_sha256": "4988fab38a05863fc4543aa073b6dc66dc3c613e874f0b36beaf42bd6dfd3adf",
+  "packet_sha256": "6c471dc677c033a9791c5b46572471a81f5a3562e35d772dc11530951d4d4ce9",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "journal-replay": {
+      "response_file": "answers/journal-replay.txt",
+      "response_sha256": "744ca52e464e50733a671c21b081297dadb955f6e0935a7db1b6a466e863e1cc",
+      "artifacts": [
+        {
+          "file": "artifacts/journal-replay/candidate.json",
+          "bytes": 5420,
+          "sha256": "f610fb6517550cfa2bdea32e7a40ac9b6139bb087d347dc4feb0cb65625ac152",
+          "source_mtime_ns": 1796532201299457204,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1724,
+      "response_mtime_ns": 1796532178730642188,
+      "reason": null
+    }
+  }
+}

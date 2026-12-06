@@ -1,0 +1,41 @@
+[
+  {
+    "id": "idle-run",
+    "state": "complete",
+    "answer": null,
+    "final_text": "`python -m core run RUN` now returns the usual JSON summary and exit code when no request can be dispatched, without starting Codex or consuming a call. When work is available, the CLI checks the account and funding before reserving it, then rechecks eligibility inside the reservation transaction.\n\nAll 118 tests passed offline. New regression tests cover finished, paused, stopped, in-flight, budget-exhausted, failed, and blocked runs. A simulated Codex server also verified that rejected account and funding checks leave the request available for a subsequent successful run.",
+    "reason": "owner_submitted",
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "a1151acac06544e7a1ce39d6459b9663",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "0b5a6ed4fd049f0b607df11d1cfd75a5b3bae015e022963bc63fdaf518a90249",
+        "started": "2026-11-30T19:49:32.955+00:00",
+        "finished": "2026-11-30T19:54:13.192+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/engineering_03",
+        "route_evidence": "explicit_collaboration_spawn_assignment",
+        "usage": null,
+        "wall_seconds": 280.22496831199896,
+        "prompt": "Work in /workspace/scratch/36a70ac50998/core-engineering-live/work/idle-run. Use only this checkout as your source, work offline, and use no other agents. You have nine minutes of worker time. Implement the issue below in the checkout, run the relevant local tests, and return a concise description of the change and its test results.\n\nRunning `python -m core run RUN` on a finished episode starts Codex and fails if the machine is signed out. Fix the CLI so that when no request is eligible for dispatch it returns the normal episode summary and exit status without starting a native process or reserving another call. This should also work with a paused or stopped run, a spent allowance, or a run whose only request is already in flight. When work is available, keep the existing funding and identity checks before reserving live work.",
+        "response": {
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "0b5a6ed4fd049f0b607df11d1cfd75a5b3bae015e022963bc63fdaf518a90249",
+          "request_id": "a1151acac06544e7a1ce39d6459b9663",
+          "route_evidence": "explicit_collaboration_spawn_assignment",
+          "source_ref": "/root/engineering_03",
+          "text": "`python -m core run RUN` now returns the usual JSON summary and exit code when no request can be dispatched, without starting Codex or consuming a call. When work is available, the CLI checks the account and funding before reserving it, then rechecks eligibility inside the reservation transaction.\n\nAll 118 tests passed offline. New regression tests cover finished, paused, stopped, in-flight, budget-exhausted, failed, and blocked runs. A simulated Codex server also verified that rejected account and funding checks leave the request available for a subsequent successful run.",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": 280.22496831199896
+        },
+        "native_receipt": {}
+      }
+    ]
+  }
+]

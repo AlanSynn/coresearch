@@ -1,0 +1,10 @@
+{
+  "source_ref": "/root/rescue_journal_direct",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+  "launch_message_sha256": "486cbc21d4e8d174cfd2eea05f56b6f69822f03ec540bedd0854ec957742f76c",
+  "at": "2026-12-06T04:44:40.459989+00:00",
+  "deadline_at": "2026-12-06T05:00:40.459989+00:00",
+  "basis": "operator pre-dispatch clock marker"
+}

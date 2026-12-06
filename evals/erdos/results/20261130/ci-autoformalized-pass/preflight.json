@@ -1,0 +1,15 @@
+{
+  "host_binaries": {
+    "docker": true,
+    "lean": false,
+    "lake": false,
+    "sage": false,
+    "landrun": false,
+    "lean4export": false,
+    "comparator": false
+  },
+  "docker_server": "28.0.4",
+  "local_landlock_abi": 8,
+  "local_landlock_error": null,
+  "docker_available": true
+}

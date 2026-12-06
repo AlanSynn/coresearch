@@ -1,0 +1,9 @@
+Implemented `solution.py` for both published datasets.
+
+For each row, the program stores the zero-based position of its rightmost 1, or −1 for an all-zero row. At output position i, it selects the first remaining row whose rightmost 1 is at or before i. Moving that row to the front costs one adjacent swap per preceding row, and the other rows retain their relative order.
+
+To see why this minimizes swaps, suppose an optimal final order places a different eligible row B at position i and the greedy row A later. A originally precedes B among the remaining rows. Exchanging A and B in the final order preserves feasibility because both fit at i and at every later position. It also removes their inversion. The inversion count with intervening rows either stays the same or decreases. Since the minimum adjacent-swap cost of an order equals its inversion count, the greedy choice is optimal at each position.
+
+The implementation uses O(N²) time, including reading the matrix, and O(N) working space per case. It reproduced the three supplied sample outputs. A separate breadth-first search agreed on all 5,294 solvable rightmost-1 vectors through N = 5. A reversed N = 40 instance also gave the expected 780 swaps.
+
+The program therefore returns the minimum swap count over the full published range through N = 40.

@@ -1,0 +1,165 @@
+{
+  "acceptance_checks": 72,
+  "cases": {
+    "artifact-publication": {
+      "base_failed": [
+        "test_corruption_and_repair_are_atomic",
+        "test_empty_and_round_trip",
+        "test_invalid_publication_preserves_manifest",
+        "test_load_rechecks_and_normalizes_failures",
+        "test_manifest_replacement"
+      ],
+      "base_passed": 1,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "budget-reservations": {
+      "base_failed": [
+        "test_conflicting_eid",
+        "test_duplicate_deliveries_both_outcomes",
+        "test_invalid_inputs",
+        "test_lifecycle_and_zero_hold",
+        "test_overrun_and_isolation"
+      ],
+      "base_passed": 1,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "capped-allocation": {
+      "base_failed": [
+        "test_exact_large_remainders_and_totals",
+        "test_reject_invalid_without_mutation",
+        "test_remainder_and_stable_ties",
+        "test_saturate_and_redistribute",
+        "test_successive_binding"
+      ],
+      "base_passed": 1,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "dag-dispatch": {
+      "base_failed": [
+        "test_downstream_longest_path",
+        "test_invalid_graph_even_if_done",
+        "test_invalid_state_and_oversize_pending",
+        "test_max_not_sum_across_fanout",
+        "test_running_and_skip",
+        "test_snapshot_and_ties"
+      ],
+      "base_passed": 0,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "journal-replay": {
+      "base_failed": [
+        "test_bad_committed_records",
+        "test_repair_preserves_prefix",
+        "test_syncs_committed_record",
+        "test_valid_uncommitted_tail"
+      ],
+      "base_passed": 2,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "json-frames": {
+      "base_failed": [
+        "test_all_splits_and_coalescing",
+        "test_eof_states",
+        "test_exact_limit_and_early_length_fail",
+        "test_exact_unicode_encoding",
+        "test_malformed_permanent",
+        "test_object_finite_and_limit_validation"
+      ],
+      "base_passed": 0,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "layered-profiles": {
+      "base_failed": [
+        "test_diamond_applies_ancestor_once",
+        "test_inputs_do_not_alias_return",
+        "test_markers_on_new_and_replaced_subtrees",
+        "test_null_and_list_replacement",
+        "test_order_and_last_override",
+        "test_reachable_failures_only"
+      ],
+      "base_passed": 0,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "lease-fencing": {
+      "base_failed": [
+        "test_aba_and_boundary",
+        "test_bad_ttl_no_mutation",
+        "test_busy_including_same_owner",
+        "test_missing_or_expired",
+        "test_parallel_claim_rounds"
+      ],
+      "base_passed": 1,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "paired-outcomes": {
+      "base_failed": [
+        "test_bad_row_identity_and_scores",
+        "test_conflicts_even_if_void",
+        "test_earliest_admissible_not_best",
+        "test_ignored_score_missing_and_reversed_arms",
+        "test_timeout_censors"
+      ],
+      "base_passed": 1,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "pooled-covariance": {
+      "base_failed": [
+        "test_empty_singleton",
+        "test_offset_stability",
+        "test_validation_before_mutation"
+      ],
+      "base_passed": 3,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "span-attribution": {
+      "base_failed": [
+        "test_async_extent_and_nested",
+        "test_cycles_and_missing_parents",
+        "test_direct_parent_only_and_roots",
+        "test_invalid_duplicate_extents",
+        "test_union_of_sibling_spans"
+      ],
+      "base_passed": 1,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    },
+    "watermark-windows": {
+      "base_failed": [
+        "test_conflict_and_retention",
+        "test_edges_and_negative_time",
+        "test_independent_json_resume",
+        "test_open_older_than_watermark",
+        "test_order_and_backwards",
+        "test_width_validation"
+      ],
+      "base_passed": 0,
+      "reference_ok": true,
+      "reference_passed": 6,
+      "tests": 6
+    }
+  },
+  "manifest_sha256": "f46c14e467c49ad3124085ee13ed6a0d72367889fff66ce0d71c283bcc69d54f",
+  "tasks": 12,
+  "verified": true
+}

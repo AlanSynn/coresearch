@@ -1,0 +1,7 @@
+I proved the statement for every n > 2 outside the six residue classes 1, 121, 169, 289, 361, and 529 modulo 840. The remaining obligation reduces to prime denominators in those six classes, because multiplying all three unit-fraction denominators by k preserves positivity, strict order, and the identity for the new input kn.
+
+The proof supplies explicit witnesses on arithmetic progressions. For example, if n = 7k + 10, set x = 2k + 3, y = 2n, and z = 2nx. Then 7x = 2n + 1, which gives 4/n = 1/x + 1/y + 1/z. Lean checks analogous identities and the strict inequalities for the other progressions. A finite check on residues modulo 840 proves that these constructions, together with multiples of solved inputs, cover all classes claimed.
+
+The local checker accepted the constructions, the residue calculation, the scaling lemma, and the reduction. The prime case in the six remaining classes is still a placeholder, and I have no counterexample.
+
+FINAL: UNRESOLVED

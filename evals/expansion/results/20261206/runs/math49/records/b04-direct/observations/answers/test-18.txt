@@ -1,0 +1,33 @@
+One lower bound is (nge 6). Rotate so that (c>0) and put (b=2r). A partial isometry with the stated range is nonunitary and has, relative to its initial space and its orthogonal complement, the form
+[
+A=egin{pmatrix}B&0\\ D&0end{pmatrix},qquad B^*B+D^*D=I_k,quad k=operatorname{rank}A<n.
+]
+In particular (0in W(A)). In fact (r>c): otherwise zero lies on a support line and some (operatorname{Re}(zA)) is semidefinite. Its zero bottom-right block forces (D=0), giving a direct sum of a unitary and zero with polygonal range.
+
+For (|w|=1), the largest eigenvalue of (ar wA+wA^*) is (t=b+c(w+w^{-1})>0). Taking the Schur complement of (tI) on the bottom block shows
+[
+detig[(mu I-B^*)(lambda I-B)-Iig]=0,
+qquad lambda=wt=c+bw+cw^2,quad mu=w^{-1}t=c+b/w+c/w^2 .
+]
+This Laurent polynomial identity continues to (w
+e 0). Near (w=0), ((mu I-B^*)^{-1}=mu^{-1}I+O(w^4)). Thus (lambda-mu^{-1}=c+bw+O(w^2)) is an eigenvalue of (B+O(w^4)). Consequently (c) is an eigenvalue of (B) with algebraic multiplicity at least four. Indeed, the determinant of ((lambda-mu^{-1})I-B) is (O(w^4)) by multilinearity and boundedness; its vanishing order is exactly the algebraic multiplicity of (c). This leaves (n=5,k=4) as the only possibility below six.
+
+In that case (A) has defect one, and its eigenvalues are (0,c,c,c,c), with (0<c<1) since (c+rle1). Complete (A) by one row and column to a unitary, and multiply the last row by a phase. These completions have characteristic polynomials
+[
+N(z)-alpha H(z),qquad N(z)=z^2(z-c)^4,quad H(z)=(1-cz)^4,quad |alpha|=1.
+]
+Indeed the term independent of the row phase is (zdet(zI-A)) by expansion, and self-inversiveness of the characteristic polynomial of a unitary identifies the phase coefficient as its reversed conjugate, up to a fixed phase. The six roots are distinct: the phase of (N/H=z^2((z-c)/(1-cz))^4) increases strictly around the unit circle. For any two adjacent roots (u,v), the chord joining them supports (W(A)). The compression lies in the convex hull of the six roots, and the two-dimensional span of the endpoint eigenvectors meets the five-dimensional compression subspace, giving a point of (W(A)) on the chord.
+
+Tangency of this chord to the circle centered at (c) gives
+[
+T(u,v)=(u+v-c-cuv)^2-b^2uv=0.
+]
+This follows by measuring the distance from (c) to the line (z+uvar z=u+v). Infinitely many such pairs satisfy (N(u)H(v)-H(u)N(v)=0). The polynomial (T) is irreducible: as a quadratic in (v) its discriminant is (b^2u[b^2u-4(u-c)(1-cu)]), with a simple zero at (u=0), and its coefficients have no common factor. Thus the other polynomial vanishes on all of (T=0). At (u=c), one root besides zero is (v=b^2c/(1-c^2)^2). As (H(c)
+e0), this nonzero root must be a zero of (N), hence equals (c). This gives (b=1-c^2).
+
+Finally take an invariant two-dimensional Schur subspace with both eigenvalues (c). Its restriction (L) has (operatorname{rank}(I-L^*L)le1), by compression of (I-A^*A). An upper triangular form for (L) therefore has off-diagonal entry of modulus (1-c^2), by the vanishing determinant of (I-L^*L). Its range is the same disk as (W(A)). In block form (A=left(egin{smallmatrix}L&E\\0&Fend{smallmatrix}
+ight)), each maximal support eigenvector of (operatorname{Re}(wL)) also maximizes for (operatorname{Re}(wA)), forcing (E^*) to annihilate it. These vectors span the two-dimensional subspace as (w) varies, so (E=0). The restriction would be an invertible partial isometry, hence unitary, a contradiction.
+
+I have not established existence in dimension six or higher, or ruled it out in all dimensions, so the least dimension remains open in this argument.
+
+FINAL: No example exists for (nle5); the exact answer is unresolved here.

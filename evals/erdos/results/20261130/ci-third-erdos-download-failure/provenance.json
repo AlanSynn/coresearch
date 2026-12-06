@@ -1,0 +1,15 @@
+{
+  "workflow_run_id": 46505288169,
+  "job_id": 142153788013,
+  "artifact_id": 15420321797,
+  "commit": "8b4f5fa170cf1fd95ba062b86ef144d8a4725e60",
+  "workflow_url": "https://github.com/AlanSynn/coresearch/actions/runs/46505288169",
+  "artifact_sha256": "8a5d0d6f092e248043d710f5695b43eaf435ca0ef3278107983f97130142724f",
+  "outcome": "unverified",
+  "benchmark_attempts": 0,
+  "notes": [
+    "Mathlib cache setup downloaded 431 bytes for leantar 0.1.16; tar rejected the archive.",
+    "This stopped image build before Comparator control execution.",
+    "The same erdos profile image had built successfully on both previous checkpoints; one unchanged-code retry is warranted."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "batch": "b02-driver",
+  "source_ref": "/root/cj48_02_driver",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T04:57:45.503969+00:00",
+  "finished_at": "2026-12-06T04:59:41.489857+00:00",
+  "deadline_at": "2026-12-06T05:08:04.861743+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 115.985888,
+  "observed_elapsed_seconds": 115.985888,
+  "assignment_sha256": "b560ff2844975cf62496cbb11cea96f6a74333c471944b15a320e68481898012",
+  "packet_sha256": "faebcfa01ae9a329805679087642400221439474a0a906a4d8e34adc68f991bf",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "2011-round_2-spinning_blade": {
+      "response_file": "answers/2011-round_2-spinning_blade.txt",
+      "response_sha256": "19aa8bb634a6730ced1f78354b5b63bed75183eb4282b0207fab4a271fe785dd",
+      "artifacts": [
+        {
+          "file": "artifacts/2011-round_2-spinning_blade/candidate.json",
+          "bytes": 2976,
+          "sha256": "be8efd98c74ca779dc3ce70bc7e1286480b616f2f7c2c30d31e00285c9dba9cf",
+          "source_mtime_ns": 1796533181426021504,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1465,
+      "response_mtime_ns": 1796533173163159914,
+      "reason": null
+    }
+  }
+}

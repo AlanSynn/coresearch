@@ -1,0 +1,24 @@
+For (s=1) the even subsequence always converges. More generally one can prove asymptotic agreement of consecutive even iterates for every (s).
+
+Write (P_y) for the monic degree-(s) polynomial minimizing (|P(A)y|_2), and (d(y)) for that minimum. A nonterminating residual has more than (s) distinct eigenvalues in its support, since otherwise the block can solve exactly by polynomial interpolation. Orthogonality of the new residual to the old Krylov space implies
+[
+ y_{k+1}=(-1)^s P_{y_k}(A)y_k/d(y_k).
+]
+Indeed the residual polynomial has constant term one and satisfies the orthogonality defining the monic orthogonal polynomial, up to scale. Its monic version has (s) roots in the positive spectral interval (the usual sign-change argument: multiplying the factors at its sign changes gives a polynomial of lower degree with nonzero inner product unless there are (s) such changes). Thus its constant term has sign ((-1)^s).
+
+Set (d_k=d(y_k)). Since (y_{k+1}) is orthogonal to (A^j y_k) for (0le j<s), symmetry gives
+[
+ d_{k+1}langle y_{k+2},y_k
+angle
+ =(-1)^slangle P_{y_{k+1}}(A)y_{k+1},y_k
+angle
+ =(-1)^slangle y_{k+1},P_{y_k}(A)y_k
+angle=d_k.
+]
+Consequently (0<d_0le d_kle|A^s|), and (|y_{k+2}-y_k|	o0).
+
+For (s=1), (P_y(t)=t-y^	op Ay) and (d(y)^2) is the variance of the spectral distribution of (y). Every cluster point has the same positive variance (d_infty^2), so the normalized update is continuous there. The preceding identity implies each cluster point (u) returns to itself in two updates. Hence (u) is annihilated by a monic quadratic minus a constant (compose the two update polynomials). Its support consists of exactly two eigenvalues (alpha,eta). Their squared weights (w,1-w) obey (w(1-w)(eta-alpha)^2=d_infty^2), allowing only finitely many choices. In each eigenspace every iterate is a scalar multiple of the original projection, so there are finitely many possible signed cluster vectors altogether. A bounded sequence with successive distances tending to zero cannot have a finite cluster set of size greater than one: eventually it stays within disjoint small neighborhoods of that set and cannot jump between them. Applying this to the even iterates proves convergence.
+
+For larger (s), a two-cycle can have more than two supported eigenvalues, and a fixed value of (d) need not discretize its weights. I have neither a nonconvergent example nor a proof of convergence in that case.
+CHECK: Establish convergence to a single two-cycle for higher block degrees, or exhibit a nonterminating orbit with two distinct even cluster points.
+FINAL: The minimum is at least 2 if finite. Its exact value remains unresolved here.

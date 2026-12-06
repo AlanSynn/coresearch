@@ -1,0 +1,5 @@
+FINAL: Implemented verified blob storage and atomic manifest publication in blobs.py and bundles.py. A rejected publication preserves the previous manifest byte for byte.
+
+fetch validates the digest spelling and hashes the bytes it reads. put repairs a corrupt blob by replacing its directory entry. publish snapshots the input mapping, checks its names and every referenced blob, then replaces current.json. Both writers close a unique temporary file in the destination directory before replacement. load parses the current manifest and verifies its referenced bytes on every call.
+
+Offline tests paused two independent writers just before replacement and observed distinct, fully written temporary files while the old manifest or corrupt blob was still visible. After replacement, hard links retained the old bytes and the temporary files were gone. Two writers also made 150 publications while two readers performed 400 loads, each returning one complete manifest. Additional tests covered malformed and missing data, exact byte preservation after rejection, cleanup after a simulated replacement failure, string and Path roots, and empty publication in a new root.

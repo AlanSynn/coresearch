@@ -1,0 +1,3 @@
+Updated `journal.py` to validate newline-committed records in sequence and ignore any unterminated bytes. Appending validates the existing records and encodes the new event before opening the file for writing. It trims the torn tail, preserves the committed bytes, writes one record, then flushes and calls `fsync`.
+
+Offline tests passed for missing and empty files, Unicode events, CRLF records, valid and invalid UTF-8 tails, malformed committed records, and invalid new events. I checked that rejected appends preserved the original bytes and that the complete record was visible through a separate file handle when `fsync` ran.

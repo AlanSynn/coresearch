@@ -1,0 +1,13 @@
+Implemented `solution.py` for both datasets. It computes the maximum guaranteed travel time in O((K + 1)(N + M) log N) time and O(N + M) space per case.
+
+Split each vertex into an arrival and a departure. Crossing that vertex costs 1 plus its obstruction indicator. An original edge connects a departure to a neighboring arrival for zero cost. The destination is its arrival node, so crossing the entrance counts and crossing the destination is unnecessary.
+
+For a proposed integer time D, minimize the number of obstructions needed to reach it. Introduce node potentials p and obstruction variables x in [0, 1]. Impose p(v) - p(u) <= 1 + x on each split arc, a bound of zero on the other arcs, and p(t) - p(s) >= D. Feasible potentials certify that every path takes at least D, and shortest-path distances provide such potentials whenever the requirement holds. This relaxation has an integral optimum. Its potential columns form a transposed node-arc incidence matrix, including the required distance as a return arc. Each obstruction column occurs in one split-arc row, and its bound rows are unit rows. These operations preserve total unimodularity.
+
+Let F(q) be the minimum cost of routing q units from entrance to destination when the first unit crossing each vertex costs 1 and subsequent units cost 2. The dual of the potential program gives the minimum obstruction count as max over q of qD - F(q). To see the costs, a dual flow f on a split arc contributes its base cost f, plus max(0, f - 1) from minimizing (1 - f)x over [0, 1]. The required-distance constraint contributes qD and closes the flow into a circulation. Integral capacities and the two parallel marginal-cost arcs allow integer q.
+
+It follows that D is attainable with K obstructions exactly when qD - F(q) <= K for every q, within the upper bound of twice the unobstructed distance. The implementation computes F by successive shortest augmenting paths with reduced costs. Its integer marginal costs are nondecreasing. If the (K + 1)st marginal cost is below D, the first K + 1 units already give a deficit of at least K + 1. Otherwise later units cannot increase the deficit. Thus only K + 1 units are needed.
+
+Verification matched all five sample outputs exactly. An independent oracle enumerated every obstruction set and ran shortest paths for every budget on all 928 graphs with a reachable destination on two through five vertices and on 1,166 further random graphs on six through ten vertices. Four 100-vertex layered graph families also matched their independent closed-form answers for every budget.
+
+Conclusion. The implementation covers the full published limits and passed these sample, exhaustive, randomized, and maximum-size checks.

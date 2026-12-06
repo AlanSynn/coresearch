@@ -1,0 +1,23 @@
+I can exclude $s=1$ and give a restriction on any counterexample for general $s$. I do not establish whether a counterexample exists for $s\ge2$.
+
+Let the spectral support of $y$ be the distinct eigenvalues at which its orthogonal projection is nonzero. Along an infinite orbit there are at least $s+1$ such eigenvalues at every step: otherwise a polynomial of degree at most $s$ with constant term one could annihilate the residual and give termination. All the iterates are polynomials in $A$ applied to $r_0$, so only the single direction of the original projection at each eigenvalue can occur, with either sign.
+
+Let $Q_y$ be the monic degree-$s$ polynomial minimizing $\|Q(A)y\|_2$ and let $g(y)$ denote this minimum. Its vector is orthogonal to $y,Ay,\dots,A^{s-1}y$. The first-order optimality conditions of the restart give exactly the same orthogonality for $r_{k+1}$, whose residual polynomial has constant term one. Consequently that polynomial is $Q_{y_k}/Q_{y_k}(0)$. The monic orthogonal polynomial $Q_y$ has $s$ roots in the positive spectral interval: otherwise the product of its distinct interior sign-changing factors would be a lower-degree polynomial whose product with $Q_y$ has constant sign and is nonzero somewhere on the support, contradicting orthogonality. Hence $\operatorname{sign} Q_y(0)=(-1)^s$. Write $F(y)=(-1)^s Q_y(A)y/g(y)$; then $y_{k+1}=F(y_k)$.
+
+Symmetry of $A$ and orthogonality imply the identity
+\[
+ g(y_{k+1})\langle y_{k+2},y_k\rangle
+ =(-1)^s\langle y_{k+1},Q_{y_{k+1}}(A)y_k\rangle
+ =(-1)^s\langle y_{k+1},Q_{y_k}(A)y_k\rangle=g(y_k),
+\]
+because the difference of the two monic polynomials has degree less than $s$. Thus $g(y_k)$ increases weakly to some $L\ge g(y_0)>0$ (it is bounded by $\|A\|^s$), and $\|y_{k+2}-y_k\|\to0$. At each cluster point $y$, the minimum defining $g$ is upper semicontinuous as an infimum of continuous functions, so $g(y)\ge L>0$ and its support has at least $s+1$ points. The normal equations for the coefficients of $Q_y$ are nonsingular there. Continuity now gives $g(y)=g(F(y))=L$ and $F^2(y)=y$. Therefore
+\[
+ [Q_{F(y)}(A)Q_y(A)-L^2 I]y=0.
+\]
+The polynomial here is monic of degree $2s$, so every such cluster point has at most $2s$ spectral points.
+
+For $s=1$ this leaves exactly two points $\lambda_i,\lambda_j$. If $p$ is the squared spectral weight on the first, the monic linear minimizer subtracts the weighted mean and the squared minimum is the variance. Thus $p(1-p)(\lambda_i-\lambda_j)^2=L^2$. There are at most two possible weights per pair, finitely many pairs, and only finitely many possible signs in the fixed eigendirections. The even subsequence has finitely many cluster points. Since its successive differences tend to zero, it converges: disjoint small neighborhoods of distinct cluster points could not be visited successively without creating a cluster point outside them.
+
+For any $s$, if the orbit ever reaches exactly $s+1$ spectral points, the next even-step iterate is identical to the current one. Indeed, in this $(s+1)$-dimensional spectral span both $y_k$ and $y_{k+2}$ are perpendicular to $\mathcal K_s(A,y_{k+1})$, and the displayed inner-product identity selects the positive sign. For $s\ge2$ the cluster-support bound alone permits a continuum of limiting weights at a fixed $L$, so the finiteness argument above does not establish general convergence.
+
+FINAL: Unresolved. Any finite answer is at least 2.

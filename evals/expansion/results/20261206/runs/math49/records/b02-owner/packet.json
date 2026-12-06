@@ -1,0 +1,63 @@
+{
+  "batch": "b02-owner",
+  "block": "b02",
+  "role": "owner",
+  "requests": [
+    {
+      "id": "396d69aa93ae441899062c9ad8deff4e",
+      "item_id": "test-22",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(\\mathbb F_2=\\{0,1\\}\\) be the field with arithmetic modulo \\(2\\). Let \\(V\\) be the vector space of all matrices \\(A=(a_{ij})\\in\\mathbb F_2^{5\\times6}\\) satisfying \\(a_{ij}=0\\) whenever \\(2\\leq i\\leq5\\) and \\(5\\leq j\\leq6\\), with all other entries unrestricted. What is the largest possible dimension over \\(\\mathbb F_2\\) of a linear subspace \\(C\\subseteq V\\) such that every nonzero matrix in \\(C\\) has rank at least \\(3\\), with rank computed over \\(\\mathbb F_2\\)?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "16899586ea96b6c188174e926accbded45e0398b0a7e1ea0983d3bd21423d701",
+      "dispatched_at": "2026-12-06T04:28:22.143+00:00",
+      "group": "adaptive"
+    },
+    {
+      "id": "bfd55e48cdbb47a4b1c2d5144aa409a2",
+      "item_id": "test-23",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork in Euclidean \\(\\mathbb R^3\\). A tetrahedron is nondegenerate when its four vertices are affinely independent, and it is regular when its six edge lengths have a common positive value.\n\nFor a nondegenerate tetrahedron \\(T=ABCD\\), let \\(\\theta_{XY}\\in(0,\\pi)\\) be the interior dihedral angle along an edge \\(XY\\). If \\(Z\\) is a vertex not on that edge, denote by \\((XY)_Z\\) the one of the two internal trisecting planes through \\(XY\\) adjacent to the face \\(XYZ\\): its angular distance from that face, measured inside the interior dihedral wedge, is \\(\\theta_{XY}/3\\). Define the Morley tetrahedron \\(\\mathcal M(T)=A'B'C'D'\\) by\n\\[\n\\begin{aligned}\nA'&=(BC)_D\\cap(CD)_B\\cap(DB)_C,\\\\\nB'&=(AC)_D\\cap(CD)_A\\cap(DA)_C,\\\\\nC'&=(AB)_D\\cap(BD)_A\\cap(DA)_B,\\\\\nD'&=(AB)_C\\cap(BC)_A\\cap(CA)_B.\n\\end{aligned}\n\\]\nEach displayed intersection consists of a single point.\n\nIdentify two tetrahedra when a similarity \\(x\\mapsto rQx+t\\), where \\(r>0\\), \\(Q\\) is an orthogonal real \\(3\\times3\\) matrix, and \\(t\\in\\mathbb R^3\\), maps the vertex set of one onto that of the other; vertex labels are ignored.\n\nDetermine the number of similarity classes of nondegenerate, nonregular tetrahedra \\(T\\) such that \\(\\mathcal M(T)\\) is regular and some Euclidean isometry other than the identity maps the vertex set of \\(T\\) onto itself.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "2e360e027d63c044495ddd0ee285fabfccef657fd4f53be14648a73dfa3c3b2d",
+      "dispatched_at": "2026-12-06T04:28:22.147+00:00",
+      "group": "adaptive"
+    },
+    {
+      "id": "4571f630fe804494a1bdc29950ef7edc",
+      "item_id": "supp-07",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nUp to isomorphism, how many skew left braces exist whose additive group is isomorphic to the infinite dihedral group?\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "6c3f0c9fd48cb47be6428aedc392e4ebc98399670c771d6b82c0ef2a2c7a3dd8",
+      "dispatched_at": "2026-12-06T04:28:22.149+00:00",
+      "group": "adaptive"
+    },
+    {
+      "id": "42880da161604316b509707e0a569da8",
+      "item_id": "test-19",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a positive integer \\(s\\), consider the following iteration in exact real arithmetic. Let \\(n\\ge1\\), let \\(A\\in\\mathbb R^{n\\times n}\\) satisfy \\(A^\\top=A\\) and \\(v^\\top Av>0\\) for every nonzero \\(v\\in\\mathbb R^n\\), and choose \\(b,x_0\\in\\mathbb R^n\\). Define\n\\[\nx_*=A^{-1}b,\\qquad r_k=b-Ax_k,\\qquad \\|v\\|_A=(v^\\top Av)^{1/2}.\n\\]\nIf \\(r_k=0\\), terminate. Otherwise, set\n\\[\n\\mathcal K_s(A,r_k)=\\operatorname{span}\\{r_k,Ar_k,\\ldots,A^{s-1}r_k\\}\n\\]\nand let \\(x_{k+1}\\) be the unique minimizer of \\(\\|x_*-z\\|_A\\) over \\(z\\in x_k+\\mathcal K_s(A,r_k)\\). Each such minimization is one restart block, so \\(k\\) counts blocks. For a nonterminating orbit, define\n\\[\ny_k=\\frac{r_k}{\\|r_k\\|_2},\\qquad \\|v\\|_2=(v^\\top v)^{1/2}.\n\\]\nDetermine the smallest positive integer \\(s\\) for which there exist \\(n,A,b,x_0\\) as above such that \\(r_k\\ne0\\) for every \\(k\\ge0\\), but \\((y_{2k})_{k\\ge0}\\) does not converge in Euclidean norm. Return \\(+\\infty\\) if no such integer exists.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "1c34ada62ef5f1737ff628790061c13c33ccceaf59ee7df2dfb3b6e73897a872",
+      "dispatched_at": "2026-12-06T04:28:22.151+00:00",
+      "group": "adaptive"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/math49/packets/7029eeb13b2860b6c45b/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/math49/packets/7029eeb13b2860b6c45b/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "586502ae6e7509cbec6b8c45192098363da4a8df41b2fa05986ad0251d296901",
+  "packet_sha256": "bae1b780a3d77ae95400fd0e2aa89496868659c8318cf85b00388b1d4b6a327a",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/math49/packets/7029eeb13b2860b6c45b/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/math49/packets/7029eeb13b2860b6c45b/answers",
+  "shared_seconds_available": 960.0
+}

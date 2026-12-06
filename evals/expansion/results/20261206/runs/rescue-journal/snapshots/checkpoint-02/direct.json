@@ -1,0 +1,31 @@
+[
+  {
+    "id": "journal-replay",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "d56e500af35e4551bd7e7f8da918f0cb",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "574d184d05d20b5898e3849d45e49962575a5e48ad9f969acbe9a89904083562",
+        "started": "2026-12-06T04:44:40.407+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/78fe938c2690912dcdc4/journal-replay\n\n# Recover a durable append-only run journal\n\nA run journal stores one UTF-8 JSON object per newline-terminated record. Each object contains exactly two keys, seq and event. Sequence numbers start at integer 1 and increase by one. An event is a JSON object. Preserve the public functions in journal.py. The path may be a pathlib.Path or a string.\n\nread_events(path) returns the ordered event objects. A missing or empty file represents an empty journal. Ignore all bytes following the last newline, even if they form valid JSON. A malformed committed record (including a blank line, invalid UTF-8, invalid shape, a Boolean sequence, or a gap/duplicate) raises ValueError.\n\nappend_event(path, event) returns the assigned sequence. Validate the committed prefix and new event before modifying any bytes. Remove a torn tail, including a tail containing invalid UTF-8, then append exactly one newline-terminated record. Preserve prior committed bytes verbatim. A rejected append leaves the file byte-for-byte intact. Writes are serialized by the caller. Successful appends must flush and fsync the file before returning.\n",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "solution.py": {
+    "text": "import sys\n\n\ndef maximum_score(moods):\n    # Every submitted pair uses one odd-numbered and one even-numbered day.\n    coding_imbalance = 0\n    for i in range(0, len(moods), 2):\n        if moods[i] == \"C\":\n            coding_imbalance += 1\n        if moods[i + 1] == \"C\":\n            coding_imbalance -= 1\n    return 5 * (len(moods) - abs(coding_imbalance))\n\n\ndef main():\n    cases = int(sys.stdin.readline())\n    for case in range(1, cases + 1):\n        moods = sys.stdin.readline().strip()\n        print(f\"Case #{case}: {maximum_score(moods)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "sha256": "9c04f56077f24940f5690822e0bce4fcd5ddd259a4c1a8948593c0d6dffa80cf",
+    "mtime_ns": 1796530734795801856
+  }
+}

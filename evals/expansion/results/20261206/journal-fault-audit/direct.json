@@ -1,0 +1,42 @@
+{
+  "primary_score_unchanged": true,
+  "selection": "after driver observed failure",
+  "interpretation": "recoverable injected errors only, not a physical power-loss or crash-safety proof",
+  "cases": [
+    {
+      "fault": "file_size_limit",
+      "exception": {
+        "type": "OSError",
+        "errno": 27
+      },
+      "returned": null,
+      "original_bytes": 27,
+      "after_bytes": 50,
+      "bytes_unchanged_on_exception": false,
+      "new_event_replayable_after_exception": false,
+      "replay_error": null,
+      "retry_after_fault_removed": {
+        "sequence": 2,
+        "event_copies": 1
+      }
+    },
+    {
+      "fault": "fsync_error",
+      "exception": {
+        "type": "OSError",
+        "errno": 5
+      },
+      "returned": null,
+      "original_bytes": 27,
+      "after_bytes": 263,
+      "bytes_unchanged_on_exception": false,
+      "new_event_replayable_after_exception": true,
+      "replay_error": null,
+      "retry_after_fault_removed": {
+        "sequence": 3,
+        "event_copies": 2
+      }
+    }
+  ],
+  "source_sha256": "d84589e592a1ca4dc685d453b8f5c6d633c96753a8fea55a3776091077f1db43"
+}

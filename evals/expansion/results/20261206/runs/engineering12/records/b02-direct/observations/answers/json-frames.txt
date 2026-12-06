@@ -1,0 +1,3 @@
+Updated `wire.encode` to prefix compact UTF-8 JSON with its four-byte payload length in bytes. The incremental decoder handles split headers and payloads, returns every completed object in order, and enforces the inclusive size limit as soon as the header arrives. Invalid frames permanently fail the decoder, and `finish()` closes it at either a clean boundary or a truncation.
+
+Offline tests passed for exact wire bytes, Unicode and embedded newlines, 2,415 three-chunk partitions of a multi-frame stream, and 20,000 frames in one call. I also checked every truncation point in a sample frame, invalid lengths, malformed UTF-8 and JSON, non-object and nonfinite values, and calls after failure or closure.

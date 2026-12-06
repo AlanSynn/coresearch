@@ -1,0 +1,36 @@
+{
+  "batch": "b01-driver",
+  "source_ref": "/root/cj48_01_driver",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T04:26:17.279967+00:00",
+  "finished_at": "2026-12-06T04:28:21.624578+00:00",
+  "deadline_at": "2026-12-06T04:35:34.978622+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 124.344611,
+  "observed_elapsed_seconds": 124.344611,
+  "assignment_sha256": "d84801601bcfacfff5c1496a2f84a3612c99ef13484fdb1cb80811958a4a5755",
+  "packet_sha256": "f8a946900b07c861c92a2d6973c975f4e56147412bf1f6a50e4355f3acdb02a9",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "2015-world_finals-taking_over_the_world": {
+      "response_file": "answers/2015-world_finals-taking_over_the_world.txt",
+      "response_sha256": "4b1acccad960e9192c13199b83595a1ed5d28c4a83973b26e0bbbdcdd7906bdd",
+      "artifacts": [
+        {
+          "file": "artifacts/2015-world_finals-taking_over_the_world/candidate.json",
+          "bytes": 3468,
+          "sha256": "366f3169531294048b7d1ff794618c334f45fbabe7b8c840cd3b24e3cdf3f909",
+          "source_mtime_ns": 1796531301559124067,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1322,
+      "response_mtime_ns": 1796531281791067933,
+      "reason": null
+    }
+  }
+}

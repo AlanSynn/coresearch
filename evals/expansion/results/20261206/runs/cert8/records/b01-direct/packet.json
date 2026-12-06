@@ -1,0 +1,63 @@
+{
+  "batch": "b01-direct",
+  "block": "b01",
+  "role": "direct",
+  "requests": [
+    {
+      "id": "3c63e12d942e4b28a18306796759bfc5",
+      "item_id": "cert-08",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nExhibit the three strictly positive rational side lengths a,b,c of a right triangle of area 157, with c the hypotenuse. Verify a^2+b^2=c^2 and a*b=314 exactly. FINAL: a JSON array of three rational pairs [[numerator(a),denominator(a)],[numerator(b),denominator(b)],[numerator(c),denominator(c)]], with each denominator a positive integer. Any exact triangle satisfying the equations is accepted.",
+      "prompt_sha256": "b956568648de6f04110d044e777f9a1dfa1c8f9205773895ee3bb14826512e61",
+      "dispatched_at": "2026-12-06T04:17:28.549+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "ff0a0f5839c443dc88158da67288d405",
+      "item_id": "cert-06",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet a=x+y, b=y+z and c=z. Set F=a^4 b^2 + a^2 b^4 + c^6 - 3 a^2 b^2 c^2. Refute the claim that F is a sum of squares of real homogeneous cubics by constructing an integer-valued functional on the degree-six monomial basis. Give integers L(x^i y^j z^k), i+j+k=6, such that L(F)<0 and the 10-by-10 matrix with entries L(m m') over all degree-three monomials m,m' is positive semidefinite. These conditions prove L(p^2)>=0 for every real homogeneous cubic p. FINAL: the JSON array of 28 integers in order of increasing i=0,...,6, then increasing j=0,...,6-i with k=6-i-j.",
+      "prompt_sha256": "54ecfbee09023da11c0342413238f55ee288c36754175db13f91376566091457",
+      "dispatched_at": "2026-12-06T04:17:28.552+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "cfa5ffeb0065434db7a9d17c53e4dc9c",
+      "item_id": "cert-01",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConstruct a set D of 17 distinct residues in Z/273Z such that every nonzero residue occurs exactly once as d-e among the ordered pairs of distinct elements of D. Give an explicit certificate. FINAL: a JSON array of the 17 integer representatives in [0,272].",
+      "prompt_sha256": "2537d2c5713f91a54938f35a66142970fbc76989e2b70efcb313b9ca929f485d",
+      "dispatched_at": "2026-12-06T04:17:28.554+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "66f1c29573da4e8398d982fd84aa3d3e",
+      "item_id": "cert-07",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nCertify that a set of unit vectors in R^8 with inner products at most 1/2 between distinct vectors has size at most 240. Use a monic polynomial F of degree at most 6 that splits over Q. Require F(t)<=0 throughout [-1,1/2]. Write F=sum f_k P_k in the normalized Gegenbauer basis for S^7, where P_0=1, P_1=t, and (k+5)P_k=(2k+4)tP_{k-1}-(k-1)P_{k-2} for k>=2. Require f_0>0, all f_k>=0, and F(1)/f_0<=240. The positive semidefiniteness of the matrices (P_k(<u,v>)) gives the asserted bound. FINAL: a JSON array of the rational roots of F, repeated according to multiplicity, writing each as [integer numerator, positive integer denominator].",
+      "prompt_sha256": "a4e3f1713877c207988b7fdc0905120ba1dbe974b2e08f7a999cf8e71119d304",
+      "dispatched_at": "2026-12-06T04:17:28.557+00:00",
+      "group": "direct"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/cert8/packets/616ed81fed1ee9263af8/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/cert8/packets/616ed81fed1ee9263af8/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "7a66c3155b0591a75f0c7e0b62c2d8ea9564adb9aece15645749ba59d4eca00b",
+  "packet_sha256": "244b77ce360cd60e87b708fdd624ebf60180b1b4a1fdf4e4091398494a2657b6",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/cert8/packets/616ed81fed1ee9263af8/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/cert8/packets/616ed81fed1ee9263af8/answers",
+  "shared_seconds_available": 960.0
+}

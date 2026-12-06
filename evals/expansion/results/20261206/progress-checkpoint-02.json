@@ -1,0 +1,91 @@
+{
+  "as_of": "2026-12-06T04:45:45.972497+00:00",
+  "cohorts": {
+    "math49": {
+      "label": "Integer agreement",
+      "planned_tasks": 49,
+      "sealed_initial_task_assignments": 16,
+      "host_invocations_started": 4,
+      "host_invocations_sealed": 4,
+      "in_budget_responses": 16,
+      "initial_pairs_sealed": 8,
+      "closed_task_pairs": 8,
+      "closed_blocks": [
+        "b01",
+        "b02"
+      ]
+    },
+    "cert8": {
+      "label": "Exact certificates",
+      "planned_tasks": 8,
+      "sealed_initial_task_assignments": 8,
+      "host_invocations_started": 3,
+      "host_invocations_sealed": 2,
+      "in_budget_responses": 8,
+      "initial_pairs_sealed": 4,
+      "closed_task_pairs": 4,
+      "closed_blocks": [
+        "b01"
+      ]
+    },
+    "engineering12": {
+      "label": "Research-harness implementation",
+      "planned_tasks": 12,
+      "sealed_initial_task_assignments": 12,
+      "host_invocations_started": 6,
+      "host_invocations_sealed": 6,
+      "in_budget_responses": 14,
+      "initial_pairs_sealed": 6,
+      "closed_task_pairs": 6,
+      "closed_blocks": [
+        "b01",
+        "b02"
+      ]
+    },
+    "erdos68": {
+      "label": "Erdos complete targets",
+      "planned_tasks": 68,
+      "sealed_initial_task_assignments": 8,
+      "host_invocations_started": 3,
+      "host_invocations_sealed": 2,
+      "in_budget_responses": 8,
+      "initial_pairs_sealed": 4,
+      "closed_task_pairs": 4,
+      "closed_blocks": [
+        "b01"
+      ]
+    },
+    "codejam48": {
+      "label": "Official Code Jam acceptance",
+      "planned_tasks": 48,
+      "sealed_initial_task_assignments": 6,
+      "host_invocations_started": 3,
+      "host_invocations_sealed": 3,
+      "in_budget_responses": 7,
+      "initial_pairs_sealed": 3,
+      "closed_task_pairs": 3,
+      "closed_blocks": [
+        "b01"
+      ]
+    }
+  },
+  "active": [
+    {
+      "run": "cert8",
+      "batch": "b02-direct",
+      "source": "/root/cert8_02_direct",
+      "deadline": "2026-12-06T04:59:21.683640+00:00",
+      "response_files": 2
+    },
+    {
+      "run": "erdos68",
+      "batch": "b02-direct",
+      "source": "/root/e68_02_direct",
+      "deadline": "2026-12-06T04:52:38.268713+00:00",
+      "response_files": 3
+    }
+  ],
+  "queued": [],
+  "provider_tokens": null,
+  "transport": "session-hosted, not authenticated native Codex"
+}

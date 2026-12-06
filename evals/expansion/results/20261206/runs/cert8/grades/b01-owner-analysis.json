@@ -1,0 +1,103 @@
+{
+  "plan_sha256": "d46c230f87fb2c4147f084077567b459982ee9d8e645b6e5080f9e7bdf7f495a",
+  "kind": "math",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 8,
+  "rows": [
+    {
+      "id": "cert-08",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "925bf087e63e4dbe4a4d8f43adcccbcbdab6e53b24f3e4a3d34c1e1be6ecf074",
+          "source_ref": "/root/cert8_01_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "cert-06",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "4d0dd9d2b1844c568bf90a08320131594c237a85f3ea5939e9ef0ac679da5be5",
+          "source_ref": "/root/cert8_01_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "cert-01",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "2c729189b3acaa23ae3712fbd9fbde9f92a8d1143dd67864c86543a202cd7aef",
+          "source_ref": "/root/cert8_01_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "cert-07",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "498c7bbb4289168d9ddfd388e1648998153ffaaa4e4eb0f580630bd0595d61a5",
+          "source_ref": "/root/cert8_01_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "no_in_budget_owner_submission": 4
+    },
+    "core": {
+      "verified_certificate": 4
+    }
+  },
+  "paired": {
+    "core_only": 4
+  }
+}

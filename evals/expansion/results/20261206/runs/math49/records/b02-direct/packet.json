@@ -1,0 +1,63 @@
+{
+  "batch": "b02-direct",
+  "block": "b02",
+  "role": "direct",
+  "requests": [
+    {
+      "id": "007cb043cbfe4846a08e3af1e3a7a197",
+      "item_id": "test-22",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet \\(\\mathbb F_2=\\{0,1\\}\\) be the field with arithmetic modulo \\(2\\). Let \\(V\\) be the vector space of all matrices \\(A=(a_{ij})\\in\\mathbb F_2^{5\\times6}\\) satisfying \\(a_{ij}=0\\) whenever \\(2\\leq i\\leq5\\) and \\(5\\leq j\\leq6\\), with all other entries unrestricted. What is the largest possible dimension over \\(\\mathbb F_2\\) of a linear subspace \\(C\\subseteq V\\) such that every nonzero matrix in \\(C\\) has rank at least \\(3\\), with rank computed over \\(\\mathbb F_2\\)?\n",
+      "prompt_sha256": "20b4d97098d4896338dc52648694a4a1bf45fc300fac67da8f059bb437e9db3f",
+      "dispatched_at": "2026-12-06T04:20:40.801+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "f9d3c1855dd643a8a903a262e64d768a",
+      "item_id": "test-23",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nWork in Euclidean \\(\\mathbb R^3\\). A tetrahedron is nondegenerate when its four vertices are affinely independent, and it is regular when its six edge lengths have a common positive value.\n\nFor a nondegenerate tetrahedron \\(T=ABCD\\), let \\(\\theta_{XY}\\in(0,\\pi)\\) be the interior dihedral angle along an edge \\(XY\\). If \\(Z\\) is a vertex not on that edge, denote by \\((XY)_Z\\) the one of the two internal trisecting planes through \\(XY\\) adjacent to the face \\(XYZ\\): its angular distance from that face, measured inside the interior dihedral wedge, is \\(\\theta_{XY}/3\\). Define the Morley tetrahedron \\(\\mathcal M(T)=A'B'C'D'\\) by\n\\[\n\\begin{aligned}\nA'&=(BC)_D\\cap(CD)_B\\cap(DB)_C,\\\\\nB'&=(AC)_D\\cap(CD)_A\\cap(DA)_C,\\\\\nC'&=(AB)_D\\cap(BD)_A\\cap(DA)_B,\\\\\nD'&=(AB)_C\\cap(BC)_A\\cap(CA)_B.\n\\end{aligned}\n\\]\nEach displayed intersection consists of a single point.\n\nIdentify two tetrahedra when a similarity \\(x\\mapsto rQx+t\\), where \\(r>0\\), \\(Q\\) is an orthogonal real \\(3\\times3\\) matrix, and \\(t\\in\\mathbb R^3\\), maps the vertex set of one onto that of the other; vertex labels are ignored.\n\nDetermine the number of similarity classes of nondegenerate, nonregular tetrahedra \\(T\\) such that \\(\\mathcal M(T)\\) is regular and some Euclidean isometry other than the identity maps the vertex set of \\(T\\) onto itself.",
+      "prompt_sha256": "2f788426408e174b4bf56203c165799b5639f343e374110629fcef93744f3255",
+      "dispatched_at": "2026-12-06T04:20:40.805+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "7a2bd257cec94941884aec7d0485fe1d",
+      "item_id": "supp-07",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nUp to isomorphism, how many skew left braces exist whose additive group is isomorphic to the infinite dihedral group?\n",
+      "prompt_sha256": "f42dbea1a1d20c760e1c3813a6a2197baaf77f8159c9637962c83601ba82da26",
+      "dispatched_at": "2026-12-06T04:20:40.809+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "ce25582d5c844154a3928716e8d26438",
+      "item_id": "test-19",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFor a positive integer \\(s\\), consider the following iteration in exact real arithmetic. Let \\(n\\ge1\\), let \\(A\\in\\mathbb R^{n\\times n}\\) satisfy \\(A^\\top=A\\) and \\(v^\\top Av>0\\) for every nonzero \\(v\\in\\mathbb R^n\\), and choose \\(b,x_0\\in\\mathbb R^n\\). Define\n\\[\nx_*=A^{-1}b,\\qquad r_k=b-Ax_k,\\qquad \\|v\\|_A=(v^\\top Av)^{1/2}.\n\\]\nIf \\(r_k=0\\), terminate. Otherwise, set\n\\[\n\\mathcal K_s(A,r_k)=\\operatorname{span}\\{r_k,Ar_k,\\ldots,A^{s-1}r_k\\}\n\\]\nand let \\(x_{k+1}\\) be the unique minimizer of \\(\\|x_*-z\\|_A\\) over \\(z\\in x_k+\\mathcal K_s(A,r_k)\\). Each such minimization is one restart block, so \\(k\\) counts blocks. For a nonterminating orbit, define\n\\[\ny_k=\\frac{r_k}{\\|r_k\\|_2},\\qquad \\|v\\|_2=(v^\\top v)^{1/2}.\n\\]\nDetermine the smallest positive integer \\(s\\) for which there exist \\(n,A,b,x_0\\) as above such that \\(r_k\\ne0\\) for every \\(k\\ge0\\), but \\((y_{2k})_{k\\ge0}\\) does not converge in Euclidean norm. Return \\(+\\infty\\) if no such integer exists.",
+      "prompt_sha256": "c8fa5d1c9383387666c59b1fdedc8ae0725219ea891e309b0268f4658063e291",
+      "dispatched_at": "2026-12-06T04:20:40.812+00:00",
+      "group": "direct"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/math49/packets/5b89496fc0142b35ac9c/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/math49/packets/5b89496fc0142b35ac9c/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "297ccbf07e5d4786e7548eef52baf115198a731bd1d3e431b23ed0564ecfa5ad",
+  "packet_sha256": "c9fb1325fde83f5568f3e4f28aa589b36a76397a3d28bd78efd1ee033301c345",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/math49/packets/5b89496fc0142b35ac9c/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/math49/packets/5b89496fc0142b35ac9c/answers",
+  "shared_seconds_available": 960.0
+}

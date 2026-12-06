@@ -1,0 +1,10 @@
+{
+  "source_ref": "/root/cj48_01_driver",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+  "launch_message_sha256": "d84801601bcfacfff5c1496a2f84a3612c99ef13484fdb1cb80811958a4a5755",
+  "at": "2026-12-06T04:26:17.279967+00:00",
+  "deadline_at": "2026-12-06T04:35:34.978622+00:00",
+  "basis": "operator pre-dispatch clock marker"
+}

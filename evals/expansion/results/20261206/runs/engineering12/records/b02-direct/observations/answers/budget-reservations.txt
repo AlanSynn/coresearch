@@ -1,0 +1,3 @@
+Updated `ledger.reconcile` to track holds and closed jobs by project and job. Settlement releases the full hold and records the actual charge, including charges that take availability below zero. Replay remembers accepted and rejected event IDs globally, ignores identical deliveries, and raises `ValueError` for conflicts or invalid inputs.
+
+Offline checks covered zero-value holds, project isolation, overspending, cancellation, closed jobs, ordered rejections, and unchanged inputs. I also compared 100 randomized event streams against an independent replay implementation. All checks passed.

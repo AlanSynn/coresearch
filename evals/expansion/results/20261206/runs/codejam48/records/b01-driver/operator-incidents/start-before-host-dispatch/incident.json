@@ -1,0 +1,7 @@
+{
+  "recorded_at": "2026-12-06T04:22:02.852070+00:00",
+  "kind": "undispatched_start_marker",
+  "reason": "Coordinator staged and pre-marked an adaptive driver before checking the three-worker concurrency limit. No collaboration spawn was made for this packet. Preserve the premature marker here; the actual dispatch will get its own marker. No answer or candidate existed and no model trial occurred under this marker.",
+  "actual_model_invocations": 0,
+  "response_files_present": []
+}

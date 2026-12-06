@@ -1,0 +1,9 @@
+The city collects the least revenue when each exiting passenger surrenders the most recently issued available card. solution.py implements this rule with a stack of (origin, passenger count) groups. It processes entries before exits at the same station, which permits a zero-distance fare when passengers meet there.
+
+For distance d the fare is F(d)=d(2N+1−d)/2. Suppose two available cards were issued at a≤b, the earlier exit is x≥b, and the other exit is y≥x. Using card a at x and b at y costs (b−a)(y−x) more than using b at x and a at y, by substitution in F. Thus an optimal assignment can always use the newest available card at the next exit. Induction establishes the rule for the whole train. The exchanges are realizable because passengers present at an exit station can swap their cards before anyone leaves.
+
+The program subtracts these minimum fares from the original fares using exact integers, then takes the result modulo 1000002013. Sorting the 2M events takes O(M log M) time. The stack operations take O(M) time in total because each match exhausts an entry group or an exit group. The event list and stack use O(M) space per case regardless of N and passenger counts.
+
+All three supplied sample outputs matched exactly. Independent enumeration of feasible card assignments agreed on all 3,523 passenger-trip multisets with two through five stations and one through five passengers, plus 200 random cases with up to seven passengers. A generated 20-case input with N=10^9, M=1000 and counts up to 10^9 matched the closed-form losses from 500 independent exchanges per case.
+
+FINAL: solution.py computes the maximum loss for both published datasets and passed the sample, exhaustive assignment checks, and large-count tests.

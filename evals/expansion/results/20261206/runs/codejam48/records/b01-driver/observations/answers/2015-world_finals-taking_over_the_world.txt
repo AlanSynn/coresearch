@@ -1,0 +1,7 @@
+The flow bound and the early stopping rule are correct. If the current integer upper bound is U after q units of flow, then K + C(q) ≥ qU. Once the next marginal cost is at least U, all later marginals are at least U by convexity of the minimum flow cost, so no later flow can lower the bound. For unobstructed distance d, fully paid flow costs at least 2d per unit, and the free room arcs can save at most N−1 in total. Thus C(N) ≥ 2dN−(N−1), which forces an integer marginal of at least 2d within N augmentations.
+
+I checked a six-room graph with corridors 0–1, 0–2, 1–3, 1–4, 2–3, 3–5, and 4–5, with budget 2. The implementation first sent flow along 0–1–3–5 at cost 3. The second augmentation used the reverse of the 1–3 corridor arc to reroute the two units along 0–1–4–5 and 0–2–3–5. Its marginal cost was 4, and the returned delay of 4 matched exhaustive enumeration.
+
+All sample lines matched, as did 1,617 additional graph and budget comparisons against exhaustive obstruction subsets. A generated input with 100 copies of the 100-vertex complete graph minus the entrance-to-target edge ran in 5.82 seconds. With budget 98, every answer was 3 as expected, since forcing a delay of 4 would require obstructing the entrance and all 98 intermediate rooms.
+
+ACTION: ACCEPT

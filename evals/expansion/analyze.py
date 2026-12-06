@@ -74,13 +74,24 @@ def grade_case(kind,item,observation):
  return {**common,'accepted':result['accepted'],'status':'accepted' if result['accepted'] else 'rejected','details':result}
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('run',type=Path);p.add_argument('--kind',choices=['math','engineering','codejam','erdos'],required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--block')
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('run',type=Path);p.add_argument('--kind',choices=['math','engineering','codejam','erdos'],required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--block');p.add_argument('--snapshot',help='read engine states from an archived snapshot instead of live SQLite ledgers')
  a=p.parse_args();run=a.run.resolve();plan=read(run/'plan.json')
  result={'plan_sha256':digest((run/'plan.json').read_bytes()),'kind':a.kind,'endpoint':'last in-budget owner submission; engine completion reported separately','planned_items':len(plan['items']),'rows':[]}
  states={}
- for group in plan['configs']:
-  with closing(engine.connect(run/'ledgers'/group)) as db:
-   states[group]={r['id']:r for r in engine.results(db)}
+ if a.snapshot:
+  snapshot=run/'snapshots'/a.snapshot
+  if snapshot.parent!=run/'snapshots':raise ValueError('snapshot must be a single directory name')
+  states={group:{} for group in plan['configs']}
+  for arm in ['direct','core']:
+   path=snapshot/(arm+'.json')
+   if path.exists():
+    for row in read(path):
+     group='direct' if arm=='direct' else row['review_stratum']
+     states[group][row['id']]=row
+ else:
+  for group in plan['configs']:
+   with closing(engine.connect(run/'ledgers'/group)) as db:
+    states[group]={r['id']:r for r in engine.results(db)}
  for block in plan['blocks']:
   if a.block and block['id']!=a.block:continue
   for item in block['items']:

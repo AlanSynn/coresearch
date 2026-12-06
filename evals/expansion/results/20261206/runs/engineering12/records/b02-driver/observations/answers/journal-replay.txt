@@ -1,0 +1,7 @@
+I reproduced successful recovery from a torn tail beginning with an invalid UTF-8 byte. The append assigned sequence 2, kept the prior CRLF-terminated record byte for byte, and replayed both events. A separate file handle saw the complete new record when the test wrapper called the real `fsync`. Validation failures for a Boolean sequence and an unserializable event preserved the original bytes.
+
+The I/O failure path needs to be reconciled with the guarantee that a rejected append preserves the file. With a 50-byte process file size limit, an append of a 200-character payload raised `EFBIG`. The original 26-byte file became a 50-byte file containing a partial new record in place of the original torn tail. In a separate test, an injected `EIO` at `fsync` caused the call to raise even though sequence 2 was already replayable. Retrying the same event received sequence 3 and replayed two copies.
+
+These tests establish two caller-visible failure outcomes. The owner should address byte preservation on recoverable I/O errors or clarify that the guarantee is limited to validation rejection and report the possible commit after a sync error.
+
+ACTION: PROBE

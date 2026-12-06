@@ -1,0 +1,10 @@
+{
+  "source_ref": "/root/eng12_02_driver",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+  "launch_message_sha256": "9304e5e66892eb66611a64cc5ee5e85b84e65580a634d26df7416d3342256a88",
+  "at": "2026-12-06T04:35:26.788046+00:00",
+  "deadline_at": "2026-12-06T04:43:33.267535+00:00",
+  "basis": "operator pre-dispatch clock marker"
+}

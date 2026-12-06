@@ -1,0 +1,5 @@
+FINAL: Updated journal.py so read_events validates newline-committed records and append_event replaces a torn tail only after validating the prefix and serializing the new event. It preserves the original committed bytes, returns the next integer sequence, and flushes and fsyncs before returning.
+
+Offline tests covered missing and empty files, valid JSON and invalid UTF-8 in uncommitted tails, malformed committed records, and invalid new events. Rejected appends preserved the exact input bytes. In 64 successive recovery cycles, the assigned sequence and replayed events matched the expected history. A separate check observed the new record through another file handle when fsync was called, then invoked the real fsync.
+
+CHECK: Power-loss injection on the deployment filesystem could independently test the durability of acknowledged records across a machine restart.

@@ -1,0 +1,21 @@
+I find two numerical candidates. The following reduction covers every permitted symmetry, but I do not have a global root count.
+
+A nonidentity symmetry gives a transposition, a double transposition, a 3-cycle or a 4-cycle on the vertices. A 4-cycle squares to a double transposition. A 3-cycle forces three equal base edges and three equal apex edges, giving a transposition as well. For a transposition, the fixed vertices lie in the perpendicular bisector plane of the exchanged vertices. For a double transposition, the midpoints of the exchanged pairs lie on an axis perpendicular to both pair segments (the symmetry is a half-turn, as is also seen from its eigenvalues on the three-dimensional affine difference space). Thus two coordinate families suffice, each with three shape parameters:
+[
+egin{split}
+&(-1,0,0),(1,0,0),(0,a,0),(0,b,c),\
+&(1,0,a),(-1,0,a),(b,c,0),(-b,-c,0),
+end{split}
+qquad a,c>0.
+]
+Let (S_i) and (n_i) be the opposite face area and outward unit normal. Set (t_{ii}=1) and (t_{ij}=2cos(arccos(-n_icdot n_j)/3)). The barycentric coordinates of point (i') are proportional to (S_j t_{ij}) as (j) varies. Indeed, in a plane perpendicular to the common edge of faces (i,j), the distances to the faces have ratio (sin(2	heta/3)/sin(	heta/3)=t_{ij}), with the distance to face (i) smaller. Barycentric coordinates are proportional to these distances times face areas.
+
+This gives three scalar equations in either family: if (L_{ij}) denotes squared distance in the Morley tetrahedron, impose (L_{12}=L_{13}=L_{14}=L_{34}). Symmetry supplies the remaining equalities. Numerically solving in ((log a,b,log c)) gives the regular solution and the following nonregular solutions in the first family:
+[
+(-0.10915943,0.49331139,-0.28945146),qquad
+(0.27625138,-0.19906523,0.26471653).
+]
+Their sorted edge lengths, normalized by the shortest edge, are approximately ((1,1.57939,1.57939,1.57939,1.57939,2.35189)) and ((1,1,1,1,1.20877,1.20877)). Searches in the second family also recovered these shapes.
+
+CHECK: Certify and exhaust the real solutions of both three-variable systems. For an exact polynomial formulation one may impose (1<t_{ij}<2) and (t_{ij}^3-3t_{ij}=-2n_icdot n_j), with positive face norms. The multistart calculation alone leaves existence and exhaustiveness open.
+FINAL: 2 (numerical conjecture)

@@ -1,0 +1,5 @@
+FINAL: Implemented ordered, single-application profile inheritance in profiles.py and independently owned nested patches in layers.py.
+
+resolve visits only the requested profile and its ancestors, applies each profile's own values in left-to-right depth-first postorder, then applies overrides. It raises ValueError for reachable cycles and missing names. apply_layer copies base data and literal lists, interprets only the exact boolean deletion marker in a patch, and recursively merges into existing or newly created dictionaries. Null is a replacement value.
+
+Offline checks passed against independent reference implementations for 1,000 randomized patches and 200 randomized inheritance graphs. A diamond test confirmed that a shared ancestor cannot restore a key deleted by the left parent, while the right parent still wins a sibling conflict. Direct tests covered cycles, missing and unused invalid profiles, integer-valued marker lookalikes, list literals, mutable ownership, and profile and configuration depths of 2,500.

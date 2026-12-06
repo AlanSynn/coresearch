@@ -1,0 +1,11 @@
+I get 2 ≤ κ(U_j) ≤ 3 for every j. The candidate value is 2, but my upper bound of 2 is conditional.
+
+For any of the bundles E, projection to the E-coordinate identifies U with the total space of O(1) on P(E): a point over a line l in E specifies a linear map l→C. On a fibre P(E_x) this restricts to the total space of O(1) over P¹. Graphs of its global sections are compact complex curves and cover this total space. If an exhaustion were strictly plurisubharmonic outside K, the maximum principle on every such graph would bound its maximum by max_K ψ. The graphs reach arbitrarily far, contradicting compactness of that sublevel. This gives the lower bound.
+
+For the upper bound, P is ample since its intersections with the negative section and the fibre are positive. By slope-stability E has a Hermite-Einstein metric for a Kähler representative of P. The Einstein constant is strictly positive since c_1(E)=4H has positive P-degree. Thus for every nonzero v in E the curvature contracted with v has strictly positive trace as a Hermitian form on the two-dimensional base, and in particular has at least one positive direction. Use the squared norm ψ on O(1) over P(E) from this metric. It is an exhaustion. Away from the zero section, its logarithm has horizontal Levi form equal to the curvature contracted against v/|v|, using the Chern horizontal space. The additional term in the Levi form of ψ itself is strictly positive on the radial complex line, which is in the kernel of the Levi form of log ψ. This gives at least two positive eigenvalues and hence κ ≤ 3.
+
+The same computation with a positively curved Hermitian metric on E, or a strongly pseudoconvex Finsler metric with positive Kobayashi curvature, would give two positive horizontal directions and a third radial direction. I have not established that property from the ampleness and deformation hypotheses here. I also have no obstruction excluding a three-positive exhaustion.
+
+CHECK: Establish a three-positive exhaustion from ampleness for these deformations, or verify a positive-Kobayashi-curvature existence theorem applicable to them.
+
+FINAL: 2

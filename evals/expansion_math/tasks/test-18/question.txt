@@ -1,0 +1,9 @@
+For a positive integer \(n\) and a matrix \(A\in\mathbb C^{n\times n}\), let \(A^*\) denote the conjugate transpose and define the numerical range by
+\[
+W(A)=\{x^*Ax:x\in\mathbb C^n,\ x^*x=1\}.
+\]
+Call \(A\) a partial isometry if \((A^*A)^2=A^*A\). Determine the least positive integer \(n\) for which there exist a partial isometry \(A\in\mathbb C^{n\times n}\), a complex number \(c\ne0\), and a real number \(r>0\) satisfying
+\[
+W(A)=\{z\in\mathbb C:|z-c|\le r\}.
+\]
+If no such integer exists, return \(0\).

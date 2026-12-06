@@ -1,0 +1,14 @@
+{
+  "archived_at": "2026-12-06T04:15:11.928819+00:00",
+  "source_run": "/workspace/scratch/36a70ac50998/core-scale-live/cert8",
+  "sealed_or_empty_packets": [],
+  "provider_tokens": null,
+  "files": {
+    "plan.json": "d46c230f87fb2c4147f084077567b459982ee9d8e645b6e5080f9e7bdf7f495a",
+    "plan.sha256": "cda9b351baeef1dad6614096782decd724064a515c7a0b0d1e046f3ff6823e40",
+    "questions.jsonl": "307c39dfd4f7fbbde1d5a3c644c599a12c0ceb16cfd9197855a612fb387186cf",
+    "snapshots/checkpoint-01/core.json": "dfeb33115d6302c47b9ed6080455cfa0982df14fbce4ab4f962ad17102755e57",
+    "snapshots/checkpoint-01/direct.json": "64119cac8023c3ca735e6857dde096fc33028741cb239b95b5e60e52a8088086",
+    "snapshots/checkpoint-01/summary.json": "171930de3d33b43414be56199a0ecc952edc82ef077167185cf2d5ed0a2e9c28"
+  }
+}

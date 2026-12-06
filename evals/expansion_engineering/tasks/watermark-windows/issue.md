@@ -1,0 +1,7 @@
+# Finalize tumbling windows after an event-time watermark
+
+Windows(width) in windows.py groups events by (window_start, key) using half-open integer windows [k*width,(k+1)*width), including negative times. width is a positive integer. ingest(eid, key, ts, value) returns True for a newly accepted event, False for an exact duplicate or an event whose window is already closed. An event may be older than the current watermark and still belong to an open window. Within open windows, reusing an eid with different (key, ts, value) raises ValueError and leaves state unchanged. First check whether the target window is closed. Forget IDs as their windows close.
+
+advance(mark) sets a nondecreasing integer watermark and emits all newly closed (start, key, count, total) tuples ordered by start then key. A window closes exactly when its end is <= mark. An unchanged watermark emits an empty list. A backwards watermark raises ValueError without a state change. Event IDs and keys are strings, ts, value, and mark are integers. The initial watermark precedes any time.
+
+snapshot() returns a JSON-serializable, independent snapshot of the current state. Windows.restore(snapshot) must resume with the same width, watermark, open aggregates, and duplicate detection after a JSON encode/decode round trip. Restored and original objects must be independently mutable. Snapshot representation is private to the implementation.

@@ -1,0 +1,12 @@
+{
+  "layers.py": {
+    "text": "from copy import deepcopy\n\n\ndef _merge_into(result, patch):\n    \"\"\"Copy modified dict paths, borrowing replacement values until the final copy.\"\"\"\n    pending = [(result, patch)]\n    while pending:\n        target, updates = pending.pop()\n        for key, value in updates.items():\n            if not isinstance(value, dict):\n                target[key] = value\n            elif len(value) == 1 and value.get(\"$delete\") is True:\n                target.pop(key, None)\n            else:\n                original = target.get(key)\n                child = original.copy() if isinstance(original, dict) else {}\n                target[key] = child\n                pending.append((child, value))\n\n\ndef apply_layer(base, patch):\n    result = base.copy()\n    _merge_into(result, patch)\n    return deepcopy(result)\n",
+    "sha256": "fa824cbfdc7a7ad5d7ffcc4d28cfee09df6aca6353c0d9907a71cdd3851ef987",
+    "mtime_ns": 1796528970249978809
+  },
+  "profiles.py": {
+    "text": "from layers import _merge_into, apply_layer\n\n\ndef resolve(profiles, name, overrides=None):\n    result = {}\n    visiting = set()\n    finished = set()\n    stack = [(name, False)]\n    while stack:\n        current, after_parents = stack.pop()\n        if after_parents:\n            _merge_into(result, profiles[current].get(\"values\", {}))\n            visiting.remove(current)\n            finished.add(current)\n        elif current not in finished:\n            if current in visiting:\n                raise ValueError(f\"cycle at profile {current!r}\")\n            if current not in profiles:\n                raise ValueError(f\"missing profile {current!r}\")\n            visiting.add(current)\n            stack.append((current, True))\n            parents = profiles[current].get(\"parents\", [])\n            stack.extend((parent, False) for parent in reversed(parents))\n\n    return apply_layer(result, {} if overrides is None else overrides)\n",
+    "sha256": "5b5803631fafc68c477047aaffa9ef76416584fc5da3e2e83118594b8dbfb322",
+    "mtime_ns": 1796528970345974375
+  }
+}

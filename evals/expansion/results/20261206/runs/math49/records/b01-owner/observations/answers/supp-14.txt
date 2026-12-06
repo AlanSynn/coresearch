@@ -1,0 +1,43 @@
+The minimum is 13. A witness is abcdeeeeefbcg. Label the successive edges of
+    0,1,2,3,4,5,4,5,5,4,1,2,3,0
+by its successive letters. Take 0 as the only accepting state. There are exactly three length-13 paths from 0 to 0. They differ only in the five steps from 4 back to 4. Their state sequences on those steps are 454554, 455454, and 455554, all labeled eeeee.
+
+Here is my exhaustive minimality check. Trimming an automaton to the transitions of one accepting path preserves exclusivity at the given length. We may take the last state on the path as the only final state. Each used directed pair of states can have only one label, because changing the label on one traversal would otherwise produce a second accepted word.
+
+For a state sequence s of length n+1, let P(s) be the partition of the n letter positions obtained as follows. For every length-n walk from s[0] to s[n] in the graph of consecutive pairs of s, equate its letter at step i with the letter at every original occurrence of the directed edge used at step i. Take the equivalence closure. The words exclusively recognized by this graph with the given accepting path are exactly the labelings constant on P(s). The graph also gives a unique accepting path exactly when its length-n walk is unique. Hence for each bound k on states, it suffices to test that every P(s) with at most k states is coarser than some P(t) from a unique-walk graph with at most k states. This test covers alphabets of arbitrary size.
+
+The following reproducible pseudocode gives the full finite check. Sets of partitions discard duplicates. Variables F and B contain vertex sets, indexed by time.
+    
+    partitions(n,k):
+        A, U = empty sets
+        for each restricted-growth sequence s[0..n] with s[0]=0,
+                0 <= s[j] <= min(k-1,1+max(s[0..j-1])) for j>0:
+            G = set((s[j],s[j+1]) for j=0..n-1)
+            F[0]={s[0]}; B[n]={s[n]}
+            for j=0..n-1:
+                F[j+1]={v for (u,v) in G if u in F[j]}
+            for j=n-1 down to 0:
+                B[j]={u for (u,v) in G if v in B[j+1]}
+            P = discrete partition on 0..n-1
+            unique = true
+            for i=0..n-1:
+                for j=0..n-1:
+                    if s[j] in F[i] and s[j+1] in B[i+1]:
+                        merge blocks of i and j in P
+                        if (s[j],s[j+1]) != (s[i],s[i+1]): unique = false
+            add P to A
+            if unique: add P to U
+        return A,U
+
+    for n=2..12:
+        for k=1..floor(n/2):
+            A,U=partitions(n,k)
+            assert all(any(R refines P for R in U) for P in A)
+    A,U=partitions(13,6)
+    assert no R in U refines the equal-letter partition of abcdeeeeefbcg
+
+As check totals, for n=2 through 12 the numbers of distinct partitions in U at k=floor(n/2) are respectively 1, 1, 4, 4, 11, 11, 27, 21, 56, 50, 114.
+
+The bounds on k suffice because every length-n word has a unique-path automaton on floor(n/2)+1 states. For n=2m+1 use the labeled path up the chain 0 to m, one loop at m, and the reverse chain down to 0. For n=2m>0 stop the descending chain at 1. In each case parity forces use of the loop, and visiting it and reaching the endpoint consumes the entire length by the displayed route. This also covers n=1. Thus the six-state witness has U=7 and no shorter witness exists.
+
+FINAL: 13

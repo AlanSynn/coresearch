@@ -1,0 +1,7 @@
+A Heyting algebra is a bounded distributive lattice \((H,\wedge,\vee,0,1)\) with an operation \(\to\) satisfying \(a\wedge b\le c\) if and only if \(a\le b\to c\). Homomorphisms preserve these operations and constants. For each nonnegative integer \(n\), let \(F_n\) be the free Heyting algebra on generators \(g_1,\ldots,g_n\): every assignment of these generators to elements of any Heyting algebra extends uniquely to a homomorphism.
+
+An elementary topos is a locally small category \(\mathcal E\) with finite limits, exponentials, and a subobject classifier. Exponentials satisfy \(\operatorname{Hom}(X,B^A)\cong\operatorname{Hom}(X\times A,B)\), naturally in \(X\). A subobject classifier consists of an object \(\Omega\) and a monomorphism \(t:1\hookrightarrow\Omega\), where \(1\) is terminal, such that every monomorphism into an object \(B\) is a pullback of \(t\) along a unique morphism \(B\to\Omega\). Write \(\operatorname{Sub}_{\mathcal E}(1)\) for the isomorphism classes of monomorphisms into \(1\), ordered by factorization and equipped with the Heyting algebra structure determined by this order.
+
+Determine the least nonnegative integer \(n\) for which there is no elementary topos \(\mathcal E\) with \(\operatorname{Sub}_{\mathcal E}(1)\cong F_n\) as Heyting algebras.
+
+If no such integer exists, give \(-1\) as the answer.

@@ -1,0 +1,1 @@
+In the theory of knotted surfaces in $S^4$, the tri-plane crossing number is defined as the minimal number of crossings in a tri-plane diagram for a bridge trisection of the surface. What is the exact value of the tri-plane crossing number of the 2-twist spun trefoil?

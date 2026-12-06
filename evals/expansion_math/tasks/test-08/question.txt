@@ -1,0 +1,1 @@
+Let C be a set of ordered 5-tuples with entries in {0,1,2,3,4,5}. Require that any two distinct tuples in C have equal entries in at most one coordinate position. What is the largest possible cardinality of C?

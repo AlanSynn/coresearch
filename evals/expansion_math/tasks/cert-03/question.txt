@@ -1,0 +1,1 @@
+Give a basis for a 12-dimensional subspace C of F_2^24 that equals its orthogonal complement for the usual dot product. Every codeword must have Hamming weight divisible by 4, and every nonzero codeword must have Hamming weight at least 8. FINAL: a JSON array of 12 nonnegative integers below 2^24 encoding the basis vectors as bitmasks.

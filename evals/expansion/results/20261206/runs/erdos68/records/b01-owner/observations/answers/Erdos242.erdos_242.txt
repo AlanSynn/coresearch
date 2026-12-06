@@ -1,0 +1,14 @@
+I reduced the universal Lean target to primes p congruent to 1 modulo 24. A solution scales from n to kn by multiplying all three denominators by k. For even n = 2m with m ≥ 2 the witnesses are (m, m+1, m(m+1)). The remaining verified formulas are:
+
+* If n = 4k+3, take x = k+1 and d = nx. The denominators are (x, d+1, d(d+1)).
+* If n = 3k+5, take (k+2, n, (k+2)n).
+* If n = 8k+5, take (2k+2, (k+1)n, (2k+2)n).
+
+Lean checks each strict ordering and rational identity. For an odd n, selecting a prime divisor reduces to that divisor. Every odd prime outside the remaining class is either 3 or falls under one of the formulas. Conversely, the original theorem would cover each prime in the remaining class.
+
+The offline search checked all 9732 primes p ≤ 1,000,000 with p congruent to 1 modulo 24. For each, it found x < y < z and verified the integer identity 4xyz = p(xy + xz + yz). For fixed x it generated candidates from (ry-M)(rz-M) = M², with r = 4x-p and M = px. The local Lean checker separately verified the largest such prime, 999961, with denominators 249991, 83327083618 and 41411945429284232306. Together with the reduction, the search settles every integer from 3 through 1,000,000.
+
+The reduced prime case remains a sorry in the original theorem, and its designated negation also remains a placeholder. A proof for all primes congruent to 1 modulo 24, or one certified counterexample, is still needed.
+
+CHECK: A claimed prime counterexample p can be tested exhaustively by checking every p/4 < x < 3p/4 and every positive divisor of (px)² in the displayed factorization.
+FINAL: UNRESOLVED

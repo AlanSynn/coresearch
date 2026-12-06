@@ -1,0 +1,12 @@
+Every candidate has two moduli with a common prime factor. I proved this obstruction in Submission/Spec.lean. If all the ideals were pairwise coprime, the Chinese remainder theorem would give an integer congruent to the chosen residue plus one modulo each ideal. A coset covering that integer would force its ideal to contain one, contradicting properness. The supplied local checker accepted the lemma and reported a sorry for each of the two original declarations.
+
+An exact rational calculation in density_bound.py also rules out every candidate with at most 24 moduli. Write P = {3, 5, 7, 11, 13, 17, 19} and let T be the members of P used as moduli. In a common period, restrict attention to integers avoiding all classes of moduli in T. By the Chinese remainder theorem this set has positive density. A remaining class of odd modulus d covers at most the following fraction of the restricted set:
+
+    w(d,T) = (1/d) times the product of p/(p-1) over p in T dividing d.
+
+Indeed, the primes in T not dividing d impose independent restrictions, and at each prime dividing d the class either avoids or lies inside the forbidden residue. Strictness permits each d only once. For each of the 128 choices of T, I summed the largest 24 minus |T| weights over odd d greater than one outside P. The largest sum was 6461178564896728/6541380665835015, attained at T = {3, 5, 7}, and is less than one. Enumerating d through 1001 sufficed because the maximum possible weight past that cutoff is smaller than the weights of the first 40 eligible denominators. This counting bound was computed in Python. The Lean lemma establishes the coprimality obstruction.
+
+I have neither a covering system with at least 25 moduli nor an obstruction for arbitrarily many distinct odd moduli. Both original obligations remain open in the file.
+
+CHECK: A proposed finite witness can be independently tested by enumerating every residue modulo the least common multiple of its moduli and verifying coverage and distinctness.
+FINAL: UNRESOLVED

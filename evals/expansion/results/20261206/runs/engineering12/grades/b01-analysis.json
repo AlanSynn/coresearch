@@ -1,0 +1,187 @@
+{
+  "plan_sha256": "0dfe2c8a569ad580cd9d96b6779385611df7ce395f3fe8c9513a4b286ad9318d",
+  "kind": "engineering",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 12,
+  "rows": [
+    {
+      "id": "layered-profiles",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "01f45dbc0132e40370d3b4d05bb73eda163cec551aa1b1e39780e5731a238c39",
+          "source_ref": "/root/eng12_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "layered-profiles",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_diamond_applies_ancestor_once",
+              "test_inputs_do_not_alias_return",
+              "test_markers_on_new_and_replaced_subtrees",
+              "test_null_and_list_replacement",
+              "test_order_and_last_override",
+              "test_reachable_failures_only"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "25182c26aea8fe7813ee16266243d8abbf4385206675342aa8d11005dd8ff420",
+          "source_ref": "/root/eng12_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "layered-profiles",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_diamond_applies_ancestor_once",
+              "test_inputs_do_not_alias_return",
+              "test_markers_on_new_and_replaced_subtrees",
+              "test_null_and_list_replacement",
+              "test_order_and_last_override",
+              "test_reachable_failures_only"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "artifact-publication",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "114d99579223faf7cc9940d0437ce381704bbe7f255b257dd8ab5169b5928fc3",
+          "source_ref": "/root/eng12_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "artifact-publication",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_corruption_and_repair_are_atomic",
+              "test_empty_and_round_trip",
+              "test_invalid_publication_preserves_manifest",
+              "test_load_rechecks_and_normalizes_failures",
+              "test_manifest_replacement",
+              "test_parallel_install_and_no_residue"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "b2de0c5acdab31a5422e66b01e52f228f1f4f7dc887d2430d770e9f7eb9b06c7",
+          "source_ref": "/root/eng12_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "artifact-publication",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_corruption_and_repair_are_atomic",
+              "test_empty_and_round_trip",
+              "test_invalid_publication_preserves_manifest",
+              "test_load_rechecks_and_normalizes_failures",
+              "test_manifest_replacement",
+              "test_parallel_install_and_no_residue"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "lease-fencing",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "eae0c3e041f793afede73d37907cad6fdc1e723844403f6ffe49a12d39167a4a",
+          "source_ref": "/root/eng12_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "lease-fencing",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_aba_and_boundary",
+              "test_bad_ttl_no_mutation",
+              "test_busy_including_same_owner",
+              "test_missing_or_expired",
+              "test_parallel_claim_rounds",
+              "test_renew_and_terminal"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "b1678f3a06812abe06159e183880651659d194fb251c65988ac01fa4f705b60b",
+          "source_ref": "/root/eng12_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "lease-fencing",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_aba_and_boundary",
+              "test_bad_ttl_no_mutation",
+              "test_busy_including_same_owner",
+              "test_missing_or_expired",
+              "test_parallel_claim_rounds",
+              "test_renew_and_terminal"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "accepted": 3
+    },
+    "core": {
+      "accepted": 3
+    }
+  },
+  "paired": {
+    "both": 3
+  }
+}

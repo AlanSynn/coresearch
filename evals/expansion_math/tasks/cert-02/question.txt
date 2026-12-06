@@ -1,0 +1,1 @@
+Construct a simple undirected graph on vertices 0,...,23 having no four pairwise adjacent vertices and no five pairwise nonadjacent vertices. FINAL: a JSON array M of 24 nonnegative integer bitmasks. Bit j of M[i], with bit 0 least significant, is 1 exactly when {i,j} is an edge. The masks must encode a symmetric, loop-free graph. Any labeled solution is accepted.

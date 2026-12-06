@@ -1,0 +1,1 @@
+How many nonnegative integer solutions $(a,b,x)$ are there to the Diophantine inequality $1 \le \lvert x^{2} - 2^{a}\cdot 3^{b}\rvert < 3\max\{a, b\}$?

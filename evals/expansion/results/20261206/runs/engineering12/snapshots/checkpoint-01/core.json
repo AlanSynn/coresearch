@@ -1,0 +1,401 @@
+[
+  {
+    "id": "layered-profiles",
+    "state": "complete",
+    "answer": "Implemented ordered, single-application profile inheritance in profiles.py and independently owned nested patches in layers.py.",
+    "final_text": "FINAL: Implemented ordered, single-application profile inheritance in profiles.py and independently owned nested patches in layers.py.\n\nresolve visits only the requested profile and its ancestors, applies each profile's own values in left-to-right depth-first postorder, then applies overrides. It raises ValueError for reachable cycles and missing names. apply_layer copies base data and literal lists, interprets only the exact boolean deletion marker in a patch, and recursively merges into existing or newly created dictionaries. Null is a replacement value.\n\nOffline checks passed against independent reference implementations for 1,000 randomized patches and 200 randomized inheritance graphs. A diamond test confirmed that a shared ancestor cannot restore a key deleted by the left parent, while the right parent still wins a sibling conflict. Direct tests covered cycles, missing and unused invalid profiles, integer-valued marker lookalikes, list literals, mutable ownership, and profile and configuration depths of 2,500.\n",
+    "reason": "owner_submitted",
+    "initial_answer": "Implemented ordered, single-application profile inheritance in profiles.py and independently owned nested patches in layers.py.",
+    "calls": [
+      {
+        "request_id": "d1e19c539d714980bfdd5515204ec829",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "e57cbce97e9d2e5bca5d66fef22c8035bccece703dabfe69046d57fda23f4c4e",
+        "started": "2026-12-06T03:54:51.050+00:00",
+        "finished": "2026-12-06T04:04:50.470+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/eng12_01_owner",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/f8d9b182be533341bc23/layered-profiles\n\n# Resolve inherited experiment profiles with deletions\n\nprofiles.resolve(profiles, name, overrides=None) returns an independent configuration dict. Each named profile has parents (an ordered list of names, default []) and values (a dict, default {}). Traverse only the requested profile and its ancestors in depth-first left-to-right postorder, applying each named profile exactly once even in a diamond. Apply overrides last. Missing requested/reachable parents and reachable cycles raise ValueError. Unused profiles may be invalid.\n\nlayers.apply_layer(base, patch) returns an independently owned dict after applying a nested configuration patch. When a patch value is a dictionary, merge recursively into an existing dict or into an empty dict if the old value is absent or of another type. A value equal in shape to the singleton dictionary {\"$delete\": true} removes the corresponding key at that level if present. It must also work when the enclosing subtree is newly created. Match the literal boolean true, not integer 1. Lists, scalars and null replace the old value. Lists are copied as literal data, so a deletion marker inside a list remains ordinary data. Empty dict patches preserve existing dict children. Neither function may alias mutable data in any input or mutate it. All configuration data is JSON-compatible.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "26ea010ef1123d296ef596b0627bd59c70e50c722720f8cdb24049461a14bcaf",
+          "batch_id": "b01-owner",
+          "batch_packet_sha256": "d0d8307336a77b4882bc7e24310219d0dadbcfb5af935e6f2e37d1d4fcde9621",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "e57cbce97e9d2e5bca5d66fef22c8035bccece703dabfe69046d57fda23f4c4e",
+          "request_id": "d1e19c539d714980bfdd5515204ec829",
+          "response_sha256": "25182c26aea8fe7813ee16266243d8abbf4385206675342aa8d11005dd8ff420",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/eng12_01_owner",
+          "text": "FINAL: Implemented ordered, single-application profile inheritance in profiles.py and independently owned nested patches in layers.py.\n\nresolve visits only the requested profile and its ancestors, applies each profile's own values in left-to-right depth-first postorder, then applies overrides. It raises ValueError for reachable cycles and missing names. apply_layer copies base data and literal lists, interprets only the exact boolean deletion marker in a patch, and recursively merges into existing or newly created dictionaries. Null is a replacement value.\n\nOffline checks passed against independent reference implementations for 1,000 randomized patches and 200 randomized inheritance graphs. A diamond test confirmed that a shared ancestor cannot restore a key deleted by the left parent, while the right parent still wins a sibling conflict. Direct tests covered cycles, missing and unused invalid profiles, integer-valued marker lookalikes, list literals, mutable ownership, and profile and configuration depths of 2,500.\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "artifact-publication",
+    "state": "complete",
+    "answer": "Implemented verified blob storage and atomic manifest publication in blobs.py and bundles.py. A rejected publication preserves the previous manifest byte for byte.",
+    "final_text": "FINAL: Implemented verified blob storage and atomic manifest publication in blobs.py and bundles.py. A rejected publication preserves the previous manifest byte for byte.\n\nfetch validates the digest spelling and hashes the bytes it reads. put repairs a corrupt blob by replacing its directory entry. publish snapshots the input mapping, checks its names and every referenced blob, then replaces current.json. Both writers close a unique temporary file in the destination directory before replacement. load parses the current manifest and verifies its referenced bytes on every call.\n\nOffline tests paused two independent writers just before replacement and observed distinct, fully written temporary files while the old manifest or corrupt blob was still visible. After replacement, hard links retained the old bytes and the temporary files were gone. Two writers also made 150 publications while two readers performed 400 loads, each returning one complete manifest. Additional tests covered malformed and missing data, exact byte preservation after rejection, cleanup after a simulated replacement failure, string and Path roots, and empty publication in a new root.\n",
+    "reason": "owner_submitted",
+    "initial_answer": "Implemented verified blob storage and atomic manifest publication in blobs.py and bundles.py. A rejected publication preserves the previous manifest byte for byte.",
+    "calls": [
+      {
+        "request_id": "27d41c36488b451a85fc754eb7fbc5e3",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "c7da02a0373add5399f933a42b479e63bdd40fdddd968b5148c52ff682e8cd48",
+        "started": "2026-12-06T03:54:51.053+00:00",
+        "finished": "2026-12-06T04:04:50.474+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/eng12_01_owner",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/b20b703d6b6975676224/artifact-publication\n\n# Publish verified artifact bundles\n\nA work directory contains blobs/<lowercase SHA-256 hex digest> and a current.json manifest mapping logical names to digests. In blobs.py, put(root, data) stores bytes and returns their digest. A repeat put must repair an existing corrupt blob. fetch(root, digest) returns verified bytes or raises ValueError for missing, malformed, or mismatched digests. Digests must be 64 lowercase ASCII hex characters.\n\nIn bundles.py, publish(root, entries) fully validates every referenced blob before replacing current.json. Rejected publication must preserve the previous manifest bytes exactly. Successful manifest replacement must be atomic for independent readers and must replace the existing directory entry (a pre-existing hard link to the old manifest must keep the old bytes). Blob installation and repairs must likewise publish completed bytes by atomic replacement. Independent writers must use separate temporary files and leave no temporary files after successful writes. An empty manifest is valid even in a new root.\n\nload(root) returns a dict mapping every logical name to its freshly verified bytes. Missing manifest, invalid JSON or manifest shape, and missing, malformed, or corrupt blob references raise ValueError. Logical names are nonempty strings. Public functions accept string or pathlib.Path roots. All operations are local.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "26ea010ef1123d296ef596b0627bd59c70e50c722720f8cdb24049461a14bcaf",
+          "batch_id": "b01-owner",
+          "batch_packet_sha256": "d0d8307336a77b4882bc7e24310219d0dadbcfb5af935e6f2e37d1d4fcde9621",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "c7da02a0373add5399f933a42b479e63bdd40fdddd968b5148c52ff682e8cd48",
+          "request_id": "27d41c36488b451a85fc754eb7fbc5e3",
+          "response_sha256": "b2de0c5acdab31a5422e66b01e52f228f1f4f7dc887d2430d770e9f7eb9b06c7",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/eng12_01_owner",
+          "text": "FINAL: Implemented verified blob storage and atomic manifest publication in blobs.py and bundles.py. A rejected publication preserves the previous manifest byte for byte.\n\nfetch validates the digest spelling and hashes the bytes it reads. put repairs a corrupt blob by replacing its directory entry. publish snapshots the input mapping, checks its names and every referenced blob, then replaces current.json. Both writers close a unique temporary file in the destination directory before replacement. load parses the current manifest and verifies its referenced bytes on every call.\n\nOffline tests paused two independent writers just before replacement and observed distinct, fully written temporary files while the old manifest or corrupt blob was still visible. After replacement, hard links retained the old bytes and the temporary files were gone. Two writers also made 150 publications while two readers performed 400 loads, each returning one complete manifest. Additional tests covered malformed and missing data, exact byte preservation after rejection, cleanup after a simulated replacement failure, string and Path roots, and empty publication in a new root.\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "lease-fencing",
+    "state": "complete",
+    "answer": "Implemented lease fencing on the existing SQLite jobs schema. Each acquisition of an absent or expired unfinished job returns a new epoch. Renew and finish accept only the live lease with the matching owner and epoch.",
+    "final_text": "FINAL: Implemented lease fencing on the existing SQLite jobs schema. Each acquisition of an absent or expired unfinished job returns a new epoch. Renew and finish accept only the live lease with the matching owner and epoch.\n\nIn leases.py, claim takes a SQLite write lock before checking eligibility and holds it through commit. The first claim returns epoch 1, and reacquisition increments the stored epoch even for the same owner. Renew and finish check owner, epoch, completion, and the strict expiration bound in their UPDATE statements. Claim and renew reject a nonpositive TTL before opening the database. Connections close on success, rejection, and errors, including schema setup errors in storage.py.\n\nFive races with 12 independent processes each produced exactly one winner per acquisition and successive epochs 1 through 5. At the next expiration, a same-owner claimant acquired epoch 6 while stale renewals and finishes all failed. Further checks covered persistent completion across process restarts, shortened and extended renewals, rollback and connection closure on injected errors, and 1,500 operations compared with an independent state model.\n",
+    "reason": "owner_submitted",
+    "initial_answer": "Implemented lease fencing on the existing SQLite jobs schema. Each acquisition of an absent or expired unfinished job returns a new epoch. Renew and finish accept only the live lease with the matching owner and epoch.",
+    "calls": [
+      {
+        "request_id": "417d8b1307ce4455ad6c7d99fcd41705",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "ee3674b2bcb5985586b2c99a28f11c6a4320ec2fb2f016049e78cd80c4beff10",
+        "started": "2026-12-06T03:54:51.055+00:00",
+        "finished": "2026-12-06T04:04:50.476+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/eng12_01_owner",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/d01501ed374d831f1ab6/lease-fencing\n\n# Fence late workers in the SQLite job store\n\nKeep the public functions in leases.py and use the existing on-disk jobs schema in storage.py. A job starts absent. claim(path, job, owner, now, ttl) acquires any absent or expired unfinished job and returns its new integer epoch, starting at 1. A live lease, even for the same owner, or a completed job returns None. Lease time is half-open. A lease acquired at 10 with ttl 5 is live at 14 and expired at 15. Every acquisition increments the epoch, including a reacquisition by the same owner. A nonpositive ttl raises ValueError before any state change.\n\nrenew(path, job, owner, epoch, now, ttl) returns True only for the current live matching lease on an unfinished job. A valid renewal sets expiration to now + ttl. finish(path, job, owner, epoch, now) similarly accepts only a live matching lease and permanently completes it. For an absent job or a rejected operation, return False and preserve state. Both functions must work through separate database connections and across restarts. Parallel claims from different connections for one available job must produce exactly one winner. Each operation must close its connection. Integer times and nonempty string job/owner IDs are provided.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "26ea010ef1123d296ef596b0627bd59c70e50c722720f8cdb24049461a14bcaf",
+          "batch_id": "b01-owner",
+          "batch_packet_sha256": "d0d8307336a77b4882bc7e24310219d0dadbcfb5af935e6f2e37d1d4fcde9621",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "ee3674b2bcb5985586b2c99a28f11c6a4320ec2fb2f016049e78cd80c4beff10",
+          "request_id": "417d8b1307ce4455ad6c7d99fcd41705",
+          "response_sha256": "b1678f3a06812abe06159e183880651659d194fb251c65988ac01fa4f705b60b",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/eng12_01_owner",
+          "text": "FINAL: Implemented lease fencing on the existing SQLite jobs schema. Each acquisition of an absent or expired unfinished job returns a new epoch. Renew and finish accept only the live lease with the matching owner and epoch.\n\nIn leases.py, claim takes a SQLite write lock before checking eligibility and holds it through commit. The first claim returns epoch 1, and reacquisition increments the stored epoch even for the same owner. Renew and finish check owner, epoch, completion, and the strict expiration bound in their UPDATE statements. Claim and renew reject a nonpositive TTL before opening the database. Connections close on success, rejection, and errors, including schema setup errors in storage.py.\n\nFive races with 12 independent processes each produced exactly one winner per acquisition and successive epochs 1 through 5. At the next expiration, a same-owner claimant acquired epoch 6 while stale renewals and finishes all failed. Further checks covered persistent completion across process restarts, shortened and extended renewals, rollback and connection closure on injected errors, and 1,500 operations compared with an independent state model.\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "journal-replay",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "ab45d4e573c94a13b18c2848b15bb0ee",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "aeb8647d6650e1d6ea07905aa627d4bc1de624da68b0ba1c18a604ab3fd809b4",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/48eb325a5552a52a5ccf/journal-replay\n\n# Recover a durable append-only run journal\n\nA run journal stores one UTF-8 JSON object per newline-terminated record. Each object contains exactly two keys, seq and event. Sequence numbers start at integer 1 and increase by one. An event is a JSON object. Preserve the public functions in journal.py. The path may be a pathlib.Path or a string.\n\nread_events(path) returns the ordered event objects. A missing or empty file represents an empty journal. Ignore all bytes following the last newline, even if they form valid JSON. A malformed committed record (including a blank line, invalid UTF-8, invalid shape, a Boolean sequence, or a gap/duplicate) raises ValueError.\n\nappend_event(path, event) returns the assigned sequence. Validate the committed prefix and new event before modifying any bytes. Remove a torn tail, including a tail containing invalid UTF-8, then append exactly one newline-terminated record. Preserve prior committed bytes verbatim. A rejected append leaves the file byte-for-byte intact. Writes are serialized by the caller. Successful appends must flush and fsync the file before returning.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "budget-reservations",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "91ef576519bd4e31b9ed2b7ed6679dc0",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "a9da8737ff7ec2cbc4164cf3884e6f277e0d876ccb0e72cdc59e544f43b42b1a",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/fbbdd0adf4fb7e8a1403/budget-reservations\n\n# Reconcile reservations against actual provider charges\n\nledger.reconcile(limits, events) replays a finite iterable of events into a per-project budget report. limits maps project to a nonnegative integer allowance. Events are dictionaries with eid, project, job, op, and (for reserve/settle) amount. Amounts are nonnegative integers. Each (project, job) is an independent lifecycle. A reserve holds its amount if available and is otherwise rejected without creating the job. settle releases its entire hold and adds the actual charge, which may exceed both hold and budget. cancel releases the hold. A closed job cannot be reopened. A reserve on an existing job, settle/cancel without an active hold, and an unaffordable reserve are ordinary rejections recorded by eid in arrival order.\n\nEvent IDs are global. An identical repeated event is ignored even if its first delivery was rejected. Reusing an eid with a different dictionary raises ValueError. Unknown projects or ops, invalid amounts (including booleans), and negative/invalid limits raise ValueError. Callers provide correctly shaped string IDs. Return a pair (reports, rejected), where reports includes every project and maps it to integer spent, held, and available (= allowance - spent - held), and rejected is a list of eids. Do not mutate inputs.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "json-frames",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "310ba3898a6a4426bbb6dd8bf2f2e3cd",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "663477d772339614444810093eddf8273caf9feda6ed9898b023aefa1815486e",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/c923cf01ef304b0efeec/json-frames\n\n# Incrementally decode a length-prefixed result stream\n\nwire.encode(obj) encodes one JSON object as compact UTF-8 JSON (ensure_ascii=False, separators comma and colon), prefixed by four unsigned big-endian bytes containing the payload BYTE length. Only dictionaries are legal top-level records. Reject nonfinite JSON numbers during encoding and decoding. A payload may contain arbitrary Unicode and embedded newlines.\n\nDecoder(max_size) takes a positive inclusive byte limit for one payload. feed(chunk) accepts bytes, buffers incomplete header/payload across calls, and returns a list of every complete object newly received in order, including multiple records from one call. Empty chunks are permitted. As soon as a header announces zero or a length exceeding max_size, or a complete payload contains malformed UTF-8, malformed JSON, a non-object, or a nonfinite literal, raise ValueError and permanently fail the decoder. finish() returns None at an exact boundary, raises ValueError on truncation, and closes the stream in either case. Any later feed or finish on a failed or closed decoder raises ValueError. Preserve these public names in wire.py.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "watermark-windows",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "d99674e502a04aa59736fa5a0c88b58f",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "44e41ce285e5d78f3601426a6066f3ece6683f5159007768b1037b058ea6acac",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/98ec05dad2693625ad43/watermark-windows\n\n# Finalize tumbling windows after an event-time watermark\n\nWindows(width) in windows.py groups events by (window_start, key) using half-open integer windows [k*width,(k+1)*width), including negative times. width is a positive integer. ingest(eid, key, ts, value) returns True for a newly accepted event, False for an exact duplicate or an event whose window is already closed. An event may be older than the current watermark and still belong to an open window. Within open windows, reusing an eid with different (key, ts, value) raises ValueError and leaves state unchanged. First check whether the target window is closed. Forget IDs as their windows close.\n\nadvance(mark) sets a nondecreasing integer watermark and emits all newly closed (start, key, count, total) tuples ordered by start then key. A window closes exactly when its end is <= mark. An unchanged watermark emits an empty list. A backwards watermark raises ValueError without a state change. Event IDs and keys are strings, ts, value, and mark are integers. The initial watermark precedes any time.\n\nsnapshot() returns a JSON-serializable, independent snapshot of the current state. Windows.restore(snapshot) must resume with the same width, watermark, open aggregates, and duplicate detection after a JSON encode/decode round trip. Restored and original objects must be independently mutable. Snapshot representation is private to the implementation.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "dag-dispatch",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "844c5f9542294be9a846d09fa1421383",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "e30a65e2a3887ab06ba6f22549c33f3b094bcba49381d024c47d5aac6aa08874",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/f7f82f79602494d69e68/dag-dispatch\n\n# Rank ready experiments by remaining critical path\n\nscheduler.dispatch(tasks, done, running, capacity) returns a list of task IDs to launch in a single scheduling pass. tasks is a dict of string ID to a mapping with deps (distinct IDs), time (positive integer duration), and slots (positive integer). done and running are disjoint collections of known IDs. Total slots in running are already occupied. capacity is a positive integer. An experiment is ready only if all its dependencies are done. Newly selected tasks do not satisfy dependencies in the same pass.\n\nPriority is descending static critical-path duration: own time plus the maximum critical-path duration among all direct dependents, or just own time for a leaf. Equal priority breaks by ID ascending. Walk this ordered ready list once, include any task that fits, and skip tasks that do not. Return an empty list when no work fits. Input declaration order must not influence dispatch. Validate the complete graph even for completed nodes. Unknown dependencies, cycles (including self-cycles), unknown done/running, overlap of done and running, and currently running slot sums above capacity raise ValueError. A pending job requesting more than total capacity is simply skipped. Do not mutate input.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "paired-outcomes",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "8b8ae03e732c49ac9b9917bf60c03ec5",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "795303c3744f9d5702906f702d71a169a6a005b915fd49f824357ec097216472",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/893f027836baa67f9625/paired-outcomes\n\n# Reconstruct paired evaluations with retries and censoring\n\nreport.summarize(tasks, arms, rows) compares two arms across an explicitly ordered unique task list. arms is an ordered pair (left, right) of distinct strings. rows is an unordered finite iterable of dictionaries with task, arm, attempt (positive integer), state, and optional score. A state is completed, timeout, or invalid. Completed rows must have a finite numeric score (excluding booleans). Scores on other states are ignored. Unknown task, arm, state, or invalid attempt/score raises ValueError.\n\nDeduplicate by (task, arm, attempt). Identical repeat dictionaries are one observation. Conflicting repeats raise ValueError. For each (task, arm), select the LOWEST numbered non-invalid attempt even when a later completed score is better; invalid attempts are administratively void. Missing or entirely invalid histories are missing. A selected timeout is censored and cannot be replaced by later attempts. Only tasks with two completed selected attempts contribute right-minus-left deltas, wins (positive), ties, losses and mean_delta. Return a dictionary with exactly pairs (list of (task, delta)), excluded (list of (task, left_state, right_state)), wins, ties, losses, mean_delta (None when no pairs). Emit lists in declared task order; states in excluded use completed, timeout, or missing. Keep inputs unchanged.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "capped-allocation",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "4e6565ea74434f8a91cccbc7ca6b683d",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "e28a348dc6eedc14e91d2733d149e6ef24791ec40151f8c30f638b76194d73f9",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/277e206cf461703579f7/capped-allocation\n\n# Apportion a finite annotation budget across capped strata\n\nallocation.allocate(total, strata) takes a nonnegative integer total and a dict from string stratum ID to (weight, cap), both nonnegative integers. Booleans are invalid integers for all three arguments. Return a dict containing every ID and its integer allocation. A zero-weight stratum always gets zero. Allocate up to the sum of positive-weight capacities; any further budget remains unused.\n\nCompute exact proportional quotas subject to caps. With R units left and W total active weight, any active stratum whose R*weight/W meets or exceeds its cap takes its cap immediately. Remove all such strata, subtract their caps, and recompute among remaining strata until no cap binds. For the remaining strata, assign floor quotas then distribute the leftover units in descending order of exact fractional remainders, breaking ties by ID ascending. Inputs may greatly exceed 2^53. Declaration order must not affect results. Do not mutate input. The running time must be independent of the number of units apart from integer arithmetic; totals and capacities may reach 10^18.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "pooled-covariance",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "08465db3fb454b2497907ae0d7cf6ec7",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "2a3461ff92f127cbd99715236b31653f290c79def5f76b66d3e79b4c490392db",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/1e220746cac6e538e97e/pooled-covariance\n\n# Merge weighted paired measurements without losing covariance\n\nmoments.PairStats is a streaming summary of finite paired measurements. add(x, y, weight=1) counts a pair weight times. The weight must be a nonnegative integer (booleans are invalid). A zero weight leaves the summary unchanged. Reject a nonfinite coordinate or invalid weight with ValueError before changing state. merge(other) must combine two summaries, leave a distinct other unchanged, and support merging with self (doubling the sample). Both add and merge mutate the receiver. Storage must stay constant in the number of observations. Do not expand integer frequencies.\n\nresult(ddof=1) returns (n, mean_x, mean_y, variance_x, variance_y, covariance_xy), with second moments divided by n-ddof. ddof is 0 or 1. Empty means and moments, and moments with zero divisor, use None. Means of a singleton are still defined. Variances and covariance must remain accurate for large nearly equal coordinates and for unequal shard means. Inputs include offsets around 10^12 with unit-scale spread and weights up to 10^9.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "span-attribution",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "d657ef796bd5475b89f773d95830c949",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "b9f6cf6652deb1e7bb451c8a812d06148150552519d17bf7627404fef74a2689",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/a5f3885ae7118d6bfc06/span-attribution\n\n# Attribute exclusive wall time in overlapping research traces\n\ntrace_report.attribute(spans) consumes an unordered iterable of dictionaries with id, parent (None for roots), lane, label, start, and end. Times are integer ticks and intervals are half-open, possibly zero-length. IDs are unique strings. A span's inclusive time is end-start. Its exclusive time subtracts the length of the UNION of its direct same-lane children's intervals. Same-lane children must be contained in their parent. Asynchronous children on other lanes may outlive their parent and never reduce the parent's exclusive time. Only an explicit parent link establishes nesting; independent overlapping roots do not reduce each other.\n\nReturn a pair (by_id, by_label). by_id maps ID to (inclusive, exclusive). by_label maps each label to the sum of exclusive times recorded for spans with that label, including repeated labels across lanes. Reject duplicate IDs, unknown parent IDs, parent cycles, reversed intervals, or out-of-bounds same-lane children with ValueError. Validate the entire input before returning. Do not mutate it. Inputs may place children before parents.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  }
+]

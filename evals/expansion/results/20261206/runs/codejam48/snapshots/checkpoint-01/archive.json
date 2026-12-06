@@ -1,0 +1,30 @@
+{
+  "archived_at": "2026-12-06T04:15:12.309859+00:00",
+  "source_run": "/workspace/scratch/36a70ac50998/core-scale-live/codejam48",
+  "sealed_or_empty_packets": [
+    "b01-direct"
+  ],
+  "provider_tokens": null,
+  "files": {
+    "grades/b01-direct-analysis.json": "bd06392c74b3fe73c1e83809495bb8c41da1b07c6e138070aa9f3e4eb830dc2e",
+    "plan.json": "48e5c66268ca5a8cd6b5ecfa55d0a63f45a0d82a08c5cf807159b2fa06ac2fd8",
+    "plan.sha256": "465f91b51e669566f6ef7db243efe65ca366b035a55122a49eb0e3f727552b11",
+    "questions.jsonl": "34e3ca96e5d1f2a9790c87873d977197549497c2a24f0cb13e02e7b225784d7a",
+    "records/b01-direct/assignment.txt": "ca6eac757b53ab49a2f5b54a0b36e585af2faf778ed1fec58aebdad83808223c",
+    "records/b01-direct/launch-message.txt": "03157ec7e7d55223a794c59027f0a8753888d1e1ee85e6b74652c029313d620a",
+    "records/b01-direct/observations/answers/2013-round_2-ticket_swapping.txt": "f0785251ce229d4ffa20eec889294e1e778e9f7683d83ce51ff21ff67ae6ca5f",
+    "records/b01-direct/observations/answers/2015-world_finals-taking_over_the_world.txt": "6f2a6f5e6725bfd50f55e3e6d62e1c6d73fcf8300152b9f55ba93ef688b88e95",
+    "records/b01-direct/observations/answers/2016-round_3-teaching_assistant.txt": "b83697458580b36768e0a39f925edfb13888ba870e616b1f4eef20494c829ccc",
+    "records/b01-direct/observations/artifacts/2013-round_2-ticket_swapping/candidate.json": "e0b1eb2bfbe5376c47e814812c28bbae8099b05e1ef119952e535d354b266e37",
+    "records/b01-direct/observations/artifacts/2015-world_finals-taking_over_the_world/candidate.json": "5ce15c7134a6dae08c47a9f20e8e1e09024be9083aa7c6fa4a3230e28980d0d1",
+    "records/b01-direct/observations/artifacts/2016-round_3-teaching_assistant/candidate.json": "d26aaf37411b3d5188fe63733f4e49b9a99d0ae9af2f37909ee200d2e6313ecc",
+    "records/b01-direct/observations/seal.json": "09361d20e3b17d1898472c9b8c72c001843e27829b4c0d99aade92c4b963ea93",
+    "records/b01-direct/packet.json": "b6472e639c2c39f30b93267c9804cc356b1be6ce3119ee18121511e44e32fd04",
+    "records/b01-direct/seal.json": "09361d20e3b17d1898472c9b8c72c001843e27829b4c0d99aade92c4b963ea93",
+    "records/b01-direct/short-launch.txt": "03157ec7e7d55223a794c59027f0a8753888d1e1ee85e6b74652c029313d620a",
+    "records/b01-direct/start.json": "7887984e516d309f9f16aabcd2c59ad70a98acb3bf92824b687da3ac62ca58e9",
+    "snapshots/checkpoint-01/core.json": "e62630ecd40c987d1d9b2ba34d193a71fc6532675859b9734a5274d42cd0431b",
+    "snapshots/checkpoint-01/direct.json": "b15d31bf487ba041d09ebc065dacb4990bec73158f7425c535bf38c27d2663e9",
+    "snapshots/checkpoint-01/summary.json": "c569a9fc1a74763e040048fd2f8cbc1a4eb7e9ffccdf7d381f0fbf5a98eb506b"
+  }
+}

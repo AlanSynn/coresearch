@@ -1,0 +1,3 @@
+Implemented profile resolution in `profiles.py` and patch merging in `layers.py`. Resolution visits each reachable profile once in left-to-right postorder, raises `ValueError` for missing profiles and cycles, and applies overrides last. Patches recognize the exact boolean deletion marker at every dictionary level, preserve markers inside lists, and return mutable values independently of both inputs.
+
+Offline tests passed for diamond inheritance, repeated parents, unreachable invalid profiles, a 5,000-profile chain, and input ownership. An additional 600 generated patches and 300 generated inheritance graphs matched independent recursive implementations.

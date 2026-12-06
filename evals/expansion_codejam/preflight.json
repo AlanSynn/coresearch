@@ -1,0 +1,251 @@
+{
+  "manifest_sha256": "85d437504c48ffd192e3dc2ed4d9f741df292daa936f138baa97e4bae2f783e9",
+  "results": {
+    "2008-round_2-permrle": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2008-world_finals-juice": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2009-round_2-crazy_rows": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2009-round_2-stock_charts": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2009-round_3-football_team": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2009-round_3-interesting_ranges": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2009-world_finals-doubly-sorted_grid": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2009-world_finals-marbles": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2010-round_2-elegant_diamond": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2010-round_3-different_sum": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2010-round_3-fence": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2010-round_3-hot_dog_proliferation": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2010-world_finals-candy_store": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2010-world_finals-city_tour": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2011-round_2-expensive_dinner": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2011-round_2-spinning_blade": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2011-round_3-dire_straights": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2011-world_finals-rains_over_atlantis": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2012-round_3-lost_password": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2012-round_3-quality_food": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2012-world_finals-shifting_paths": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2012-world_finals-zombie_smash": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2013-round_2-ticket_swapping": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2014-round_2-data_packing": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2014-round_2-up_and_down": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2014-round_3-crime_house": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2014-round_3-willow": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2014-world_finals-allergy_testing": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2015-round_2-bilingual": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2015-round_2-pegman": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2015-round_3-smoothing_window": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2015-world_finals-campinatorics": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2015-world_finals-crane_truck": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2015-world_finals-taking_over_the_world": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2016-round_2-freeform_factory": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2016-round_3-teaching_assistant": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2016-world_finals-integeregex": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2017-round_2-fresh_chocolate": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2017-round_3-googlements": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2017-round_3-mountain_tour": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2017-round_3-slate_modern": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2017-world_finals-teleporters": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2018-round_2-graceful_chainsaw_jugglers": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2018-round_2-gridception": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2018-world_finals-jurisdiction_restrictions": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2019-round_2-new_elements_part_1": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2019-world_finals-go_to_considered_helpful": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    },
+    "2021-round_3-build-a-pair": {
+      "official_replay_passed": true,
+      "sample_only_public_passed": true,
+      "sample_only_secret_groups_passed": 0
+    }
+  },
+  "sample_case_instances": 160,
+  "sample_groups": 48,
+  "secret_case_instances": 8593,
+  "secret_groups": 96,
+  "tasks": 48,
+  "verified": true
+}

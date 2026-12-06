@@ -1,0 +1,31 @@
+[
+  {
+    "id": "test-13",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "cbd90f053cf64023a324af83976dfabb",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "a8b353598353a8dba38040310af98cb1d06a97ccf85333ad707adcfd925e8d49",
+        "started": "2026-12-06T04:10:23.705+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nFix an integer \\(e\\ge 0\\). Throughout, \\(\\mathbb P(V)\\) parametrizes one-dimensional complex subspaces of the fibres of a vector bundle \\(V\\), and \\(\\mathcal O_{\\mathbb P(V)}(1)\\) is the dual of the tautological line subbundle. Let\n\\[\nX=\\mathbb P_{\\mathbb P^1}\\bigl(\\mathcal O_{\\mathbb P^1}\\oplus\\mathcal O_{\\mathbb P^1}(e)\\bigr),\\qquad \\pi:X\\longrightarrow\\mathbb P^1.\n\\]\nLet \\(f\\) be the divisor class of a fibre of \\(\\pi\\), and let \\(S\\) be the section defined by the displayed summand \\(\\mathcal O_{\\mathbb P^1}(e)\\). Thus \\(S^2=-e\\), \\(S\\cdot f=1\\), and \\(f^2=0\\). Set\n\\[\nH=S+(3e+1)f,\\qquad P=4H-f,\n\\]\n\\[\nE_0=\\mathcal O_X(5S-f)\\oplus\\mathcal O_X\\bigl(-S+(12e+5)f\\bigr),\n\\]\nwhere \\(\\mathcal O_X(D)\\) denotes the line bundle associated with a divisor \\(D\\). Write \\(\\bar\\partial_0\\) for the split Dolbeault operator of \\(E_0\\).\n\nSuppose \\((\\bar\\partial_j)_{j\\ge1}\\) is a sequence of smooth integrable Dolbeault operators on the underlying smooth complex bundle of \\(E_0\\). Thus \\(\\bar\\partial_j^2=0\\). Assume that \\(\\bar\\partial_j-\\bar\\partial_0\\), viewed as an endomorphism-valued \\((0,1)\\)-form, tends to zero in every finite \\(C^m\\) norm, measured using fixed smooth background metrics and connections. Let \\(E_j\\) denote the resulting holomorphic rank-two bundle.\n\nAssume every \\(E_j\\) is ample and slope-stable with respect to \\(P\\). Here ampleness means that \\(\\mathcal O_{\\mathbb P(E_j^*)}(1)\\) is ample; a line bundle is ample if some positive tensor power has a complete linear system giving a projective embedding. Slope-stability means that every nonzero coherent rank-one subsheaf \\(\\mathcal F\\subset E_j\\) satisfies\n\\[\nc_1(\\mathcal F)\\cdot P<\\frac{c_1(E_j)\\cdot P}{2},\n\\]\nwhere \\(c_1\\) is the first Chern class and the dot denotes intersection on \\(X\\).\n\nDefine the complex fourfolds\n\\[\nU_j=\\mathbb P(\\mathcal O_X\\oplus E_j)\\setminus\\mathbb P(\\mathcal O_X),\n\\]\nwhere the removed section comes from the first summand. For a complex fourfold \\(U\\), define \\(\\kappa(U)\\) to be the least positive integer \\(q\\) for which there exist a smooth function \\(\\psi:U\\to\\mathbb R\\) and a compact subset \\(K\\subset U\\) such that every sublevel set \\(\\{\\psi\\le c\\}\\), for \\(c\\in\\mathbb R\\), is compact and the Levi form of \\(\\psi\\) has at least \\(5-q\\) strictly positive eigenvalues at every point of \\(U\\setminus K\\). The Levi form is the Hermitian form with matrix \\((\\partial^2\\psi/\\partial z_a\\partial\\bar z_b)\\) in local holomorphic coordinates.\n\nDetermine \\(\\displaystyle\\lim_{j\\to\\infty}\\kappa(U_j)\\).",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  }
+]

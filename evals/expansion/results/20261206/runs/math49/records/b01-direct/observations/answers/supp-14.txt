@@ -1,0 +1,73 @@
+The first length is 13. A witness, with seven distinct letters, is
+\[
+a\,b\,c\,d\,e\,e\,e\,e\,e\,f\,b\,c\,g.
+\]
+A six-state automaton consists of exactly the transitions obtained by labeling the following walk by this word, with initial and sole final state 0:
+\[
+0,1,2,3,4,5,4,5,5,4,1,2,3,0.
+\]
+
+Here is a finite enumeration proof of the lower bounds, with reproducible code. First, every length \(n\) word has a unique-path automaton on \(k+1\) states for \(k=\lfloor n/2\rfloor\). Use the bidirectional chain \(0,\ldots,k\) with a loop at \(k\). Start at 0 and end at 0 for odd \(n\), at 1 for even \(n\). Parity forces use of the loop, and the shortest walk using it has exactly the required length and is unique. Label its distinct edges in order by the word and discard unused edges. Thus only state counts at most \(k\) require enumeration.
+
+From any witness automaton retain just the transitions of one accepting walk, with its endpoint the sole final state. Every traversal of the same directed edge must have the same label: switching labels at one occurrence would accept another word. For an unlabeled state sequence \(w\), form the directed graph of its edges. At position \(t\), all edges lying on a length-\(n\) walk from start to finish at that position must have the same label. These identifications give a partition \(p\) of positions. The admissible words are exactly all coarsenings of \(p\). There is a unique walk exactly when each position allows just one edge.
+
+Number states in order of first appearance. To speed the enumeration, discard a prefix if its own graph has a lexicographically smaller walk of the same length with the same endpoints. Indeed, choose an accepting walk whose sequence, after numbering by first appearance, is lexicographically least. Any such smaller prefix could replace the original prefix and violate minimality: at the first difference the smaller state number has already appeared in the common prefix. In the original automaton the replacement path is accepting, hence spells the same word. This pruning retains a representative for every required automaton bound.
+
+The code stores the minimum state count for each partition separately for unique and ambiguous walks. For an ambiguous partition it checks whether its finest word has a unique-walk automaton of the same or smaller size. Such an automaton also works for every coarsening, so the test covers arbitrary alphabets.
+
+```python
+def solve(n):
+    cap = n // 2
+    unique, amb = {}, {}
+
+    def visit(w, q):
+        k = len(w) - 1
+        edges = set(zip(w, w[1:]))
+        # B[t] can reach the endpoint in exactly k-t steps.
+        B = [set() for _ in w]
+        B[k] = {w[-1]}
+        for t in reversed(range(k)):
+            if any(a == w[t] and b < w[t+1] and b in B[t+1]
+                   for a,b in edges):
+                return
+            B[t] = {a for a,b in edges if b in B[t+1]}
+        if k < n:
+            for b in range(min(q+1, cap)):
+                visit(w + (b,), max(q, b+1))
+            return
+        last = {ab:t for t,ab in enumerate(zip(w,w[1:]))}
+        parent = list(range(n))
+        def root(t):
+            while t != parent[t]:
+                t = parent[t]
+            return t
+        ahead, single = {0}, True
+        for t in range(n):
+            possible = [(a,b) for a,b in edges
+                        if a in ahead and b in B[t+1]]
+            single &= len(possible) == 1
+            for ab in possible:
+                x,y = root(t),root(last[ab])
+                parent[max(x,y)] = min(x,y)
+            ahead = {b for a,b in possible}
+        p = tuple(map(root,range(n)))
+        db = unique if single else amb
+        db[p] = min(q, db.get(p, q))
+
+    if cap:
+        visit((0,), 1)
+    bad = [(p,q) for p,q in amb.items() if not any(
+           s <= q and all(p[i] == p[u[i]] for i in range(n))
+           for u,s in unique.items())]
+    return len(unique), len(amb), bad
+
+for n in range(1,14):
+    a,b,bad = solve(n)
+    print(n,a,b,len(bad))
+    if bad:
+        print(bad)
+```
+
+In order of increasing length, the numbers of distinct unique-walk partitions are \(0,1,1,4,4,11,11,27,21,56,50,114,90\). The corresponding ambiguous-walk counts are \(0,0,0,1,1,3,3,8,7,20,16,41,32\). The first twelve bad lists are empty. The thirteenth contains only \(((0,1,2,3,4,4,4,4,4,9,1,2,12),6)\), the displayed witness. Its unique-path complexity is therefore 7, while its exclusive complexity is at most 6.
+
+FINAL: 13

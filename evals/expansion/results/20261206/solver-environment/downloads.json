@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.27.0/lean-4.27.0-linux.tar.zst",
+    "file": "lean-4.27.0-linux.tar.zst",
+    "bytes": 507604793,
+    "sha256": "056e2dc8564fc064a801e69f3eb18c044b9b546bc8b0e5a2c00247f8a1cb8ce6"
+  },
+  {
+    "url": "https://api.github.com/repos/google-deepmind/formal-conjectures/tarball/488aade228ec37880b8fec178c173c07d279bb53",
+    "file": "erdos.tar.gz",
+    "bytes": 1764448,
+    "sha256": "8b19fa2804616f74fb973d242aefc0f302f08ca92fcc11eec62e44a37293ce8e"
+  },
+  {
+    "url": "https://api.github.com/repos/google-deepmind/formal-conjectures/tarball/9cbe1d3c12998c786b7c2cd99ce28a21b6631f66",
+    "file": "erdos_autoformalized.tar.gz",
+    "bytes": 1763866,
+    "sha256": "38770437f5c0565417e1d69d5407336437ccf6a7b22acda8f126cfe9305aa260"
+  }
+]

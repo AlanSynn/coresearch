@@ -1,0 +1,29 @@
+For a complex algebraic variety T, define its Hodge–Deligne polynomial by
+\[
+E(T;u,v)=\sum_{k,p,q}(-1)^k\dim_{\mathbb C}\operatorname{Gr}_F^p\operatorname{Gr}_{p+q}^W H_c^k(T,\mathbb C)u^pv^q,
+\]
+where u,v are independent indeterminates, H_c denotes singular cohomology with compact support, and W and F are its mixed Hodge structure's weight and Hodge filtrations. Here \(\operatorname{Gr}_m^W=W_m/W_{m-1}\) and \(\operatorname{Gr}_F^p=F^p/F^{p+1}\).
+
+Let Y range over normal integral complex projective varieties that are Cohen–Macaulay and have an invertible dualizing sheaf \(\omega_Y\), represented by a Cartier canonical divisor \(K_Y\). Require Y to have canonical singularities, meaning that on a projective log resolution \(f:\widetilde Y\to Y\), the discrepancies in
+\[
+K_{\widetilde Y}=f^*K_Y+\sum_{i\in I}a_iD_i
+\]
+are nonnegative integers. A log resolution here is a projective birational morphism from a smooth variety, isomorphic over the smooth locus of Y, whose reduced exceptional locus \(\bigcup_{i\in I}D_i\) is a divisor with simple normal crossings, locally a union of coordinate hyperplanes; the D_i are its irreducible components.
+
+For \(J\subseteq I\), put
+\[
+D_J^\circ=\bigcap_{j\in J}D_j\setminus\bigcup_{i\in I\setminus J}D_i,
+\]
+with the empty intersection interpreted as \(\widetilde Y\). Define the resolution-independent stringy E-function by
+\[
+E_{\mathrm{st}}(Y;u,v)=\sum_{J\subseteq I}E(D_J^\circ;u,v)\prod_{j\in J}\frac{uv-1}{(uv)^{a_j+1}-1},
+\]
+where an empty product equals 1. When this function belongs to \(\mathbb Z[u,v]\), define
+\[
+h_{\mathrm{st}}^{p,q}(Y)=(-1)^{p+q}[u^pv^q]E_{\mathrm{st}}(Y;u,v),
+\]
+where brackets denote coefficient extraction.
+
+What is the smallest positive integer d for which such a Y of complex dimension d has polynomial stringy E-function and \(h_{\mathrm{st}}^{p,q}(Y)<0\) for at least one pair of nonnegative integers p,q?
+
+If no such integer exists, give \(-1\) as the answer.

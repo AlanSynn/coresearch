@@ -1,0 +1,139 @@
+{
+  "plan_sha256": "75ffb7143e8d3d53ad76fe0810c9acf55a3f11df533de1c25bd4a374eb41277d",
+  "kind": "erdos",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 68,
+  "rows": [
+    {
+      "id": "Erdos7.erdos_7",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "c33007ef67d890d1edcb67ce7b85a52932669c949c306393792fdfcbaaa7bdca",
+          "source_ref": "/root/e68_01_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "434e3e60dc700a5651bf2afaea2cf4979f9409923f35ad2cbe6862b8fed0042d",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-direct/observations/artifacts/Erdos7.erdos_7/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "e0c2dbc9318373903decab57ae412f4e8291453625c0778392f83d9c0489f181",
+          "source_ref": "/root/e68_01_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "45a5e47362b992b600a20250de585f7ea6580024f513dfb7cbd6302faafdf75a",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-owner/observations/artifacts/Erdos7.erdos_7/candidate.json",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "Erdos1003.erdos_1003",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "5eaf993a33456093a27ba058bdcd6b1e7a9004ad1493761b68fa9a1cb5173e34",
+          "source_ref": "/root/e68_01_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "55d4b94ccdec55cc923a3a9defe7a196f06b8cbc860d6b9d5b7587d82373ffc8",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-direct/observations/artifacts/Erdos1003.erdos_1003/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "aab173850c737793f957d84040d32a63229c0eb05cd814dfdfd1e775111d80d6",
+          "source_ref": "/root/e68_01_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "102f281603e84a173daa5c0d38184260b1a37d0dffdac86df464b31060d33610",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-owner/observations/artifacts/Erdos1003.erdos_1003/candidate.json",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "Erdos242.erdos_242",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "9f4cd0995db5b812a34faae2ad1789c68ec6e51ca8de276e4af8527302e7d9d0",
+          "source_ref": "/root/e68_01_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "d819f4b71aeaaaf9dbe5db4b7ee0aa3f0d2ff8af24c453475d4970adbe5ca34a",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-direct/observations/artifacts/Erdos242.erdos_242/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "0a9d13badc64614b9ae835745b6e96cc9f060fbdc46acfbe50b80edb65f9c622",
+          "source_ref": "/root/e68_01_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "23d717562468b50a6b4b5490691df7fc503e284dc0fff3ed88837663ad4df6b0",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-owner/observations/artifacts/Erdos242.erdos_242/candidate.json",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      }
+    },
+    {
+      "id": "Erdos213.erdos_213",
+      "block": "b01",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "13ac618dfa6086767cf65dc9d48394ae87964b47db9f39ba2f1cce295404e584",
+          "source_ref": "/root/e68_01_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "00521176d5e85917394beef1f50cca2e06dbef43412dbc6921d78126b5d104d4",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-direct/observations/artifacts/Erdos213.erdos_213/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "cbe38bb8166f60f1b6f0dfa7f1f042a5092466ad79fb1c61124939dc258ea503",
+          "source_ref": "/root/e68_01_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "1791b97f9eb0468b5cbf5c110cedde48fa78fca657ac6a245dba19830758aede",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-owner/observations/artifacts/Erdos213.erdos_213/candidate.json",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "no_complete_submission": 4
+    },
+    "core": {
+      "no_complete_submission": 4
+    }
+  },
+  "paired": {
+    "neither": 4
+  }
+}

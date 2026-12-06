@@ -1,0 +1,13 @@
+{
+  "archived_at": "2026-12-06T04:15:12.390384+00:00",
+  "source_run": "/workspace/scratch/36a70ac50998/core-scale-live/rescue-math-test13",
+  "sealed_or_empty_packets": [],
+  "provider_tokens": null,
+  "files": {
+    "plan.json": "446f866821bb7bc901b0bcba22a57c3dae74ce49951cc7fa47fa5dbca1d4e463",
+    "plan.sha256": "542788d10fb7bd17035d2003773f91641e0e44d63c7900e771646486c762153c",
+    "questions.jsonl": "7c0c263d59a1be26fad3520c301c66b6dc09c1350ceb89f86da81f17acca1899",
+    "snapshots/checkpoint-01/direct.json": "102e82dfc72c71e970fd2b2bd3272ab97c15de0d40b712d59f08edf11bf3ece4",
+    "snapshots/checkpoint-01/summary.json": "925b9e4cf0b5cec07c978be7d71b9bb376db3fee6b342c9845bf7cabaafd960c"
+  }
+}

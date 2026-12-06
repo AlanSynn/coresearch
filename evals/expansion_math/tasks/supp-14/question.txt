@@ -1,0 +1,5 @@
+Let \(\Sigma\) be a finite nonempty alphabet. A nondeterministic finite automaton over \(\Sigma\) consists of a finite nonempty state set \(Q\), an initial state \(q_0\in Q\), a set \(F\subseteq Q\) of accepting states, and a transition relation \(T\subseteq Q\times\Sigma\times Q\). Every transition consumes one symbol; transitions consuming no symbols are forbidden. An accepting path for \(x=x_1\cdots x_n\) is a state sequence \(p_0=q_0,p_1,\ldots,p_n\) satisfying \((p_{i-1},x_i,p_i)\in T\) for every \(i\) and \(p_n\in F\). The automaton accepts a word if it has an accepting path, and distinct paths mean distinct state sequences.
+
+Define \(E(x)\) to be the minimum number of states of such an automaton that accepts \(x\) and rejects every other word in \(\Sigma^n\). Define \(U(x)\) by imposing the additional requirement that \(x\) have exactly one accepting path. In both definitions, acceptance of words of other lengths is unrestricted.
+
+Determine the least positive integer \(n\) for which some finite nonempty alphabet \(\Sigma\) and some word \(x\in\Sigma^n\) satisfy \(E(x)<U(x)\). Use \(+\infty\) if no such integer exists.

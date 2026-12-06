@@ -1,0 +1,1 @@
+{"recorded_at": "2026-12-06T03:51:37.384826+00:00", "source": "/root/m49_01_owner", "message": "Timing-only notice: your batch deadline is 2026-12-06T03:53:42.931461+00:00. Preserve completed responses now and explicitly record unresolved work for any remaining task before that time. This does not change the task or scoring.", "kind": "timing_only_no_substantive_feedback"}

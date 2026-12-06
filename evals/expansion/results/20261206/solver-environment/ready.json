@@ -1,0 +1,9 @@
+{
+  "toolchain": "/workspace/scratch/36a70ac50998/core-scale-live/lean-runtime/lean-4.27.0-linux",
+  "profiles": {
+    "erdos": "488aade228ec37880b8fec178c173c07d279bb53",
+    "erdos_autoformalized": "9cbe1d3c12998c786b7c2cd99ce28a21b6631f66"
+  },
+  "scope": "solver_side_local_compile_not_independent_verification",
+  "finished_at": 1796528534.3224697
+}

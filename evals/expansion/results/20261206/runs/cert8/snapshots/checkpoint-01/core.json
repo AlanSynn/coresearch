@@ -1,0 +1,234 @@
+[
+  {
+    "id": "cert-08",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "f28df15019914cfead6b434d23eba758",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "9637972d3b3de2cfd09594a629f5ee6df1bcbe9dbdbc1c683215182e69565bcb",
+        "started": "2026-12-06T04:14:20.548+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nExhibit the three strictly positive rational side lengths a,b,c of a right triangle of area 157, with c the hypotenuse. Verify a^2+b^2=c^2 and a*b=314 exactly. FINAL: a JSON array of three rational pairs [[numerator(a),denominator(a)],[numerator(b),denominator(b)],[numerator(c),denominator(c)]], with each denominator a positive integer. Any exact triangle satisfying the equations is accepted.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-06",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "e6f9b514cbd04f3eb75d76bed3efd892",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "8384dd7ab8cf1831691ac06e89862c7d4cd5ed5e7dec28e8fc3e15fa048874fc",
+        "started": "2026-12-06T04:14:20.550+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nLet a=x+y, b=y+z and c=z. Set F=a^4 b^2 + a^2 b^4 + c^6 - 3 a^2 b^2 c^2. Refute the claim that F is a sum of squares of real homogeneous cubics by constructing an integer-valued functional on the degree-six monomial basis. Give integers L(x^i y^j z^k), i+j+k=6, such that L(F)<0 and the 10-by-10 matrix with entries L(m m') over all degree-three monomials m,m' is positive semidefinite. These conditions prove L(p^2)>=0 for every real homogeneous cubic p. FINAL: the JSON array of 28 integers in order of increasing i=0,...,6, then increasing j=0,...,6-i with k=6-i-j.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-01",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "184b892232ee4d899832140363a71e4f",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "23da3e4666093810ee54d741c7d64f9206d7c4852ba7b47dc416573ed2e47d02",
+        "started": "2026-12-06T04:14:20.552+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConstruct a set D of 17 distinct residues in Z/273Z such that every nonzero residue occurs exactly once as d-e among the ordered pairs of distinct elements of D. Give an explicit certificate. FINAL: a JSON array of the 17 integer representatives in [0,272].\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-07",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "2a69480aa6c1463b899c1e1008e6688b",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "dispatched",
+        "prompt_sha256": "f106b8852632da62771019e91663183fe71301ddabeb40b5785a70062128f526",
+        "started": "2026-12-06T04:14:20.554+00:00",
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nCertify that a set of unit vectors in R^8 with inner products at most 1/2 between distinct vectors has size at most 240. Use a monic polynomial F of degree at most 6 that splits over Q. Require F(t)<=0 throughout [-1,1/2]. Write F=sum f_k P_k in the normalized Gegenbauer basis for S^7, where P_0=1, P_1=t, and (k+5)P_k=(2k+4)tP_{k-1}-(k-1)P_{k-2} for k>=2. Require f_0>0, all f_k>=0, and F(1)/f_0<=240. The positive semidefiniteness of the matrices (P_k(<u,v>)) gives the asserted bound. FINAL: a JSON array of the rational roots of F, repeated according to multiplicity, writing each as [integer numerator, positive integer denominator].\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-04",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "06b932bcf05c4cf5b663bddb3ff449a4",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "451ab4f130628975670b3c8d916c401f39eef5180e84d97b20b3321f0e829d77",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConstruct two disjoint sets A and B, each consisting of exactly 10 distinct integers, such that for every k=1,...,9 the sum of the k-th powers of the members of A equals the sum of the k-th powers of the members of B. FINAL: a JSON array [A,B] consisting of the two arrays of 10 integers.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-03",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "b190706bffa94e8ca6cd6f4f7f4cd353",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "d4d41b08bfd98f1cac951522886219f7b9b57fa6395819bea9173ab11bbad772",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nGive a basis for a 12-dimensional subspace C of F_2^24 that equals its orthogonal complement for the usual dot product. Every codeword must have Hamming weight divisible by 4, and every nonzero codeword must have Hamming weight at least 8. FINAL: a JSON array of 12 nonnegative integers below 2^24 encoding the basis vectors as bitmasks.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-05",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "e6be9964b48d406cb7c6032dfb49057c",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "fcf0176e33181d85111d6e7832f0df9636ada4a25decc43f71ed3598f1d17ae7",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nDesign a bilinear algorithm over F_2 for multiplying arbitrary 3-by-3 matrices A and B using at most 23 scalar multiplications. Flatten each matrix in row-major order, starting at bit 0. A term [u,v,w] consists of three nonzero 9-bit integer masks. It contributes the output vector w times parity(u & A) times parity(v & B), interpreting flattened A and B as bitmasks. XOR the contributions. The result must equal the row-major product A B for every A,B. FINAL: a JSON array of at most 23 such triples.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "cert-02",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "fb90497e3ac543a2ac41b5eaa1b555f8",
+        "role": "owner",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "e4905c13d297034a88d5e6b88c406a34d49a870a7414942593ab7a482477acc6",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Solve the problem from the statement alone. You may use offline Python and installed mathematical libraries for your calculations. Do not access the network, source papers, benchmark or repository files, other runs, or other agents. Give a checkable argument for the requested result, including any required construction or counterexample. Identify any material step still open. End with 'FINAL: ' and your conclusion (a decimal numeral for an integer answer).\n\nProblem:\nConstruct a simple undirected graph on vertices 0,...,23 having no four pairwise adjacent vertices and no five pairwise nonadjacent vertices. FINAL: a JSON array M of 24 nonnegative integer bitmasks. Bit j of M[i], with bit 0 least significant, is 1 exactly when {i,j} is an edge. The masks must encode a symmetric, loop-free graph. Any labeled solution is accepted.\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  }
+]

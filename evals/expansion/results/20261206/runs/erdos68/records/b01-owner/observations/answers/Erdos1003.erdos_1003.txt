@@ -1,0 +1,10 @@
+Any infinite family of solutions must use arbitrarily large prime divisors among n and n+1. I proved in Submission/Spec.lean that for every solution with n > 1,
+
+    n + 1 < rad(n) rad(n+1),
+
+where rad(m) is the product of the distinct prime divisors of m. To see this, write t for the common totient. Euler's product formula gives n dividing t rad(n) and n+1 dividing t rad(n+1). Coprimality then gives n(n+1) dividing the positive integer t rad(n) rad(n+1). The claimed strict inequality follows from t < n. The two radicals have disjoint prime support. If both supports lie in a fixed finite prime set S, their product is bounded by the product of S. Lean also verifies that the solution set under this restriction is finite.
+
+The local checker accepted these lemmas and the solutions 1, 3, 15 and 104. An offline Euler-product sieve found exactly 68 solutions for 0 ≤ n ≤ 1,000,000. The largest was 983775, with both totients equal to 483840. The sieve supplies a finite count. The radical bound excludes infinite families over a fixed prime set but does not construct solutions using new primes or prove an absolute bound on all solutions. Both original declarations retain their placeholders.
+
+CHECK: A construction producing, for each B, a solution for which n or n+1 has a prime divisor greater than B would prove the target by unboundedness.
+FINAL: UNRESOLVED

@@ -1,0 +1,5 @@
+# Attribute exclusive wall time in overlapping research traces
+
+trace_report.attribute(spans) consumes an unordered iterable of dictionaries with id, parent (None for roots), lane, label, start, and end. Times are integer ticks and intervals are half-open, possibly zero-length. IDs are unique strings. A span's inclusive time is end-start. Its exclusive time subtracts the length of the UNION of its direct same-lane children's intervals. Same-lane children must be contained in their parent. Asynchronous children on other lanes may outlive their parent and never reduce the parent's exclusive time. Only an explicit parent link establishes nesting; independent overlapping roots do not reduce each other.
+
+Return a pair (by_id, by_label). by_id maps ID to (inclusive, exclusive). by_label maps each label to the sum of exclusive times recorded for spans with that label, including repeated labels across lanes. Reject duplicate IDs, unknown parent IDs, parent cycles, reversed intervals, or out-of-bounds same-lane children with ValueError. Validate the entire input before returning. Do not mutate it. Inputs may place children before parents.

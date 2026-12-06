@@ -1,0 +1,12 @@
+{
+  "layers.py": {
+    "text": "def _merge_into(target, source, *, literal=False):\n    \"\"\"Merge into a privately owned tree. Literal subtrees copy every value.\"\"\"\n    pending = [(target, source, literal)]\n    while pending:\n        target, source, literal = pending.pop()\n        items = source.items() if isinstance(source, dict) else enumerate(source)\n        for key, value in items:\n            if isinstance(value, list):\n                child = [None] * len(value)\n                target[key] = child\n                pending.append((child, value, True))\n            elif isinstance(value, dict):\n                if not literal and len(value) == 1 and value.get(\"$delete\") is True:\n                    target.pop(key, None)\n                    continue\n                child = None if literal else target.get(key)\n                if not isinstance(child, dict):\n                    child = {}\n                target[key] = child\n                pending.append((child, value, literal))\n            else:\n                target[key] = value\n\n\ndef apply_layer(base, patch):\n    result = {}\n    _merge_into(result, base, literal=True)\n    _merge_into(result, patch)\n    return result\n",
+    "sha256": "4c0bd79cb924424debe52c3534e03c74f6f14ad15a82c65a4ec951f9778a6850",
+    "mtime_ns": 1796529437732211974
+  },
+  "profiles.py": {
+    "text": "from layers import _merge_into, apply_layer as apply_layer\n\n\ndef resolve(profiles, name, overrides=None):\n    result = {}\n    active = set()\n    applied = set()\n    pending = [(name, False)]\n    while pending:\n        current, after_parents = pending.pop()\n        if after_parents:\n            _merge_into(result, profiles[current].get(\"values\", {}))\n            active.remove(current)\n            applied.add(current)\n        elif current not in applied:\n            if current in active:\n                raise ValueError(f\"cycle involving profile {current!r}\")\n            if current not in profiles:\n                raise ValueError(f\"unknown profile {current!r}\")\n            active.add(current)\n            pending.append((current, True))\n            for parent in reversed(profiles[current].get(\"parents\", ())):\n                pending.append((parent, False))\n    if overrides is not None:\n        _merge_into(result, overrides)\n    return result\n",
+    "sha256": "7ededdad485d967f6780bf1043fec49e815a853b614823d9118c3f360e9847ad",
+    "mtime_ns": 1796529437836207126
+  }
+}

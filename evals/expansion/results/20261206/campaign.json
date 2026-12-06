@@ -1,0 +1,58 @@
+{
+  "date_user": "2026-12-05",
+  "date_utc": "2026-12-06",
+  "repo": "/workspace/scratch/36a70ac50998/core-repo",
+  "publication_checkpoint": "/workspace/scratch/36a70ac50998/core-live/publish-checkpoint.json",
+  "protocol": "docs/core-expanded-evaluation.md",
+  "operator_script": "/workspace/scratch/36a70ac50998/core-scale-live/manage_campaign.py",
+  "runs": {
+    "math49": {
+      "items": 49,
+      "batch_size": 4,
+      "blocks": 13,
+      "domain": "math"
+    },
+    "cert8": {
+      "items": 8,
+      "batch_size": 4,
+      "blocks": 2,
+      "domain": "math"
+    },
+    "engineering12": {
+      "items": 12,
+      "batch_size": 3,
+      "blocks": 4,
+      "domain": "general"
+    },
+    "erdos68": {
+      "items": 68,
+      "batch_size": 4,
+      "blocks": 17,
+      "domain": "general"
+    },
+    "codejam48": {
+      "items": 48,
+      "batch_size": 3,
+      "blocks": 16,
+      "domain": "general",
+      "status": "prepared"
+    }
+  },
+  "main_planned_items": 185,
+  "main_planned_task_arms": 370,
+  "models": {
+    "owner": "gpt-6.2-astra",
+    "driver": "gpt-6.2-sol",
+    "effort": "max"
+  },
+  "soft_seconds_per_block_arm": 960,
+  "execution": "session-hosted, not authenticated native CLI",
+  "posthoc_diagnostic": "For core misses show direct matched result; separate standalone fresh direct retries must not overwrite main outcomes.",
+  "runtime": "lean-runtime/ready.json",
+  "notes": [
+    "Core adaptive CHECK may generate driver and revisit; never fake a model call for an empty packet.",
+    "Budget is cumulative serial observed worker occupancy, not measured inference tokens.",
+    "Preserve initial and every later engineering/proof artifact with seal.",
+    "Follow frozen block initial_order. Maintain fresh fork_none workers; never reuse corpus designers as solvers."
+  ]
+}

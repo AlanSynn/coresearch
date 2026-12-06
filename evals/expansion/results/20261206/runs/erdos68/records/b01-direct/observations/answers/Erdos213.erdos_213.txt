@@ -1,0 +1,7 @@
+I proved the original existence predicate in Lean for 4, 5, and 6 points. A six-point witness is (0, 0), (828, 0), (−195, −1260), (414, −1840), (414, −448), and (960, −720). For example, the distances from the origin to the other five points are 828, 1275, 1886, 610, and 1200, respectively.
+
+The local checker accepted a certificate for all pairs, triples, and quadruples. It verifies integer distances by squaring, excludes collinear triples by the nonzero signed-area determinant, and excludes cospherical quadruples by the nonzero determinant of the lifted coordinates (x, y, x² + y², 1). A separate Lean lemma shows that taking a subset preserves the conditions, giving the smaller instances.
+
+The proof still requires configurations for every n ≥ 7 or a value of n for which none exist. The larger-cardinality branch and the designated disproof retain placeholders.
+
+FINAL: UNRESOLVED

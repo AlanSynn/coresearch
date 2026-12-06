@@ -1,0 +1,11 @@
+Implemented `solution.py` for both datasets. If d is the number of C moods in odd positions minus the number in even positions, the maximum score is 5(|S| - |d|). The program computes d in one pass, using O(|S|) time and O(1) auxiliary space beyond the input line.
+
+A pair of equal moods earns 10 points when the matching topic is requested. Different moods can earn 5. An optimal schedule pairs every day. Any leftover requests occur outside every completed pair, and there are an even number of them. Pairing consecutive leftovers preserves the last-in-first-out order and earns additional points.
+
+In a complete schedule the days inside each pair are themselves fully paired, so its endpoints have opposite parity. An equal-mood pair contributes zero to d. A different-mood pair contributes either 1 or -1, so at least |d| pairs must earn only 5 points.
+
+To attain the bound, repeatedly pair and remove adjacent equal moods. Each removal preserves the parity of the remaining positions and preserves d. The residual sequence alternates and has even length. All of its C moods occupy one parity, so its length is exactly 2|d|. Pair adjacent residual days to form |d| different-mood pairs. This construction gives a legal nested or disjoint pairing because each selected pair was adjacent when it was removed. Starting from 10 points per pair and subtracting 5 for each different-mood pair gives the stated score.
+
+Verification matched all five sample outputs and an independent interval dynamic program on all 5,460 even-length mood strings of lengths 2 through 12. The oracle allowed requests to remain unsubmitted and evaluated both choices of topic. An end-to-end input with 150,000 days, including 20,000-day cases, also matched its expected results.
+
+Conclusion. The linear-time implementation covers the full published limits and passed the sample, exhaustive comparisons, and a maximum-total-length input.

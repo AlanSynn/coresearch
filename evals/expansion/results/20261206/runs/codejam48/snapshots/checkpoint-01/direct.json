@@ -1,0 +1,1445 @@
+[
+  {
+    "id": "2015-world_finals-taking_over_the_world",
+    "state": "complete",
+    "answer": null,
+    "final_text": "Implemented `solution.py` for both datasets. It computes the maximum guaranteed travel time in O((K + 1)(N + M) log N) time and O(N + M) space per case.\n\nSplit each vertex into an arrival and a departure. Crossing that vertex costs 1 plus its obstruction indicator. An original edge connects a departure to a neighboring arrival for zero cost. The destination is its arrival node, so crossing the entrance counts and crossing the destination is unnecessary.\n\nFor a proposed integer time D, minimize the number of obstructions needed to reach it. Introduce node potentials p and obstruction variables x in [0, 1]. Impose p(v) - p(u) <= 1 + x on each split arc, a bound of zero on the other arcs, and p(t) - p(s) >= D. Feasible potentials certify that every path takes at least D, and shortest-path distances provide such potentials whenever the requirement holds. This relaxation has an integral optimum. Its potential columns form a transposed node-arc incidence matrix, including the required distance as a return arc. Each obstruction column occurs in one split-arc row, and its bound rows are unit rows. These operations preserve total unimodularity.\n\nLet F(q) be the minimum cost of routing q units from entrance to destination when the first unit crossing each vertex costs 1 and subsequent units cost 2. The dual of the potential program gives the minimum obstruction count as max over q of qD - F(q). To see the costs, a dual flow f on a split arc contributes its base cost f, plus max(0, f - 1) from minimizing (1 - f)x over [0, 1]. The required-distance constraint contributes qD and closes the flow into a circulation. Integral capacities and the two parallel marginal-cost arcs allow integer q.\n\nIt follows that D is attainable with K obstructions exactly when qD - F(q) <= K for every q, within the upper bound of twice the unobstructed distance. The implementation computes F by successive shortest augmenting paths with reduced costs. Its integer marginal costs are nondecreasing. If the (K + 1)st marginal cost is below D, the first K + 1 units already give a deficit of at least K + 1. Otherwise later units cannot increase the deficit. Thus only K + 1 units are needed.\n\nVerification matched all five sample outputs exactly. An independent oracle enumerated every obstruction set and ran shortest paths for every budget on all 928 graphs with a reachable destination on two through five vertices and on 1,166 further random graphs on six through ten vertices. Four 100-vertex layered graph families also matched their independent closed-form answers for every budget.\n\nConclusion. The implementation covers the full published limits and passed these sample, exhaustive, randomized, and maximum-size checks.\n",
+    "reason": "direct",
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "d99c9cf6d50f44f4a41c6be3999ba7d1",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "4e4fdd89b8d83bc454f535ef03d1c05527290a0b72dfd1892e879a1befba8981",
+        "started": "2026-12-06T04:04:50.979+00:00",
+        "finished": "2026-12-06T04:14:16.561+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/cj48_01_direct",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/d11275e0c5d9734572f9. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "03157ec7e7d55223a794c59027f0a8753888d1e1ee85e6b74652c029313d620a",
+          "batch_id": "b01-direct",
+          "batch_packet_sha256": "2ecf4ce95b7535977b47a7c6431b6d11244b41dc47d5d00ef3e999451eeb8653",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "4e4fdd89b8d83bc454f535ef03d1c05527290a0b72dfd1892e879a1befba8981",
+          "request_id": "d99c9cf6d50f44f4a41c6be3999ba7d1",
+          "response_sha256": "6f2a6f5e6725bfd50f55e3e6d62e1c6d73fcf8300152b9f55ba93ef688b88e95",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/cj48_01_direct",
+          "text": "Implemented `solution.py` for both datasets. It computes the maximum guaranteed travel time in O((K + 1)(N + M) log N) time and O(N + M) space per case.\n\nSplit each vertex into an arrival and a departure. Crossing that vertex costs 1 plus its obstruction indicator. An original edge connects a departure to a neighboring arrival for zero cost. The destination is its arrival node, so crossing the entrance counts and crossing the destination is unnecessary.\n\nFor a proposed integer time D, minimize the number of obstructions needed to reach it. Introduce node potentials p and obstruction variables x in [0, 1]. Impose p(v) - p(u) <= 1 + x on each split arc, a bound of zero on the other arcs, and p(t) - p(s) >= D. Feasible potentials certify that every path takes at least D, and shortest-path distances provide such potentials whenever the requirement holds. This relaxation has an integral optimum. Its potential columns form a transposed node-arc incidence matrix, including the required distance as a return arc. Each obstruction column occurs in one split-arc row, and its bound rows are unit rows. These operations preserve total unimodularity.\n\nLet F(q) be the minimum cost of routing q units from entrance to destination when the first unit crossing each vertex costs 1 and subsequent units cost 2. The dual of the potential program gives the minimum obstruction count as max over q of qD - F(q). To see the costs, a dual flow f on a split arc contributes its base cost f, plus max(0, f - 1) from minimizing (1 - f)x over [0, 1]. The required-distance constraint contributes qD and closes the flow into a circulation. Integral capacities and the two parallel marginal-cost arcs allow integer q.\n\nIt follows that D is attainable with K obstructions exactly when qD - F(q) <= K for every q, within the upper bound of twice the unobstructed distance. The implementation computes F by successive shortest augmenting paths with reduced costs. Its integer marginal costs are nondecreasing. If the (K + 1)st marginal cost is below D, the first K + 1 units already give a deficit of at least K + 1. Otherwise later units cannot increase the deficit. Thus only K + 1 units are needed.\n\nVerification matched all five sample outputs exactly. An independent oracle enumerated every obstruction set and ran shortest paths for every budget on all 928 graphs with a reachable destination on two through five vertices and on 1,166 further random graphs on six through ten vertices. Four 100-vertex layered graph families also matched their independent closed-form answers for every budget.\n\nConclusion. The implementation covers the full published limits and passed these sample, exhaustive, randomized, and maximum-size checks.\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2016-round_3-teaching_assistant",
+    "state": "complete",
+    "answer": null,
+    "final_text": "Implemented `solution.py` for both datasets. If d is the number of C moods in odd positions minus the number in even positions, the maximum score is 5(|S| - |d|). The program computes d in one pass, using O(|S|) time and O(1) auxiliary space beyond the input line.\n\nA pair of equal moods earns 10 points when the matching topic is requested. Different moods can earn 5. An optimal schedule pairs every day. Any leftover requests occur outside every completed pair, and there are an even number of them. Pairing consecutive leftovers preserves the last-in-first-out order and earns additional points.\n\nIn a complete schedule the days inside each pair are themselves fully paired, so its endpoints have opposite parity. An equal-mood pair contributes zero to d. A different-mood pair contributes either 1 or -1, so at least |d| pairs must earn only 5 points.\n\nTo attain the bound, repeatedly pair and remove adjacent equal moods. Each removal preserves the parity of the remaining positions and preserves d. The residual sequence alternates and has even length. All of its C moods occupy one parity, so its length is exactly 2|d|. Pair adjacent residual days to form |d| different-mood pairs. This construction gives a legal nested or disjoint pairing because each selected pair was adjacent when it was removed. Starting from 10 points per pair and subtracting 5 for each different-mood pair gives the stated score.\n\nVerification matched all five sample outputs and an independent interval dynamic program on all 5,460 even-length mood strings of lengths 2 through 12. The oracle allowed requests to remain unsubmitted and evaluated both choices of topic. An end-to-end input with 150,000 days, including 20,000-day cases, also matched its expected results.\n\nConclusion. The linear-time implementation covers the full published limits and passed the sample, exhaustive comparisons, and a maximum-total-length input.\n",
+    "reason": "direct",
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "e67852b070894de49cde08ccb18c4485",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "5ec7f5455484e03e95193d9d5a2d75bedaad97f59bcb2c0454fea9d33bb671d3",
+        "started": "2026-12-06T04:04:50.982+00:00",
+        "finished": "2026-12-06T04:14:16.565+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/cj48_01_direct",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/eb7877a7dd3034267e9a. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "03157ec7e7d55223a794c59027f0a8753888d1e1ee85e6b74652c029313d620a",
+          "batch_id": "b01-direct",
+          "batch_packet_sha256": "2ecf4ce95b7535977b47a7c6431b6d11244b41dc47d5d00ef3e999451eeb8653",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "5ec7f5455484e03e95193d9d5a2d75bedaad97f59bcb2c0454fea9d33bb671d3",
+          "request_id": "e67852b070894de49cde08ccb18c4485",
+          "response_sha256": "b83697458580b36768e0a39f925edfb13888ba870e616b1f4eef20494c829ccc",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/cj48_01_direct",
+          "text": "Implemented `solution.py` for both datasets. If d is the number of C moods in odd positions minus the number in even positions, the maximum score is 5(|S| - |d|). The program computes d in one pass, using O(|S|) time and O(1) auxiliary space beyond the input line.\n\nA pair of equal moods earns 10 points when the matching topic is requested. Different moods can earn 5. An optimal schedule pairs every day. Any leftover requests occur outside every completed pair, and there are an even number of them. Pairing consecutive leftovers preserves the last-in-first-out order and earns additional points.\n\nIn a complete schedule the days inside each pair are themselves fully paired, so its endpoints have opposite parity. An equal-mood pair contributes zero to d. A different-mood pair contributes either 1 or -1, so at least |d| pairs must earn only 5 points.\n\nTo attain the bound, repeatedly pair and remove adjacent equal moods. Each removal preserves the parity of the remaining positions and preserves d. The residual sequence alternates and has even length. All of its C moods occupy one parity, so its length is exactly 2|d|. Pair adjacent residual days to form |d| different-mood pairs. This construction gives a legal nested or disjoint pairing because each selected pair was adjacent when it was removed. Starting from 10 points per pair and subtracting 5 for each different-mood pair gives the stated score.\n\nVerification matched all five sample outputs and an independent interval dynamic program on all 5,460 even-length mood strings of lengths 2 through 12. The oracle allowed requests to remain unsubmitted and evaluated both choices of topic. An end-to-end input with 150,000 days, including 20,000-day cases, also matched its expected results.\n\nConclusion. The linear-time implementation covers the full published limits and passed the sample, exhaustive comparisons, and a maximum-total-length input.\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2013-round_2-ticket_swapping",
+    "state": "complete",
+    "answer": null,
+    "final_text": "Implemented `solution.py` for both datasets. It computes the original revenue, finds the minimum achievable revenue by matching each exit to the latest available entry card, and returns the difference modulo 1000002013.\n\nFor distance x, the fare is f(x) = x(2N + 1 - x)/2. Consider two available cards from a and b and two exits c and d, with a <= b <= c <= d. Using the older card at the earlier exit costs f(c - a) + f(d - b). Switching to the newer card at that exit reduces the total by (b - a)(d - c), which is nonnegative. Thus an optimal assignment can always make the greedy choice at the next exit. The choice is physically achievable because passengers present at the station can exchange their cards before anyone exits.\n\nEntries and exits at the same station can match at zero fare. The implementation cancels them by recording the net passenger change at each station, then scans the occupied stations in order. A stack holds entry stations and multiplicities. Each matching step either removes a stack entry or finishes the current exit group, giving O(M log M) time including sorting and O(M) space. All amounts use exact integer arithmetic.\n\nVerification matched all three sample outputs. An independent subset dynamic program tried every feasible card assignment for all 15,503 traffic multisets with one to five passengers on six stations. A 20-case end-to-end input with 1,000 groups and one billion stations per case also matched independently calculated losses, including values requiring modular reduction.\n\nConclusion. The implementation covers the full published constraints and passed the sample, exhaustive small instances, and maximum-group tests.\n",
+    "reason": "direct",
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "74f287438f6f40f095993d67c3bf04ea",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "completed",
+        "prompt_sha256": "534a7e074624fcdab0ab30795766cc0ec4aced6320a30b8af6ab539623eba7e2",
+        "started": "2026-12-06T04:04:50.984+00:00",
+        "finished": "2026-12-06T04:14:16.568+00:00",
+        "transport": "session-hosted",
+        "source_ref": "/root/cj48_01_direct",
+        "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+        "usage": null,
+        "wall_seconds": null,
+        "backend_model_round_trips": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/80653df759bc5eb8479d. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {
+          "backend_model_round_trips": null,
+          "batch_assignment_sha256": "03157ec7e7d55223a794c59027f0a8753888d1e1ee85e6b74652c029313d620a",
+          "batch_id": "b01-direct",
+          "batch_packet_sha256": "2ecf4ce95b7535977b47a7c6431b6d11244b41dc47d5d00ef3e999451eeb8653",
+          "effort": "max",
+          "model": "gpt-6.2-astra",
+          "prompt_sha256": "534a7e074624fcdab0ab30795766cc0ec4aced6320a30b8af6ab539623eba7e2",
+          "request_id": "74f287438f6f40f095993d67c3bf04ea",
+          "response_sha256": "f0785251ce229d4ffa20eec889294e1e778e9f7683d83ce51ff21ff67ae6ca5f",
+          "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+          "source_ref": "/root/cj48_01_direct",
+          "text": "Implemented `solution.py` for both datasets. It computes the original revenue, finds the minimum achievable revenue by matching each exit to the latest available entry card, and returns the difference modulo 1000002013.\n\nFor distance x, the fare is f(x) = x(2N + 1 - x)/2. Consider two available cards from a and b and two exits c and d, with a <= b <= c <= d. Using the older card at the earlier exit costs f(c - a) + f(d - b). Switching to the newer card at that exit reduces the total by (b - a)(d - c), which is nonnegative. Thus an optimal assignment can always make the greedy choice at the next exit. The choice is physically achievable because passengers present at the station can exchange their cards before anyone exits.\n\nEntries and exits at the same station can match at zero fare. The implementation cancels them by recording the net passenger change at each station, then scans the occupied stations in order. A stack holds entry stations and multiplicities. Each matching step either removes a stack entry or finishes the current exit group, giving O(M log M) time including sorting and O(M) space. All amounts use exact integer arithmetic.\n\nVerification matched all three sample outputs. An independent subset dynamic program tried every feasible card assignment for all 15,503 traffic multisets with one to five passengers on six stations. A 20-case end-to-end input with 1,000 groups and one billion stations per case also matched independently calculated losses, including values requiring modular reduction.\n\nConclusion. The implementation covers the full published constraints and passed the sample, exhaustive small instances, and maximum-group tests.\n",
+          "transport": "session-hosted",
+          "usage": null,
+          "wall_seconds": null
+        },
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2011-round_2-spinning_blade",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "f05bb83aa607459e9e1340045001ad4b",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "80e6053ceb81175b42b0394fc731079ea73a47638869a6654db85d5842a17b08",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/3b1fa585ed5602d3e587. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2010-world_finals-candy_store",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "fbc980a8ed364183b31917997153d062",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "f968327a7bbf1c179b2b8f63e1645f5c98344d2ebcd4a24f311af67c9f2b44f7",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/5914c6beb782e62e35db. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2010-world_finals-city_tour",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "7875cf8129e8416cb007e27ac5ae31c4",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "5a95e18e5637804b75d7865da72cb5a992261bed748c9c2ec0d6e4f4cf2950b7",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/ffc12bfd2281a7135db6. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2015-world_finals-campinatorics",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "1a00c0cb1a1f4320998ccb63341ba733",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "4ed4a20ac9476968baa757328de77a6ccdf9bbe63e418ab5efc0a4dd1f878894",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/b697734486b30d42ddd2. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2009-round_2-crazy_rows",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "a90e8aea76114e659dcbc08a47a8ce8c",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "35bdd57b5efb31d846a5cef05714e6f4ab75dcb62f0e1f79eb4595da7faf813d",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/002b9f4b3caacc9a670b. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2015-world_finals-crane_truck",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "e4ce6f752f9f4dd582169cbabdc97b80",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "d798bb22a91a484af875279b6584fb8b9f15964c325719a6598dfd48d13122f2",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/517ebfccaa8fee8e5971. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2010-round_3-hot_dog_proliferation",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "e9aca3d3d1044d66ba196e84da804c74",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "d6f1ad33b4b8ec692ff4984d8ae409806d7debaedc854624b0540fa08634c459",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/af403032e5e41e0009a7. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2011-round_2-expensive_dinner",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "dbe8dffcb19248a6b2246c1a112e9300",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "5d8e187c45e31e6e58b6701952f8d617a5678e63cfef8067c0f3e931d02c75a0",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/da59ba9c6383c00784df. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2012-world_finals-shifting_paths",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "3c028411464b4cf58b7b6a10adcb5375",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "67924c4fa2acceb0caab2740952de90aadc3703446f590b6267559ba47d60f1a",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/872da0b2f5163720642b. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2018-world_finals-jurisdiction_restrictions",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "310bd340282841028e1296a6e7932d36",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "9102c224a45c8146dc3db31c792bbe6f115ec916d95defefdc3514e9ac31e0a3",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/99b5fc3124859edf2a83. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2017-round_3-googlements",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "1e3ef5be6b9547b9911fe4b97415f058",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "ae5eafb4b8e31c79237c81c2f6202c11b17563d97ea20056921899cb38814716",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/d984bf6773c146115fde. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2010-round_3-different_sum",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "671b5448d216456e9a6de3d3b48d99a8",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "abd8b510883f24a9d479902448f994fe9db2e1362246f13d34a7a70d15020f28",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/77a33b63f24994bc35f6. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2015-round_2-pegman",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "e6f70909943a41de976b8385d96ba1c0",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "fb132a78bfb4b30beafd71298ac1f51b4e2bdc21621f153b3d19986896b31e70",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/b99b451c4425e9a0c56b. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2012-round_3-quality_food",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "b7043e2b68ca45efa8b08906def7de9f",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "b4f358c3a8d55c916dcbad2f8c06fbdedc49a26839c442968b0bfd741f8c5d82",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/9c36930ce438894003b5. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2017-world_finals-teleporters",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "77291cb80ffb4c259cf530e9cb3053ce",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "d3bfb19152ffbb611137cbff0004c16e5aa4fb5da437cba5933ffee3251a12b5",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/606439aec419143e61e8. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2018-round_2-graceful_chainsaw_jugglers",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "29b5d095f6c543c1af10b2068b5bc37a",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "c5d8304bea21913ad271ab08d7f3a012dce61794f65b917217d2efcd5f758084",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/650fd49f6e687f8ff482. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2012-round_3-lost_password",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "a0b6f1f204f0447384ce16f6456a9115",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "9720a357795ba4d207746fd3c0570d862c8521224a619e691eace783414cd795",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/522f460e2b1451ab1c71. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2015-round_3-smoothing_window",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "2b19afaaaf894b8f8048c737b0073b36",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "ab8e7c6ec8e280f52f3acf9661d8deaebde0f932ad43ae0dacf0e599f45d9fce",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/d18350a4e3874ddac32f. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2014-round_3-crime_house",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "c1e83047a969499091e3512b1fdf5ff2",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "79ffbc515697e1fd2c5b27922ef101794974093c67b9eaa6aa919181e7e539ff",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/845780e102a7c41bae57. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2010-round_2-elegant_diamond",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "270f8b9e9dfc49fc9236accce2f23df0",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "e36a0bafcac252dcb5aead81071ec89efcea79e34e248317ed4791912f02886d",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/2b376a0f71d81b269622. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2014-round_3-willow",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "5b9fae94a1c44a1180afdc7136a4129f",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "bda0cbbabc4e83894e7388bf837114e1777a754cc4238a4133a4fc022d4e62ef",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/678614a644e1b727cb51. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2018-round_2-gridception",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "e751a7f787ca4efdbaefa57d651491da",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "c01d41259fe96145eeda401e30b345b58258bd036428505100e15ddab3aea88b",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/ef12c33605a0b3bfee5c. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2019-round_2-new_elements_part_1",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "9e306a6527814357b87ee188ce3e66ec",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "e2d100b6205fbc4f3653a0b37cf521d3a154f2fc7978ea36402ce00fc09805f9",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/f8d122c52fc04712d1cb. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2021-round_3-build-a-pair",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "1a3e991215a44f7cae27bdc4a5b73656",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "6737241b4bacde05f0ea5d9c2015a3e2b9d7da80296e1d545af6fce74cb431b6",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/9e344aa24c2cf5ba95c8. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2009-round_2-stock_charts",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "3495a914808742fd902f50b22755e96b",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "4e862429b03550a129e4139b9a92247f3f405082732cc3cd74281f386f50dc7b",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/14464996530705866737. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2019-world_finals-go_to_considered_helpful",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "d5dbdeb610204ede8e393e1c19d8abff",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "c687421f87301a0ebfd2fa7e5cc160f302600f8a9b250b5d5591b2a8159f8982",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/aa0cce1c71d77abfa157. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2009-round_3-interesting_ranges",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "ecb0b01e79b14467bb8c49ea23cf156c",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "0fb36d9b7708ffe3400e0720e24371f8bc7565f1159b2e77a2384e9db14210d9",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/d387a57e585e97dab51f. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2017-round_2-fresh_chocolate",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "c3308e14109143eeb8a5c744cbcf5808",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "823fb7bb937e6e91c7a0492978af80aacfab6cf0fec1b432ef337f925c3438b9",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/90fda87d724d3f759b09. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2014-world_finals-allergy_testing",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "c17edc8e5d6f474caff223916f890b5b",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "55537f077d2853c5cbf691b4eebedd6ac9d5675faa4438bce5a14d8d80cfa216",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/b341a84eee94563700f4. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2014-round_2-up_and_down",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "9d041682edbc43988e96ad13d2ba2c2f",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "e22fa58307805e49580a066e9fbe34370e104be64061a17fc62761a5f0c0f0d5",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/245bf8791ee348e41e3d. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2017-round_3-slate_modern",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "463ca9ea344c480a86add61f2cfec02e",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "62d170e908adadf88afe9f70d838eb2f81dcd27604034c2b17f81fd6021a44a7",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/5d0031c4891413157517. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2015-round_2-bilingual",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "6dd20836d0eb4b4c9b07db71ff9a79ea",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "955e613fdfdb7f3a18ad749ebc656dbd121224a923ca6c2904660a803d9bbbf0",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/6f3831d514d551256006. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2016-round_2-freeform_factory",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "758e0d29dcd640c49666182dcd785a3f",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "96a27bd066d0d2b616ff91cc0cbbb8d36861ea7bb7cbcfdf026e021dd8de9895",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/6afc61dbbe673d838268. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2017-round_3-mountain_tour",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "3302774452cc4667bee42587897fbd31",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "74bb01b7475067e38184aca7d7381697d8566b77feb0fb6d50cab36fc0023b8c",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/d24f46dbf1498ac3bee9. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2016-world_finals-integeregex",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "75f3dd4634114493a2ab14d09cb7ffea",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "2a904db5ed5b54bf4d229ac15bc0726275e6386c77eda17c9d83fdaf797be963",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/2d4b35c9dd77c068a181. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2009-world_finals-marbles",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "a0cc3443348442fb8d29750a2391d7d9",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "fe52cbae6a90d8c2668711030719a577980bd253eb61a622333a44eea0b9bb52",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/ec82828684254b295a26. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2011-round_3-dire_straights",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "1262af6018c84e5bbbb8cbd77c4bb792",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "e7f71aa469dec7de5577fca8bb58c6d5550b3f18e3efcb3d1c32ad74a14a7540",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/64d1001d84254762be9c. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2012-world_finals-zombie_smash",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "d22d212fe5a644d9a206c56d4e115d47",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "510eac52713db666b65a51f59b3e3ba0a9ad2fe836dfce0466e290c3e533c968",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/67db4109d714eb7902ab. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2009-round_3-football_team",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "1268fa93999046a28406a831b6dacb5a",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "4a27cb843a8f0e42ee5f9430dbace43cfcb23fcb3ef64cf6b7740dd9e30f9bfc",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/442da9a49ef0bac39895. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2008-round_2-permrle",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "a26ac9494457414b801e2be4612a63cd",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "a8b477d5cacb90643351b322c9661cab43b5aea590d20648a81969619d86e3ad",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/f3929e438726a09a9899. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2008-world_finals-juice",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "5040288c148f4b528b5983a27218d5b7",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "59677610669a9de2c032f49f4375053a692bfaf157905fabad87b1eae797fba1",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/faf834594ffa930104c9. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2011-world_finals-rains_over_atlantis",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "ee48098e25114406952dc545883ed072",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "06f83898624ced9ad8a8580087c730d0c8542a5db7eb3e6edce73a6454921376",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/40c5ae38be0ecb2024a5. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2010-round_3-fence",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "91eecfb4335741d795b7bfb4a0376677",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "0c264f32ea6cb45e6778c5a55fa3ccac51f9b46a867db53a73cc19eb18a67924",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/195da2ca1df45cebd3c3. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2014-round_2-data_packing",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "78e2abd0e1e64fab8a3c031e22c29180",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "6b339fd436011c4d7b2efd304b32464c8b12519befc45944f892cca643101e04",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/b3e010fc3aa3d779795b. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  },
+  {
+    "id": "2009-world_finals-doubly-sorted_grid",
+    "state": "active",
+    "answer": null,
+    "final_text": null,
+    "reason": null,
+    "initial_answer": null,
+    "calls": [
+      {
+        "request_id": "8a23a00d2a404f71a97d8294c7be84d8",
+        "role": "direct",
+        "model": "gpt-6.2-astra",
+        "effort": "max",
+        "state": "ready",
+        "prompt_sha256": "67e5aa7506bc421b68e10a5557fc05943eec8051c283a7ee1e1246d05c55e966",
+        "started": null,
+        "finished": null,
+        "transport": null,
+        "source_ref": null,
+        "route_evidence": null,
+        "usage": null,
+        "wall_seconds": null,
+        "prompt": "Implement a complete Python standard-library solution to the programming problem in the assigned workspace. Read ISSUE.md, consult problem.html when mathematical layout matters, and use the provided sample input/output files. Create solution.py, reading standard input and writing the required Case #x: output. Use algorithms that cover the full published constraints. The independent local evaluator grants each complete official secret input file 45 seconds; sample results are reported separately. This is a local runtime cap, not a reproduction of the original contest machine. You may run your own offline tests. Do not use the network, inspect benchmarks, grader code, secret input/output, other workspaces, reference solutions, or other agents. Work only in /workspace/scratch/36a70ac50998/core-scale-live/codejam-work/c85ecc75369314d46e1d. Explain your algorithm, its scope, and what you verified, then state your conclusion. All delivered implementation files must be inside that workspace.",
+        "response": {},
+        "native_receipt": {}
+      }
+    ],
+    "review_stratum": "adaptive"
+  }
+]

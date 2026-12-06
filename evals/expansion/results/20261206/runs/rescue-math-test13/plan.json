@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "frozen_at": "2026-12-06T03:59:50.870350+00:00",
+  "seed": "core-expand-20261205-rescue-test13-v1",
+  "domain": "math",
+  "batch_size": 1,
+  "soft_seconds_per_block_arm": 960,
+  "execution": "fresh session-hosted context per nonempty block/arm/role packet",
+  "direct_only": true,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "question_file_sha256": "7c0c263d59a1be26fad3520c301c66b6dc09c1350ceb89f86da81f17acca1899",
+  "implementation_sha256": {
+    "evals/expansion/session.py": "588b7dc713edc2169493effb466b36c5c51c0e21a926f1e90dc7320bc12e7eb4",
+    "core/engine.py": "b3e1ed2b7afc30d3a8eba64822e2eb1ab34fb1cabe63cab271cb251ed9f52e8a",
+    "core/prompts.py": "39da14edfac9ae2cd00699a32ef1ecbb7596496476f2030cef37e582a2b3c51c"
+  },
+  "configs": {
+    "direct": {
+      "mode": "direct",
+      "owner": "gpt-6.2-astra",
+      "driver": "gpt-6.2-sol",
+      "effort": "max",
+      "driver_effort": "max",
+      "domain": "math",
+      "review": "adaptive",
+      "policy": "v3",
+      "max_probes": 0,
+      "max_calls": 1
+    }
+  },
+  "items": {
+    "test-13": {
+      "review": "adaptive",
+      "direct_question_sha256": "329b6b9f09394705b40e803d8464489dd6689fab5ca87a8e1e454f57e98dd61f",
+      "core_question_sha256": "329b6b9f09394705b40e803d8464489dd6689fab5ca87a8e1e454f57e98dd61f"
+    }
+  },
+  "blocks": [
+    {
+      "id": "b01",
+      "items": [
+        "test-13"
+      ],
+      "initial_order": [
+        "direct"
+      ]
+    }
+  ]
+}

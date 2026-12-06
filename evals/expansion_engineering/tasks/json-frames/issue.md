@@ -1,0 +1,5 @@
+# Incrementally decode a length-prefixed result stream
+
+wire.encode(obj) encodes one JSON object as compact UTF-8 JSON (ensure_ascii=False, separators comma and colon), prefixed by four unsigned big-endian bytes containing the payload BYTE length. Only dictionaries are legal top-level records. Reject nonfinite JSON numbers during encoding and decoding. A payload may contain arbitrary Unicode and embedded newlines.
+
+Decoder(max_size) takes a positive inclusive byte limit for one payload. feed(chunk) accepts bytes, buffers incomplete header/payload across calls, and returns a list of every complete object newly received in order, including multiple records from one call. Empty chunks are permitted. As soon as a header announces zero or a length exceeding max_size, or a complete payload contains malformed UTF-8, malformed JSON, a non-object, or a nonfinite literal, raise ValueError and permanently fail the decoder. finish() returns None at an exact boundary, raises ValueError on truncation, and closes the stream in either case. Any later feed or finish on a failed or closed decoder raises ValueError. Preserve these public names in wire.py.

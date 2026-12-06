@@ -1,0 +1,10 @@
+{
+  "source_ref": "/root/eng12_01_owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+  "launch_message_sha256": "26ea010ef1123d296ef596b0627bd59c70e50c722720f8cdb24049461a14bcaf",
+  "at": "2026-12-06T03:54:51.126226+00:00",
+  "deadline_at": "2026-12-06T04:10:51.126226+00:00",
+  "basis": "operator pre-dispatch clock marker"
+}

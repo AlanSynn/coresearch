@@ -1,0 +1,14 @@
+Let \(\Lambda\) be the Leech lattice, characterized up to isometry as the unique positive-definite even unimodular lattice of rank \(24\) with no vector of squared norm \(2\). Write \((x,y)\) for its integer-valued bilinear form. Here even means \((x,x)\in2\mathbb Z\) for every \(x\in\Lambda\), and unimodular means that a Gram matrix in a lattice basis has determinant \(1\). Let \(G\) be the full group of linear isometries preserving \(\Lambda\), and put \(D=\Lambda/4\Lambda\).
+
+For a function \(f:D\to\mathbb C\), define its normalized Fourier transform by
+\[
+(\mathcal Ff)(\bar y)=2^{-24}\sum_{\bar x\in D}\exp\!\bigl(-\pi i(x,y)/2\bigr)f(\bar x),
+\]
+where \(i=\sqrt{-1}\) and \(x,y\in\Lambda\) represent \(\bar x,\bar y\). The summand is independent of these representatives.
+
+Let \(V\) be the complex vector space of all such functions satisfying:
+1. \(f(g\bar x)=f(\bar x)\) for every \(g\in G\) and \(\bar x\in D\);
+2. \(f(\bar x)=0\) whenever \((x,x)\) is not divisible by \(8\), a condition independent of the representative;
+3. \(\mathcal Ff=f\).
+
+What is the exact value of \(\dim_{\mathbb C}V\)?

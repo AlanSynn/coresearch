@@ -1,0 +1,7 @@
+{
+  "solution.py": {
+    "text": "import sys\n\n\ndef minimum_swaps(last_ones):\n    swaps = 0\n    for position in range(len(last_ones)):\n        # Removing the chosen row leaves all remaining rows in their original order.\n        for distance, column in enumerate(last_ones):\n            if column <= position:\n                swaps += distance\n                last_ones.pop(distance)\n                break\n    return swaps\n\n\ndef main():\n    read = sys.stdin.buffer.readline\n    for case in range(1, int(read()) + 1):\n        n = int(read())\n        last_ones = [read().rfind(b\"1\") for _ in range(n)]\n        print(f\"Case #{case}: {minimum_swaps(last_ones)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "sha256": "f277e1b953c2507b01d40edfdf40f4a6680a14e03a2ac99bb03ab3d1496e5dc7",
+    "mtime_ns": 1796536158024983496
+  }
+}

@@ -1,0 +1,9 @@
+Implemented `solution.py` for the full limits of 200 cases and N up to 1,000,000.
+
+Each row and column contains either a single 3 or a 1 and a 2. Split every 3 into a coincident 1 and 2. The positions of the 1s and 2s now describe an ordered pair of permutations, and this construction is reversible. A three-member family occurs exactly where the permutations agree. If they agree in exactly k rows, the count is (N! × C(N,k) × D[N−k]), where D_m counts derangements of m elements. The first permutation is arbitrary, the agreement positions can be chosen freely, and the remaining positions must form a derangement relative to the first permutation.
+
+The implementation precomputes factorials, inverse factorials, and D[m]/m! (the alternating prefix sum of inverse factorials) modulo 1,000,000,007. It sums the shorter of the qualifying range and its complement, using ((N!)^2) as the total number of arrangements. Precomputation takes O(max N) time and space. Each query takes O(1 + min(X, N - X + 1)) time.
+
+The program reproduced all three sample outputs. Exhaustive enumeration of the valid matrices through N = 4 matched every threshold. A synthetic full-size input with 200 distinct values of N near one million and thresholds halfway through the range completed in 4.95 seconds locally.
+
+The permutation bijection accounts for every valid arrangement exactly once, and the implementation covers both published datasets.

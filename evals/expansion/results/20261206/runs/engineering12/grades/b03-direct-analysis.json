@@ -1,0 +1,130 @@
+{
+  "plan_sha256": "0dfe2c8a569ad580cd9d96b6779385611df7ce395f3fe8c9513a4b286ad9318d",
+  "kind": "engineering",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 12,
+  "rows": [
+    {
+      "id": "watermark-windows",
+      "block": "b03",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "c5a09650c73c05ad5ab268929f191601393dcd6a384987fc4694ee55a4011d81",
+          "source_ref": "/root/eng12_03_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "watermark-windows",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_conflict_and_retention",
+              "test_edges_and_negative_time",
+              "test_independent_json_resume",
+              "test_open_older_than_watermark",
+              "test_order_and_backwards",
+              "test_width_validation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        }
+      }
+    },
+    {
+      "id": "dag-dispatch",
+      "block": "b03",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "cbbd0652c5f853f81ecb8d7e59bc2cce44dbed4ac541aa8ff28d0d0734a1b38e",
+          "source_ref": "/root/eng12_03_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "dag-dispatch",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_downstream_longest_path",
+              "test_invalid_graph_even_if_done",
+              "test_invalid_state_and_oversize_pending",
+              "test_max_not_sum_across_fanout",
+              "test_running_and_skip",
+              "test_snapshot_and_ties"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        }
+      }
+    },
+    {
+      "id": "paired-outcomes",
+      "block": "b03",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "31c92e0eaeb162f0ce96a87ce28fce3497e5e6378f686d18be41a4edd2f7128f",
+          "source_ref": "/root/eng12_03_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "paired-outcomes",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_bad_row_identity_and_scores",
+              "test_conflicts_even_if_void",
+              "test_earliest_admissible_not_best",
+              "test_ignored_score_missing_and_reversed_arms",
+              "test_order_duplicates_and_scores",
+              "test_timeout_censors"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "accepted": 3
+    },
+    "core": {
+      "no_in_budget_owner_submission": 3
+    }
+  },
+  "paired": {
+    "direct_only": 3
+  }
+}

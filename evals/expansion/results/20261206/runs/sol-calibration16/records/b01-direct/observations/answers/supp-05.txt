@@ -1,0 +1,131 @@
+The maximum is **4**. The path on six vertices gives the lower bound. On a path, a selected vertex can cover at most four consecutive edges, where an edge is covered if one endpoint belongs to the closed neighborhood of the selection. The six-vertex path has isolation number two, and after at most three subdivisions two vertices still suffice since a path with at most eight edges can be divided into at most two blocks of at most four edges and a vertex chosen to cover each block. After four subdivisions the path has nine edges, requiring at least three selected vertices.
+
+For the upper bound, I use the following finite-state certificate over rooted trees. Write (s,p,d,u) for the minimum cost in the following states, with (+infty) allowed. In state (s) the root is selected. In state (p) the root is unselected and its parent is selected. In state (d) the root and its parent are unselected and the root has a selected child. In state (u) the root and its parent are unselected and all children are dominated. State (u) permits a selected child. All edges within the rooted tree must be covered. Put (m=min(s,d,u)), the isolation number of the rooted tree without its parent. If (i) indexes the children, these definitions give
+[
+egin{aligned}
+p&=sum_i m_i,& s&=1+sum_imin(s_i,p_i),\
+u&=sum_imin(s_i,d_i),&d&=sum_i m_i+min_i(s_i-m_i).
+end{aligned}
+]
+In the formula for (d), at least one child must be selected to dominate the root. The other children can use their own optimum. The empty minimum is infinity.
+
+Let (a=[m=p+1]), (b=s-m), (c=min(s,d)-m), and (M=m-a). The recurrences imply (sle p+1), (mle s), and (d,uge p), so (b,c) are zero or one. Also (min(s,p)=m-a). If (H=sum_i a_i), then
+[
+s-p=1-H,qquad
+m-p=min(1-H,min_i b_i,sum_i c_i).
+]
+It follows that the only types ((a,b,c)), listed in increasing priority and labeled (0,1,2,3), are ((0,1,0),(0,1,1),(0,0,0),(1,0,0)). Let (x) be the maximum child type, with value zero for an empty child list. The root type is (R(x)), for (R=(1,3,0,2)), and (M=sum_i M_i+[x=3]).
+
+The certificate records for a forest of children the maximum child type, capped depth and a flag for diameter at least three after attaching the children to a common root. It also records a table. For each budget from zero to four and resulting maximum child type, the table stores the largest change in the sum of (M)'s, or an impossibility marker. A branch consists of a subtree with its connecting edge. The branch table allows that edge to be subdivided, which costs one operation and adds a new root with one child to the branch. Merging branches adds their changes and takes the maximum of their types. At a completed root, convert the types by (R) and add the change in the ([x=3]) term. Hence the tables preserve an optimum for each budget and output type regardless of how many children a root has. Heights and diameters refer to the original tree throughout.
+
+This complete C++20 verifier closes the tables under adding a branch. Every new child aggregate is merged with all known branch tables, and every new branch table is merged with all previously processed aggregates. The empty child list starts the closure. The verified counts are 13500 aggregate tables and 6460 branch tables. All aggregates of diameter at least three pass the upper-bound check.
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <compare>
+#include <iostream>
+#include <unordered_set>
+#include <vector>
+using namespace std;
+
+const int impossible = -30;
+const int R[] = {1,3,0,2};
+
+struct State {
+    // Entries 0..19 are the budget/type table.
+    // Entries 20..22 are original type, capped height, diameter flag.
+    array<signed char,23> a;
+    auto operator<=>(const State&) const = default;
+};
+
+struct Hash {
+    size_t operator()(const State& s) const {
+        size_t h = 0;
+        for (int x : s.a) h = 103*h+x+31;
+        return h;
+    }
+};
+
+State empty_list() {
+    State s;
+    s.a.fill(impossible);
+    s.a[20] = s.a[21] = s.a[22] = 0;
+    for (int k=0; k<=4; ++k) s.a[4*k] = 0;
+    return s;
+}
+
+State merge(State a, State b) {
+    State c=empty_list();
+    fill(c.a.begin(),c.a.begin()+20,impossible);
+    for (int k=0; k<=4; ++k)
+        for (int j=0; j<=k; ++j)
+            for (int x=0; x<4; ++x)
+                for (int y=0; y<4; ++y) {
+                    int u=a.a[4*j+x], v=b.a[4*(k-j)+y];
+                    if (u==impossible || v==impossible) continue;
+                    auto& z=c.a[4*k+max(x,y)];
+                    z=max<int>(z,u+v);
+                }
+    c.a[20]=max(a.a[20],b.a[20]);
+    c.a[21]=max(a.a[21],b.a[21]);
+    c.a[22]=a.a[22] || b.a[22] || a.a[21]+b.a[21]>=3;
+    return c;
+}
+
+State root(State a) {
+    State b=a;
+    for (int k=0; k<=4; ++k)
+        for (int x=0; x<4; ++x) {
+            int z=a.a[4*k+x];
+            b.a[4*k+R[x]]=z==impossible ? impossible :
+                          z+(x==3)-(a.a[20]==3);
+        }
+    b.a[20]=R[a.a[20]];
+    return b;
+}
+
+State branch(State a) {
+    State b=a;
+    for (int k=1; k<=4; ++k)
+        for (int x=0; x<4; ++x) {
+            int z=a.a[4*(k-1)+x];
+            if (z==impossible) continue;
+            auto& u=b.a[4*k+R[x]];
+            u=max<int>(u,z+(x==3));
+        }
+    b.a[21]=min(3,1+a.a[21]);
+    b.a[22]=a.a[22] || b.a[21]==3;
+    return b;
+}
+
+int main() {
+    vector<State> lists{empty_list()}, branches;
+    unordered_set<State,Hash> seen{lists[0]}, seen_branch;
+    auto add=[&](State s) {
+        if (seen.insert(s).second) lists.push_back(s);
+    };
+    for (size_t i=0; i<lists.size(); ++i) {
+        State node=root(lists[i]);
+        if (node.a[22]) {
+            bool increased=false;
+            for (int x=0; x<4; ++x)
+                if (node.a[16+x]+(x==3)-(node.a[20]==3)>0)
+                    increased=true;
+            if (!increased) return 1;
+        }
+        State edge=branch(node);
+        if (seen_branch.insert(edge).second) {
+            branches.push_back(edge);
+            for (size_t j=0; j<i; ++j) add(merge(lists[j],edge));
+        }
+        for (const auto& b : branches) add(merge(lists[i],b));
+    }
+    cout << lists.size() << ' ' << branches.size() << '\n';
+    return lists.size()!=13500 || branches.size()!=6460;
+}
+```
+
+The sentinel is below every possible table entry. Subdividing one edge changes the isolation number by at most one in either direction: in the forward direction one can add the new vertex to an isolating set, and in the reverse direction one can replace a selected new vertex by both old endpoints or leave the set unchanged if the new vertex was unselected. Thus for a rooted subtree the change in (M) is bounded in absolute value by the budget plus one. For a forest of branches a bound of twice the budget suffices, since unmodified branches contribute zero and a new unary vertex contributes at most one to the (M) of a branch. A nonstar tree has diameter at least three, so the check covers every tree in the upper-bound claim.
+
+FINAL: 4

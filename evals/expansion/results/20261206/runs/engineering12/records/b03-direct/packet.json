@@ -1,0 +1,51 @@
+{
+  "batch": "b03-direct",
+  "block": "b03",
+  "role": "direct",
+  "requests": [
+    {
+      "id": "bcf0f8a0ccac4187a8912c4cd465922d",
+      "item_id": "watermark-windows",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Implement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/140d7e45b0e82834805d/watermark-windows\n\n# Finalize tumbling windows after an event-time watermark\n\nWindows(width) in windows.py groups events by (window_start, key) using half-open integer windows [k*width,(k+1)*width), including negative times. width is a positive integer. ingest(eid, key, ts, value) returns True for a newly accepted event, False for an exact duplicate or an event whose window is already closed. An event may be older than the current watermark and still belong to an open window. Within open windows, reusing an eid with different (key, ts, value) raises ValueError and leaves state unchanged. First check whether the target window is closed. Forget IDs as their windows close.\n\nadvance(mark) sets a nondecreasing integer watermark and emits all newly closed (start, key, count, total) tuples ordered by start then key. A window closes exactly when its end is <= mark. An unchanged watermark emits an empty list. A backwards watermark raises ValueError without a state change. Event IDs and keys are strings, ts, value, and mark are integers. The initial watermark precedes any time.\n\nsnapshot() returns a JSON-serializable, independent snapshot of the current state. Windows.restore(snapshot) must resume with the same width, watermark, open aggregates, and duplicate detection after a JSON encode/decode round trip. Restored and original objects must be independently mutable. Snapshot representation is private to the implementation.\n",
+      "prompt_sha256": "85941fc175d33e9ad42fd09e0f797814237a434293d2862ed7d59fc5ccd8d43b",
+      "dispatched_at": "2026-12-06T05:24:53.940+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "ba531a48cba84010b5935aa991cf5990",
+      "item_id": "dag-dispatch",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Implement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/4ade5367fbb9172a8d3e/dag-dispatch\n\n# Rank ready experiments by remaining critical path\n\nscheduler.dispatch(tasks, done, running, capacity) returns a list of task IDs to launch in a single scheduling pass. tasks is a dict of string ID to a mapping with deps (distinct IDs), time (positive integer duration), and slots (positive integer). done and running are disjoint collections of known IDs. Total slots in running are already occupied. capacity is a positive integer. An experiment is ready only if all its dependencies are done. Newly selected tasks do not satisfy dependencies in the same pass.\n\nPriority is descending static critical-path duration: own time plus the maximum critical-path duration among all direct dependents, or just own time for a leaf. Equal priority breaks by ID ascending. Walk this ordered ready list once, include any task that fits, and skip tasks that do not. Return an empty list when no work fits. Input declaration order must not influence dispatch. Validate the complete graph even for completed nodes. Unknown dependencies, cycles (including self-cycles), unknown done/running, overlap of done and running, and currently running slot sums above capacity raise ValueError. A pending job requesting more than total capacity is simply skipped. Do not mutate input.\n",
+      "prompt_sha256": "66d6265d70d813089fb6047291c355f5cca54086b71ddb7467ab00e9a009dc4e",
+      "dispatched_at": "2026-12-06T05:24:53.944+00:00",
+      "group": "direct"
+    },
+    {
+      "id": "a18a9af9b0c144f6ac814961804aaa11",
+      "item_id": "paired-outcomes",
+      "sequence": 0,
+      "role": "direct",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Implement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/dfb91c24674fe26ed887/paired-outcomes\n\n# Reconstruct paired evaluations with retries and censoring\n\nreport.summarize(tasks, arms, rows) compares two arms across an explicitly ordered unique task list. arms is an ordered pair (left, right) of distinct strings. rows is an unordered finite iterable of dictionaries with task, arm, attempt (positive integer), state, and optional score. A state is completed, timeout, or invalid. Completed rows must have a finite numeric score (excluding booleans). Scores on other states are ignored. Unknown task, arm, state, or invalid attempt/score raises ValueError.\n\nDeduplicate by (task, arm, attempt). Identical repeat dictionaries are one observation. Conflicting repeats raise ValueError. For each (task, arm), select the LOWEST numbered non-invalid attempt even when a later completed score is better; invalid attempts are administratively void. Missing or entirely invalid histories are missing. A selected timeout is censored and cannot be replaced by later attempts. Only tasks with two completed selected attempts contribute right-minus-left deltas, wins (positive), ties, losses and mean_delta. Return a dictionary with exactly pairs (list of (task, delta)), excluded (list of (task, left_state, right_state)), wins, ties, losses, mean_delta (None when no pairs). Emit lists in declared task order; states in excluded use completed, timeout, or missing. Keep inputs unchanged.\n",
+      "prompt_sha256": "0235a446cc0528f7db929c204f294827e78aa7132a1981212d93e4b38714777f",
+      "dispatched_at": "2026-12-06T05:24:53.946+00:00",
+      "group": "direct"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/2468a71da93c0c89166e/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/2468a71da93c0c89166e/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "b490fb9a37cef144b44eec9ed5b6cded7abc778d48a1880913697bc0241103e0",
+  "packet_sha256": "692ca2b4e02c2e08ae5c20c69c2b18b83f75fd434e57020833ab046d7667fc6d",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/2468a71da93c0c89166e/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/2468a71da93c0c89166e/answers",
+  "shared_seconds_available": 960.0
+}

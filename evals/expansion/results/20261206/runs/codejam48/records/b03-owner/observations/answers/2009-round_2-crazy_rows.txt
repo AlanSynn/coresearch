@@ -1,0 +1,7 @@
+Store the index of each row’s rightmost 1, using −1 for an all-zero row. At zero-based position i, take the first remaining row with index at most i. Moving it past d preceding rows costs d adjacent swaps. Removing it from the list preserves the order of the other rows.
+
+To prove optimality, suppose a feasible target order chooses a later eligible row before the first eligible row. Exchanging these two rows keeps the target feasible, since both qualify for the earlier position. It also removes their inversion relative to the input order. For every third row, the total number of inversions with the pair either stays the same or decreases. The minimum number of adjacent swaps to realize any target order is its inversion count, so an optimal order chooses the first eligible row. Applying this argument to each suffix proves the greedy count.
+
+The implementation takes O(N²) time and O(N) auxiliary space. It matched all three published samples. An independent multi-source breadth-first search over adjacent swaps agreed for every feasible rightmost-1 vector through N = 6, including all 65,536 feasible vectors at N = 6. At N = 40, the reverse sequence of distinct required positions gave the expected 780 swaps.
+
+FINAL: Implemented solution.py to return the minimum number of adjacent row swaps for all published input sizes.

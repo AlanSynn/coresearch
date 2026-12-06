@@ -1,0 +1,14 @@
+/workspace/scratch/36a70ac50998/core-scale-live/deep-partial-audit/deep23-owner/Audit.lean:624:8: warning: declaration uses 'sorry'
+/workspace/scratch/36a70ac50998/core-scale-live/deep-partial-audit/deep23-owner/Audit.lean:639:8: warning: declaration uses 'sorry'
+'Erdos23.bound_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.bound_of_twelfth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.bound_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.bound_of_high_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.bound_of_pentagon_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.bipartization_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.blowup_triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.blowup_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.blowup_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.reduce_to_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23.erdos_23' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos23.erdos_23.disproof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

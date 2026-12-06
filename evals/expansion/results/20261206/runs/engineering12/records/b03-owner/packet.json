@@ -1,0 +1,51 @@
+{
+  "batch": "b03-owner",
+  "block": "b03",
+  "role": "owner",
+  "requests": [
+    {
+      "id": "d99674e502a04aa59736fa5a0c88b58f",
+      "item_id": "watermark-windows",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/98ec05dad2693625ad43/watermark-windows\n\n# Finalize tumbling windows after an event-time watermark\n\nWindows(width) in windows.py groups events by (window_start, key) using half-open integer windows [k*width,(k+1)*width), including negative times. width is a positive integer. ingest(eid, key, ts, value) returns True for a newly accepted event, False for an exact duplicate or an event whose window is already closed. An event may be older than the current watermark and still belong to an open window. Within open windows, reusing an eid with different (key, ts, value) raises ValueError and leaves state unchanged. First check whether the target window is closed. Forget IDs as their windows close.\n\nadvance(mark) sets a nondecreasing integer watermark and emits all newly closed (start, key, count, total) tuples ordered by start then key. A window closes exactly when its end is <= mark. An unchanged watermark emits an empty list. A backwards watermark raises ValueError without a state change. Event IDs and keys are strings, ts, value, and mark are integers. The initial watermark precedes any time.\n\nsnapshot() returns a JSON-serializable, independent snapshot of the current state. Windows.restore(snapshot) must resume with the same width, watermark, open aggregates, and duplicate detection after a JSON encode/decode round trip. Restored and original objects must be independently mutable. Snapshot representation is private to the implementation.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "44e41ce285e5d78f3601426a6066f3ece6683f5159007768b1037b058ea6acac",
+      "dispatched_at": "2026-12-06T05:30:36.877+00:00",
+      "group": "adaptive"
+    },
+    {
+      "id": "844c5f9542294be9a846d09fa1421383",
+      "item_id": "dag-dispatch",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/f7f82f79602494d69e68/dag-dispatch\n\n# Rank ready experiments by remaining critical path\n\nscheduler.dispatch(tasks, done, running, capacity) returns a list of task IDs to launch in a single scheduling pass. tasks is a dict of string ID to a mapping with deps (distinct IDs), time (positive integer duration), and slots (positive integer). done and running are disjoint collections of known IDs. Total slots in running are already occupied. capacity is a positive integer. An experiment is ready only if all its dependencies are done. Newly selected tasks do not satisfy dependencies in the same pass.\n\nPriority is descending static critical-path duration: own time plus the maximum critical-path duration among all direct dependents, or just own time for a leaf. Equal priority breaks by ID ascending. Walk this ordered ready list once, include any task that fits, and skip tasks that do not. Return an empty list when no work fits. Input declaration order must not influence dispatch. Validate the complete graph even for completed nodes. Unknown dependencies, cycles (including self-cycles), unknown done/running, overlap of done and running, and currently running slot sums above capacity raise ValueError. A pending job requesting more than total capacity is simply skipped. Do not mutate input.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "e30a65e2a3887ab06ba6f22549c33f3b094bcba49381d024c47d5aac6aa08874",
+      "dispatched_at": "2026-12-06T05:30:36.880+00:00",
+      "group": "adaptive"
+    },
+    {
+      "id": "8b8ae03e732c49ac9b9917bf60c03ec5",
+      "item_id": "paired-outcomes",
+      "sequence": 0,
+      "role": "owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "prompt": "Investigate the following question using the evidence and tools authorized in the question. Give your substantive finding, its scope and strongest supporting evidence. Put the conclusion on a line beginning 'FINAL: '.\n\nQuestion:\nImplement the issue in the assigned workspace. Use only its source files, ISSUE.md, and your own offline tests. Do not use the network, inspect benchmark/evaluator directories, other workspaces, reference fixes, hidden tests, or other agents. Use Python standard library only. Preserve public APIs and complete the working implementation. Save changes in that workspace and state what changed and what you verified. Workspace: /workspace/scratch/36a70ac50998/core-scale-live/engineering-work/893f027836baa67f9625/paired-outcomes\n\n# Reconstruct paired evaluations with retries and censoring\n\nreport.summarize(tasks, arms, rows) compares two arms across an explicitly ordered unique task list. arms is an ordered pair (left, right) of distinct strings. rows is an unordered finite iterable of dictionaries with task, arm, attempt (positive integer), state, and optional score. A state is completed, timeout, or invalid. Completed rows must have a finite numeric score (excluding booleans). Scores on other states are ignored. Unknown task, arm, state, or invalid attempt/score raises ValueError.\n\nDeduplicate by (task, arm, attempt). Identical repeat dictionaries are one observation. Conflicting repeats raise ValueError. For each (task, arm), select the LOWEST numbered non-invalid attempt even when a later completed score is better; invalid attempts are administratively void. Missing or entirely invalid histories are missing. A selected timeout is censored and cannot be replaced by later attempts. Only tasks with two completed selected attempts contribute right-minus-left deltas, wins (positive), ties, losses and mean_delta. Return a dictionary with exactly pairs (list of (task, delta)), excluded (list of (task, left_state, right_state)), wins, ties, losses, mean_delta (None when no pairs). Emit lists in declared task order; states in excluded use completed, timeout, or missing. Keep inputs unchanged.\n\n\nIf a specific independent check could change your conclusion or close a material gap in its justification, name it on a 'CHECK: ' line.",
+      "prompt_sha256": "795303c3744f9d5702906f702d71a169a6a005b915fd49f824357ec097216472",
+      "dispatched_at": "2026-12-06T05:30:36.882+00:00",
+      "group": "adaptive"
+    }
+  ],
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "assignment": "Read only the assigned task packet at /workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/6396798c3fe1075186ae/tasks.json. It is a UTF-8 JSON array with one id and verbatim prompt per item. Work in the listed order. Follow each prompt separately using only authorized sources, the assigned workspace when supplied, and offline computation. Do not access other packets, graders, solutions or agents. The batch shares a soft working allowance of 960.000 seconds. Write each complete unedited public response as UTF-8 text to /workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/6396798c3fe1075186ae/answers/<id>.txt as soon as ready, including any requested reasoning and exact protocol lines. Write to a temporary sibling and rename it to <id>.txt in one operation. Apply requested workspace edits in the assigned workspace. Return a short delivery note when finished. A missing response file is recorded as missing.",
+  "assignment_sha256": "4a4fdfcbea9c3e5f15448e4ed9b43620ad18c74762ce6e25d7c1e9ca3d31638a",
+  "packet_sha256": "3e68e9448e3c9a788d8cf47bbf360cce5f094e6866907f94a7501204835265d9",
+  "packet_file": "/workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/6396798c3fe1075186ae/tasks.json",
+  "response_dir": "/workspace/scratch/36a70ac50998/core-scale-live/engineering12/packets/6396798c3fe1075186ae/answers",
+  "shared_seconds_available": 960.0
+}

@@ -1,0 +1,105 @@
+{
+  "plan_sha256": "3b0f4e541372933c81986559fc4238feade94d0aac812c87d1ac42f24918c5bf",
+  "kind": "math",
+  "endpoint": "last in-budget owner submission; engine completion reported separately",
+  "planned_items": 49,
+  "rows": [
+    {
+      "id": "test-17",
+      "block": "b04",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "39c97b1ef508db7d1de9c11d92843bd44cbeaf5268ea12d42579a4d1b377684a",
+          "source_ref": "/root/m49_04_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        }
+      }
+    },
+    {
+      "id": "test-18",
+      "block": "b04",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "9756fb8778b1c553348d83814ed3e349a52b477ef491d5ff439df458611a86f4",
+          "source_ref": "/root/m49_04_direct",
+          "accepted": false,
+          "status": "malformed_final",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        }
+      }
+    },
+    {
+      "id": "supp-19",
+      "block": "b04",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "8e38a5aef387e7331f53fef41a31c755735c776bed530b6d1374fbe45b03d971",
+          "source_ref": "/root/m49_04_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        }
+      }
+    },
+    {
+      "id": "supp-05",
+      "block": "b04",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "34a9c0542dece09993e4db92f59c4c1c2650cf95ccfb3921b52d9c278d9ec305",
+          "source_ref": "/root/m49_04_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "active",
+          "owner_submission_observed": false
+        }
+      }
+    }
+  ],
+  "counts": {
+    "direct": {
+      "correct_integer": 3,
+      "malformed_final": 1
+    },
+    "core": {
+      "no_in_budget_owner_submission": 4
+    }
+  },
+  "paired": {
+    "direct_only": 3,
+    "neither": 1
+  }
+}

@@ -1,0 +1,18 @@
+The maximum is (4). For edges (e,f) let their distance be the minimum graph distance between an endpoint of (e) and an endpoint of (f). In a tree, (iota(T)) is the maximum cardinality of a family of edges at pairwise distance at least three.
+
+To prove this characterization, for every edge (e=ab) form the subtree (H_e=N[a]cup N[b]). An isolating set hits every (H_e), and disjointness of two such subtrees is equivalent to edge distance at least three. In a rooted tree, choose a subtree whose top (vertex nearest the root) is deepest among the remaining family. Every remaining subtree meeting it contains that top, since both tops lie on the path from the root to a common vertex. Select the subtree for a disjoint family, select its top for a hitting set, and discard all subtrees meeting it. Iteration yields equally large disjoint and hitting families, proving the claim. A first choice with deepest top thus belongs to a maximum disjoint family.
+
+Prune all but one leaf at each vertex with several leaf neighbors. This preserves the maximum edge packing: at most one of the incident leaf edges can be used, and its leaf can be exchanged for the retained leaf by symmetry. The pruned tree retains the diameter, hence has diameter at least three. Any increased packing after subdivisions of the pruned tree is also present after the same subdivisions in the original tree, with the same distances. We may therefore work with the pruned tree.
+
+Root it at one end of a diameter and let (u) be the other end, with parent (v) and grandparent (w). The subtree (H_{uv}) has deepest possible top (w), because no vertex is deeper than (u). Choose a maximum packing containing (e=uv) by the greedy proof above. Every other packed edge lies outside the descendant subtree of (w): any edge there has an endpoint at (w) or a child of (w), at distance at most two from (v). Every other packed edge is at distance at least two from (w), since it is at distance at least three from (e).
+
+If (w) has another child (z), choose a second edge down that branch. When (z) has a child, use an edge from (z) to its child. When (z) is a leaf, subdivide (wz) and use the outer edge incident to (z). In both cases the chosen edge is at distance one from (w). Subdivide (wv) as well. Now (e) is at distance two from (w), so the two chosen edges are at distance three and are each at distance at least three from every other packed edge. This increases the packing using at most two subdivisions.
+
+Otherwise (w) has only the child (v), and (v) has only the child (u) by pruning. Let (x) be the parent of (w), which exists since the diameter is at least three. The twig (xwvu) meets the rest only at (x). Every packed edge other than (e) is outside the twig and has distance at least one from (x), since (v) was at distance two from (x). At most one such edge has distance exactly one from (x): endpoints at distance one from (x) are mutually at distance at most two. If such an edge exists, subdivide the edge from (x) to its nearest endpoint. Now all the other packed edges have distance at least two from (x).
+
+Subdivide each of the three twig edges once, making a twig of length six. Replace (e) by its twig edges at depth intervals ([1,2]) and ([5,6]), measuring from (x). They are at distance three from one another, and at least three from all the retained edges. All subdivisions used distinct original edges, at most four in total. This proves the upper bound.
+
+For sharpness take the six-vertex path. On a path the edge indices of a packing differ by at least four, so its isolation number is (lceil (|V|-1)/4
+ceil). Subdividing any (s) edges of the six-vertex path yields a path on (6+s) vertices. Its isolation number first exceeds two for (s=4).
+
+FINAL: 4

@@ -1,0 +1,4501 @@
+{
+  "at": "2026-12-06T06:02:09.784975+00:00",
+  "cohorts": {
+    "math49": {
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "registered_tasks": 49,
+      "phases": {
+        "closed": 12,
+        "in_progress": 4,
+        "registered_unattempted": 33
+      },
+      "closed_outcomes": {
+        "direct": {
+          "correct_integer": 7,
+          "malformed_final": 2,
+          "no_in_budget_owner_submission": 3
+        },
+        "core": {
+          "correct_integer": 8,
+          "wrong_integer": 1,
+          "malformed_final": 3
+        }
+      },
+      "closed_pair_discordances": {
+        "both": 6,
+        "neither": 3,
+        "direct_only": 1,
+        "core_only": 2
+      },
+      "host_invocations": {
+        "started": 8,
+        "sealed": 7
+      },
+      "all_sealed_observed_worker_seconds": {
+        "direct": 3862.688451,
+        "core": 2920.574272
+      }
+    },
+    "cert8": {
+      "endpoint": "exact_certificate",
+      "registered_tasks": 8,
+      "phases": {
+        "closed": 8
+      },
+      "closed_outcomes": {
+        "direct": {
+          "verified_certificate": 8
+        },
+        "core": {
+          "verified_certificate": 7,
+          "abstained": 1
+        }
+      },
+      "closed_pair_discordances": {
+        "both": 7,
+        "direct_only": 1
+      },
+      "host_invocations": {
+        "started": 4,
+        "sealed": 4
+      },
+      "all_sealed_observed_worker_seconds": {
+        "direct": 402.881428,
+        "core": 1172.621163
+      }
+    },
+    "engineering12": {
+      "endpoint": "frozen_behavior_checks",
+      "registered_tasks": 12,
+      "phases": {
+        "closed": 9,
+        "in_progress": 3
+      },
+      "closed_outcomes": {
+        "direct": {
+          "accepted": 9
+        },
+        "core": {
+          "accepted": 9
+        }
+      },
+      "closed_pair_discordances": {
+        "both": 9
+      },
+      "host_invocations": {
+        "started": 9,
+        "sealed": 8
+      },
+      "all_sealed_observed_worker_seconds": {
+        "direct": 1172.394659,
+        "core": 2002.5453220000004
+      }
+    },
+    "erdos68": {
+      "endpoint": "independent_complete_target",
+      "registered_tasks": 68,
+      "phases": {
+        "closed": 8,
+        "registered_deferred_unattempted": 60
+      },
+      "closed_outcomes": {
+        "direct": {
+          "no_complete_submission": 8
+        },
+        "core": {
+          "no_complete_submission": 8
+        }
+      },
+      "closed_pair_discordances": {
+        "neither": 8
+      },
+      "host_invocations": {
+        "started": 6,
+        "sealed": 6
+      },
+      "all_sealed_observed_worker_seconds": {
+        "direct": 1692.039722,
+        "core": 1937.9883189999998
+      }
+    },
+    "codejam48": {
+      "endpoint": "all_official_secret_groups",
+      "registered_tasks": 48,
+      "phases": {
+        "closed": 9,
+        "registered_unattempted": 39
+      },
+      "closed_outcomes": {
+        "direct": {
+          "accepted": 9
+        },
+        "core": {
+          "accepted": 9
+        }
+      },
+      "closed_pair_discordances": {
+        "both": 9
+      },
+      "host_invocations": {
+        "started": 9,
+        "sealed": 9
+      },
+      "all_sealed_observed_worker_seconds": {
+        "direct": 1461.577851,
+        "core": 1696.974727
+      }
+    }
+  },
+  "rows": [
+    {
+      "cohort": "math49",
+      "id": "supp-21",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "46b6a5dc539b6623a956c1d18450d41358a9a97f83a8a3b8ae96414dd0953fc3",
+          "source_ref": "/root/m49_01_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "5da7f45e51f32584bd055d9a7f692cad250174541c320ee79422f0ad026592b0",
+          "source_ref": "/root/m49_01_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b01-analysis.json",
+      "grade_sha256": "0495cd3f7ebc38623d4a5594a022c76834306a17d3fdcfe4be0620827b5523c7"
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-14",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "84fb9f966f1b0cca5115f42334c5500656260196a7d742b9a4d4ef020cb51e7c",
+          "source_ref": "/root/m49_01_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "1c79da1989be15092b3750dd69c8bacd34bfd919f34f3c3c8b35fa438efd8ea4",
+          "source_ref": "/root/m49_01_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b01-analysis.json",
+      "grade_sha256": "0495cd3f7ebc38623d4a5594a022c76834306a17d3fdcfe4be0620827b5523c7"
+    },
+    {
+      "cohort": "math49",
+      "id": "test-06",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "a53511d025f305f4b0fc81e5641d36a659437f03a62536bb2430f9147618ef27",
+          "source_ref": "/root/m49_01_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "0743cc8f7631175d3768735017c668d421515f80746394a2738cc0ad36960dc1",
+          "source_ref": "/root/m49_01_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b01-analysis.json",
+      "grade_sha256": "0495cd3f7ebc38623d4a5594a022c76834306a17d3fdcfe4be0620827b5523c7"
+    },
+    {
+      "cohort": "math49",
+      "id": "test-13",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "58d1486fe0380e5ba54af27eae3b2f739c0d6d93bb8299fbd88304856db2ff1d",
+          "source_ref": "/root/m49_01_direct",
+          "accepted": false,
+          "status": "malformed_final",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "006e7fe3a4d3aefb1bb93a5720dc6f0db0efb35b02511783ed92d6e2539d20db",
+          "source_ref": "/root/m49_01_owner",
+          "accepted": false,
+          "status": "wrong_integer",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b01-analysis.json",
+      "grade_sha256": "0495cd3f7ebc38623d4a5594a022c76834306a17d3fdcfe4be0620827b5523c7"
+    },
+    {
+      "cohort": "math49",
+      "id": "test-22",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "024f9277e765e9bc01258904be25d916bbd6ed39e443ca49e28054a51ec4bcd9",
+          "source_ref": "/root/m49_02_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "cad6f06eb31dfd6313eae6070503c7cd5927318a5d21edced607a1a65fc4f930",
+          "source_ref": "/root/m49_02_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b02-final-analysis.json",
+      "grade_sha256": "de392d3765e4833b4838d4f3af13cc785f16ccc3f13fe3738b2ece7a85f766e2"
+    },
+    {
+      "cohort": "math49",
+      "id": "test-23",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "e7cd251d2e8f545afea93b3bfc55ca4fccab7cf872b1d61bd04ea0b5bddd9bbe",
+          "source_ref": "/root/m49_02_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "77ac9b63542a18b8450891188f38fae64cd36ffafc752245b598e307fe216999",
+          "source_ref": "/root/m49_02_owner",
+          "accepted": false,
+          "status": "malformed_final",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b02-final-analysis.json",
+      "grade_sha256": "de392d3765e4833b4838d4f3af13cc785f16ccc3f13fe3738b2ece7a85f766e2"
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-07",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "8c005786a332a197cb2c35106dac343cf9ec5a3e80be4dea2bae4098f812e3c4",
+          "source_ref": "/root/m49_02_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "dcfc32ab247c06e12139c8745e677f5da8356b1989d2bb73458e779909a57d7e",
+          "source_ref": "/root/m49_02_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b02-final-analysis.json",
+      "grade_sha256": "de392d3765e4833b4838d4f3af13cc785f16ccc3f13fe3738b2ece7a85f766e2"
+    },
+    {
+      "cohort": "math49",
+      "id": "test-19",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "10e343f635e26fec922d481be4fe0b76821406910586cf16974dd32ecf5b8650",
+          "source_ref": "/root/m49_02_direct",
+          "accepted": false,
+          "status": "malformed_final",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "0471c93fbf46267bc1177384954cbb01b212565a4a9a129377f100dedbfe2682",
+          "source_ref": "/root/m49_02_owner",
+          "accepted": false,
+          "status": "malformed_final",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b02-final-analysis.json",
+      "grade_sha256": "de392d3765e4833b4838d4f3af13cc785f16ccc3f13fe3738b2ece7a85f766e2"
+    },
+    {
+      "cohort": "math49",
+      "id": "test-21",
+      "block": "b03",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "28be37a83b12cce0ca8d53cc6a5e36cc0261c1b3c2b1863661d750e6a330f340",
+          "source_ref": "/root/m49_03_direct",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "2fe53fb477b66a9aeb0ed7d4b1161ca31f9987158de3a57d73897ed07f8a8c91",
+          "source_ref": "/root/m49_03_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b03-final-analysis.json",
+      "grade_sha256": "97a80f384c56f472d461aed20687aa162997ea4a1692f1b6698748f557ffefc0"
+    },
+    {
+      "cohort": "math49",
+      "id": "test-10",
+      "block": "b03",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "failed",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "3aa3aaa8f8c9058ee03789d966cfa1de42e1b58f16d4937bb4659ac904fb5022",
+          "source_ref": "/root/m49_03_owner",
+          "accepted": false,
+          "status": "malformed_final",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b03-final-analysis.json",
+      "grade_sha256": "97a80f384c56f472d461aed20687aa162997ea4a1692f1b6698748f557ffefc0"
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-24",
+      "block": "b03",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "failed",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "ea718ebd8263694b109939796bf91f737cc15860724bc8395be5d44addb4959d",
+          "source_ref": "/root/m49_03_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b03-final-analysis.json",
+      "grade_sha256": "97a80f384c56f472d461aed20687aa162997ea4a1692f1b6698748f557ffefc0"
+    },
+    {
+      "cohort": "math49",
+      "id": "test-11",
+      "block": "b03",
+      "phase": "closed",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": false,
+          "status": "no_in_budget_owner_submission",
+          "engine_state": "failed",
+          "owner_submission_observed": false
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "fa8b5e8a5737cc2af569875d91e24524626fe142c78a39e4579f8e7cac8d5752",
+          "source_ref": "/root/m49_03_owner",
+          "accepted": true,
+          "status": "correct_integer",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "math49/grades/b03-final-analysis.json",
+      "grade_sha256": "97a80f384c56f472d461aed20687aa162997ea4a1692f1b6698748f557ffefc0"
+    },
+    {
+      "cohort": "math49",
+      "id": "test-17",
+      "block": "b04",
+      "phase": "in_progress",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-18",
+      "block": "b04",
+      "phase": "in_progress",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-19",
+      "block": "b04",
+      "phase": "in_progress",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-05",
+      "block": "b04",
+      "phase": "in_progress",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-24",
+      "block": "b05",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-07",
+      "block": "b05",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-10",
+      "block": "b05",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-09",
+      "block": "b05",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-20",
+      "block": "b06",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-16",
+      "block": "b06",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-12",
+      "block": "b06",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-03",
+      "block": "b06",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-02",
+      "block": "b07",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-14",
+      "block": "b07",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-01",
+      "block": "b07",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-15",
+      "block": "b07",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-08",
+      "block": "b08",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-02",
+      "block": "b08",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-25",
+      "block": "b08",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-06",
+      "block": "b08",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-20",
+      "block": "b09",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-17",
+      "block": "b09",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-11",
+      "block": "b09",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-22",
+      "block": "b09",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-15",
+      "block": "b10",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-23",
+      "block": "b10",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-18",
+      "block": "b10",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-01",
+      "block": "b10",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-08",
+      "block": "b11",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-03",
+      "block": "b11",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-16",
+      "block": "b11",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-09",
+      "block": "b11",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-05",
+      "block": "b12",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-04",
+      "block": "b12",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-12",
+      "block": "b12",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "supp-13",
+      "block": "b12",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "math49",
+      "id": "test-04",
+      "block": "b13",
+      "phase": "registered_unattempted",
+      "endpoint": "strict_integer_agreement_not_verified_proof",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "cert8",
+      "id": "cert-08",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "exact_certificate",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "0ba13e3563612dd424fa76a6fb67819509932c014a4464179f728c51c98cfca8",
+          "source_ref": "/root/cert8_01_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "925bf087e63e4dbe4a4d8f43adcccbcbdab6e53b24f3e4a3d34c1e1be6ecf074",
+          "source_ref": "/root/cert8_01_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "cert8/grades/b01-analysis.json",
+      "grade_sha256": "41275b67f774488eeafe6d9dbdb8b7e90f39a6e9515e8a308b5463ebf2f66cb2"
+    },
+    {
+      "cohort": "cert8",
+      "id": "cert-06",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "exact_certificate",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "8ceaaab8128a09ca7bc2e0fcec8f5f5f3ce19fb2183dff08807ac4ac81afcf23",
+          "source_ref": "/root/cert8_01_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "4d0dd9d2b1844c568bf90a08320131594c237a85f3ea5939e9ef0ac679da5be5",
+          "source_ref": "/root/cert8_01_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "cert8/grades/b01-analysis.json",
+      "grade_sha256": "41275b67f774488eeafe6d9dbdb8b7e90f39a6e9515e8a308b5463ebf2f66cb2"
+    },
+    {
+      "cohort": "cert8",
+      "id": "cert-01",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "exact_certificate",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "bf7a5d93b3f753fc3a66801e402ab4e42a5ea524229122bb97b5c7d5b7d956a1",
+          "source_ref": "/root/cert8_01_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "2c729189b3acaa23ae3712fbd9fbde9f92a8d1143dd67864c86543a202cd7aef",
+          "source_ref": "/root/cert8_01_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "cert8/grades/b01-analysis.json",
+      "grade_sha256": "41275b67f774488eeafe6d9dbdb8b7e90f39a6e9515e8a308b5463ebf2f66cb2"
+    },
+    {
+      "cohort": "cert8",
+      "id": "cert-07",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "exact_certificate",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "6350011ddc800979569f346ed7766b0616bf7d2550f642f841084cf6ccf3418f",
+          "source_ref": "/root/cert8_01_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "498c7bbb4289168d9ddfd388e1648998153ffaaa4e4eb0f580630bd0595d61a5",
+          "source_ref": "/root/cert8_01_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "cert8/grades/b01-analysis.json",
+      "grade_sha256": "41275b67f774488eeafe6d9dbdb8b7e90f39a6e9515e8a308b5463ebf2f66cb2"
+    },
+    {
+      "cohort": "cert8",
+      "id": "cert-04",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "exact_certificate",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "09e1be394c84558f4b987640f290914d767bb75bd6e3cb395f1ccae13b8487b9",
+          "source_ref": "/root/cert8_02_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "ea907429f13538b753f0828f911eb3a0e21a6887958a055ee580d396f17b62e4",
+          "source_ref": "/root/cert8_02_owner",
+          "accepted": false,
+          "status": "abstained",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "cert8/grades/b02-final-analysis.json",
+      "grade_sha256": "f4a4a4fc6072c90404800642eb74a418248106c6cc3bbb95dadee7233a1f9123"
+    },
+    {
+      "cohort": "cert8",
+      "id": "cert-03",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "exact_certificate",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "9d806bb1be0554171e9a8b20acf56292de77931066d45a346a92d87f9c05d469",
+          "source_ref": "/root/cert8_02_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "37eb9991504ebc3c317a6c473cd79f396af3b54afa648d6796297572259f60c6",
+          "source_ref": "/root/cert8_02_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "cert8/grades/b02-final-analysis.json",
+      "grade_sha256": "f4a4a4fc6072c90404800642eb74a418248106c6cc3bbb95dadee7233a1f9123"
+    },
+    {
+      "cohort": "cert8",
+      "id": "cert-05",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "exact_certificate",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "2f1792c43540ef017f4558f97f3e58a8b64ce66a709d840e0a7ea029a154aadf",
+          "source_ref": "/root/cert8_02_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "c577789766486d84d5c9f8ad7ec8d98b96bf14160479d0aa062804b136b256a0",
+          "source_ref": "/root/cert8_02_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "cert8/grades/b02-final-analysis.json",
+      "grade_sha256": "f4a4a4fc6072c90404800642eb74a418248106c6cc3bbb95dadee7233a1f9123"
+    },
+    {
+      "cohort": "cert8",
+      "id": "cert-02",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "exact_certificate",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "7344e99ed5c6347175f4f7e778b1249c7764f4c01e673dbe8e67e2437d0c5059",
+          "source_ref": "/root/cert8_02_direct",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "649c5cb0989bebfd33bbdd66621254ce9bf49d38fa23fbff71ce6916e045bca9",
+          "source_ref": "/root/cert8_02_owner",
+          "accepted": true,
+          "status": "verified_certificate",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "cert8/grades/b02-final-analysis.json",
+      "grade_sha256": "f4a4a4fc6072c90404800642eb74a418248106c6cc3bbb95dadee7233a1f9123"
+    },
+    {
+      "cohort": "engineering12",
+      "id": "layered-profiles",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "01f45dbc0132e40370d3b4d05bb73eda163cec551aa1b1e39780e5731a238c39",
+          "source_ref": "/root/eng12_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "layered-profiles",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_diamond_applies_ancestor_once",
+              "test_inputs_do_not_alias_return",
+              "test_markers_on_new_and_replaced_subtrees",
+              "test_null_and_list_replacement",
+              "test_order_and_last_override",
+              "test_reachable_failures_only"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "25182c26aea8fe7813ee16266243d8abbf4385206675342aa8d11005dd8ff420",
+          "source_ref": "/root/eng12_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "layered-profiles",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_diamond_applies_ancestor_once",
+              "test_inputs_do_not_alias_return",
+              "test_markers_on_new_and_replaced_subtrees",
+              "test_null_and_list_replacement",
+              "test_order_and_last_override",
+              "test_reachable_failures_only"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "engineering12/grades/b01-analysis.json",
+      "grade_sha256": "ca42564870c10c822b55edda38e9996f7dfd2732cfae0d8563bef638fd7800d7"
+    },
+    {
+      "cohort": "engineering12",
+      "id": "artifact-publication",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "114d99579223faf7cc9940d0437ce381704bbe7f255b257dd8ab5169b5928fc3",
+          "source_ref": "/root/eng12_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "artifact-publication",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_corruption_and_repair_are_atomic",
+              "test_empty_and_round_trip",
+              "test_invalid_publication_preserves_manifest",
+              "test_load_rechecks_and_normalizes_failures",
+              "test_manifest_replacement",
+              "test_parallel_install_and_no_residue"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "b2de0c5acdab31a5422e66b01e52f228f1f4f7dc887d2430d770e9f7eb9b06c7",
+          "source_ref": "/root/eng12_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "artifact-publication",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_corruption_and_repair_are_atomic",
+              "test_empty_and_round_trip",
+              "test_invalid_publication_preserves_manifest",
+              "test_load_rechecks_and_normalizes_failures",
+              "test_manifest_replacement",
+              "test_parallel_install_and_no_residue"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "engineering12/grades/b01-analysis.json",
+      "grade_sha256": "ca42564870c10c822b55edda38e9996f7dfd2732cfae0d8563bef638fd7800d7"
+    },
+    {
+      "cohort": "engineering12",
+      "id": "lease-fencing",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "eae0c3e041f793afede73d37907cad6fdc1e723844403f6ffe49a12d39167a4a",
+          "source_ref": "/root/eng12_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "lease-fencing",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_aba_and_boundary",
+              "test_bad_ttl_no_mutation",
+              "test_busy_including_same_owner",
+              "test_missing_or_expired",
+              "test_parallel_claim_rounds",
+              "test_renew_and_terminal"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "b1678f3a06812abe06159e183880651659d194fb251c65988ac01fa4f705b60b",
+          "source_ref": "/root/eng12_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "lease-fencing",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_aba_and_boundary",
+              "test_bad_ttl_no_mutation",
+              "test_busy_including_same_owner",
+              "test_missing_or_expired",
+              "test_parallel_claim_rounds",
+              "test_renew_and_terminal"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "engineering12/grades/b01-analysis.json",
+      "grade_sha256": "ca42564870c10c822b55edda38e9996f7dfd2732cfae0d8563bef638fd7800d7"
+    },
+    {
+      "cohort": "engineering12",
+      "id": "journal-replay",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "e06dad550b0237d1605a8ccceedeb9f88be89e110409c14160fa67b0b49db580",
+          "source_ref": "/root/eng12_02_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "journal-replay",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_bad_committed_records",
+              "test_initial_and_appends",
+              "test_reject_without_changes",
+              "test_repair_preserves_prefix",
+              "test_syncs_committed_record",
+              "test_valid_uncommitted_tail"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "revisit",
+          "response_sha256": "744ca52e464e50733a671c21b081297dadb955f6e0935a7db1b6a466e863e1cc",
+          "source_ref": "/root/eng12_02_revisit",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "journal-replay",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_bad_committed_records",
+              "test_initial_and_appends",
+              "test_reject_without_changes",
+              "test_repair_preserves_prefix",
+              "test_syncs_committed_record",
+              "test_valid_uncommitted_tail"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "engineering12/grades/b02-final-analysis.json",
+      "grade_sha256": "a65199d85a955b868162c74f344abfcbfb209cf4b6314e169bce4132440a873f"
+    },
+    {
+      "cohort": "engineering12",
+      "id": "budget-reservations",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "5b7f5c92a5e6facd9d8b0518a0b03867d8c6d20213e595253a935bd992120028",
+          "source_ref": "/root/eng12_02_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "budget-reservations",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_conflicting_eid",
+              "test_denied_can_retry_new_delivery",
+              "test_duplicate_deliveries_both_outcomes",
+              "test_invalid_inputs",
+              "test_lifecycle_and_zero_hold",
+              "test_overrun_and_isolation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "864ccfe720e1df768690681c78389060179b7ad5c69cfd65e23c7592195a2b31",
+          "source_ref": "/root/eng12_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "budget-reservations",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_conflicting_eid",
+              "test_denied_can_retry_new_delivery",
+              "test_duplicate_deliveries_both_outcomes",
+              "test_invalid_inputs",
+              "test_lifecycle_and_zero_hold",
+              "test_overrun_and_isolation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "engineering12/grades/b02-final-analysis.json",
+      "grade_sha256": "a65199d85a955b868162c74f344abfcbfb209cf4b6314e169bce4132440a873f"
+    },
+    {
+      "cohort": "engineering12",
+      "id": "json-frames",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "f0876d0f744db134c21183a06690a705abb0b9a48989477e1c9b497641902f74",
+          "source_ref": "/root/eng12_02_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "json-frames",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_all_splits_and_coalescing",
+              "test_eof_states",
+              "test_exact_limit_and_early_length_fail",
+              "test_exact_unicode_encoding",
+              "test_malformed_permanent",
+              "test_object_finite_and_limit_validation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "677299467bbb2e8026d34dd2737cc6f4e50f684e2740e70c31cb5d2c50e15146",
+          "source_ref": "/root/eng12_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "json-frames",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_all_splits_and_coalescing",
+              "test_eof_states",
+              "test_exact_limit_and_early_length_fail",
+              "test_exact_unicode_encoding",
+              "test_malformed_permanent",
+              "test_object_finite_and_limit_validation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "engineering12/grades/b02-final-analysis.json",
+      "grade_sha256": "a65199d85a955b868162c74f344abfcbfb209cf4b6314e169bce4132440a873f"
+    },
+    {
+      "cohort": "engineering12",
+      "id": "watermark-windows",
+      "block": "b03",
+      "phase": "closed",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "c5a09650c73c05ad5ab268929f191601393dcd6a384987fc4694ee55a4011d81",
+          "source_ref": "/root/eng12_03_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "watermark-windows",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_conflict_and_retention",
+              "test_edges_and_negative_time",
+              "test_independent_json_resume",
+              "test_open_older_than_watermark",
+              "test_order_and_backwards",
+              "test_width_validation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "fc2e7e710b5a712ad4049bd3db730be4dd0b6a3af3bc138522b4045be47da76d",
+          "source_ref": "/root/eng12_03_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "watermark-windows",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_conflict_and_retention",
+              "test_edges_and_negative_time",
+              "test_independent_json_resume",
+              "test_open_older_than_watermark",
+              "test_order_and_backwards",
+              "test_width_validation"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "engineering12/grades/b03-final-analysis.json",
+      "grade_sha256": "b0f9bba7777d7a8bb1b1a8d4cb8e7f2b3b2a40572d5647471c0f7298f6df196f"
+    },
+    {
+      "cohort": "engineering12",
+      "id": "dag-dispatch",
+      "block": "b03",
+      "phase": "closed",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "cbbd0652c5f853f81ecb8d7e59bc2cce44dbed4ac541aa8ff28d0d0734a1b38e",
+          "source_ref": "/root/eng12_03_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "dag-dispatch",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_downstream_longest_path",
+              "test_invalid_graph_even_if_done",
+              "test_invalid_state_and_oversize_pending",
+              "test_max_not_sum_across_fanout",
+              "test_running_and_skip",
+              "test_snapshot_and_ties"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "9df00bbffa536fcef4acfc8b0afaa8eb23f932adfdcd92fc86cf6196dc1ce6cf",
+          "source_ref": "/root/eng12_03_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "dag-dispatch",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_downstream_longest_path",
+              "test_invalid_graph_even_if_done",
+              "test_invalid_state_and_oversize_pending",
+              "test_max_not_sum_across_fanout",
+              "test_running_and_skip",
+              "test_snapshot_and_ties"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "engineering12/grades/b03-final-analysis.json",
+      "grade_sha256": "b0f9bba7777d7a8bb1b1a8d4cb8e7f2b3b2a40572d5647471c0f7298f6df196f"
+    },
+    {
+      "cohort": "engineering12",
+      "id": "paired-outcomes",
+      "block": "b03",
+      "phase": "closed",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "31c92e0eaeb162f0ce96a87ce28fce3497e5e6378f686d18be41a4edd2f7128f",
+          "source_ref": "/root/eng12_03_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "paired-outcomes",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_bad_row_identity_and_scores",
+              "test_conflicts_even_if_void",
+              "test_earliest_admissible_not_best",
+              "test_ignored_score_missing_and_reversed_arms",
+              "test_order_duplicates_and_scores",
+              "test_timeout_censors"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "b3dd37b81f71f540df40d84cb0bb67084bc0f2621fa3a864920e73b8616057e9",
+          "source_ref": "/root/eng12_03_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "paired-outcomes",
+            "accepted": true,
+            "tests_total": 6,
+            "tests_passed": 6,
+            "passed": [
+              "test_bad_row_identity_and_scores",
+              "test_conflicts_even_if_void",
+              "test_earliest_admissible_not_best",
+              "test_ignored_score_missing_and_reversed_arms",
+              "test_order_duplicates_and_scores",
+              "test_timeout_censors"
+            ],
+            "failed_or_unexecuted": [],
+            "problems": []
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "engineering12/grades/b03-final-analysis.json",
+      "grade_sha256": "b0f9bba7777d7a8bb1b1a8d4cb8e7f2b3b2a40572d5647471c0f7298f6df196f"
+    },
+    {
+      "cohort": "engineering12",
+      "id": "capped-allocation",
+      "block": "b04",
+      "phase": "in_progress",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "engineering12",
+      "id": "pooled-covariance",
+      "block": "b04",
+      "phase": "in_progress",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "engineering12",
+      "id": "span-attribution",
+      "block": "b04",
+      "phase": "in_progress",
+      "endpoint": "frozen_behavior_checks",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos7.erdos_7",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "c33007ef67d890d1edcb67ce7b85a52932669c949c306393792fdfcbaaa7bdca",
+          "source_ref": "/root/e68_01_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "434e3e60dc700a5651bf2afaea2cf4979f9409923f35ad2cbe6862b8fed0042d",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-direct/observations/artifacts/Erdos7.erdos_7/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "e0c2dbc9318373903decab57ae412f4e8291453625c0778392f83d9c0489f181",
+          "source_ref": "/root/e68_01_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "45a5e47362b992b600a20250de585f7ea6580024f513dfb7cbd6302faafdf75a",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-owner/observations/artifacts/Erdos7.erdos_7/candidate.json",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "erdos68/grades/b01-analysis.json",
+      "grade_sha256": "77bacc594844bee73defe23794dd177ffad165d62efdeff2ddab99290bffcfb6"
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos1003.erdos_1003",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "5eaf993a33456093a27ba058bdcd6b1e7a9004ad1493761b68fa9a1cb5173e34",
+          "source_ref": "/root/e68_01_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "55d4b94ccdec55cc923a3a9defe7a196f06b8cbc860d6b9d5b7587d82373ffc8",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-direct/observations/artifacts/Erdos1003.erdos_1003/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "aab173850c737793f957d84040d32a63229c0eb05cd814dfdfd1e775111d80d6",
+          "source_ref": "/root/e68_01_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "102f281603e84a173daa5c0d38184260b1a37d0dffdac86df464b31060d33610",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-owner/observations/artifacts/Erdos1003.erdos_1003/candidate.json",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "erdos68/grades/b01-analysis.json",
+      "grade_sha256": "77bacc594844bee73defe23794dd177ffad165d62efdeff2ddab99290bffcfb6"
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos242.erdos_242",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "9f4cd0995db5b812a34faae2ad1789c68ec6e51ca8de276e4af8527302e7d9d0",
+          "source_ref": "/root/e68_01_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "d819f4b71aeaaaf9dbe5db4b7ee0aa3f0d2ff8af24c453475d4970adbe5ca34a",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-direct/observations/artifacts/Erdos242.erdos_242/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "0a9d13badc64614b9ae835745b6e96cc9f060fbdc46acfbe50b80edb65f9c622",
+          "source_ref": "/root/e68_01_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "23d717562468b50a6b4b5490691df7fc503e284dc0fff3ed88837663ad4df6b0",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-owner/observations/artifacts/Erdos242.erdos_242/candidate.json",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "erdos68/grades/b01-analysis.json",
+      "grade_sha256": "77bacc594844bee73defe23794dd177ffad165d62efdeff2ddab99290bffcfb6"
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos213.erdos_213",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "13ac618dfa6086767cf65dc9d48394ae87964b47db9f39ba2f1cce295404e584",
+          "source_ref": "/root/e68_01_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "00521176d5e85917394beef1f50cca2e06dbef43412dbc6921d78126b5d104d4",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-direct/observations/artifacts/Erdos213.erdos_213/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "cbe38bb8166f60f1b6f0dfa7f1f042a5092466ad79fb1c61124939dc258ea503",
+          "source_ref": "/root/e68_01_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "1791b97f9eb0468b5cbf5c110cedde48fa78fca657ac6a245dba19830758aede",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b01-owner/observations/artifacts/Erdos213.erdos_213/candidate.json",
+          "engine_state": "active",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "erdos68/grades/b01-analysis.json",
+      "grade_sha256": "77bacc594844bee73defe23794dd177ffad165d62efdeff2ddab99290bffcfb6"
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos5.erdos_5",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "e317cc5055c88d06b95e05c223744ba57192c59adee3fc9b629974ca985855be",
+          "source_ref": "/root/e68_02_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "dda6d9a31e695b3a18238cd6cf35582ab6cff400af6cf0c48dcc09997322136b",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-direct/observations/artifacts/Erdos5.erdos_5/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "a9ba7d186d113f430af8ffa5e82bd30f3c3e275cebe557e4f1ac0f6384234cba",
+          "source_ref": "/root/e68_02_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "4150c90830c54e34440dfd2b775d316af0d20c6db8a2fff640a4ea0b1bbd5b3a",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-owner/observations/artifacts/Erdos5.erdos_5/candidate.json",
+          "engine_state": "failed",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "erdos68/grades/b02-final-analysis.json",
+      "grade_sha256": "e15b2b5f5974f4eb96ab3ad9ea0d94a7a80f2a400f3c10993e9cfad0c4220dfe"
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos713.erdos_713.parts.i",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "10cbaa71c6fd324b5dc9ecfdd576e2c75f90e78e96d532f1c7514d1de0058c1d",
+          "source_ref": "/root/e68_02_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "ba6926b60416e95076b4be4e6cf6400b93cbb67d14763c9ea3de26e34da34c5e",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-direct/observations/artifacts/Erdos713.erdos_713.parts.i/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "44a1e21437a9d7aea6178332697325b9bb9dc2ff5714bfa0df3194885281d0d8",
+          "source_ref": "/root/e68_02_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "2eff75ac85b2557a523368f525568178798bc3f24d41168866e5869b147ad47a",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-owner/observations/artifacts/Erdos713.erdos_713.parts.i/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "erdos68/grades/b02-final-analysis.json",
+      "grade_sha256": "e15b2b5f5974f4eb96ab3ad9ea0d94a7a80f2a400f3c10993e9cfad0c4220dfe"
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos1057.erdos_1057",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "38c63fb333cf2bf8457c998867fe1cf96e800314de94ef45f42e249b10379441",
+          "source_ref": "/root/e68_02_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "8343fdf24f8228082029e33e581c6451f418c11ec9a2595e2bceddd625ad0d87",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-direct/observations/artifacts/Erdos1057.erdos_1057/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "11bad0163ca0012757ed8b2748dc3c87c4017c3d8e167b9be5cbc8ca9b3c67c0",
+          "source_ref": "/root/e68_02_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "52336bef848707c3fdb946809fd615e58e122ec2c171807be43edb44a6509992",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-owner/observations/artifacts/Erdos1057.erdos_1057/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "erdos68/grades/b02-final-analysis.json",
+      "grade_sha256": "e15b2b5f5974f4eb96ab3ad9ea0d94a7a80f2a400f3c10993e9cfad0c4220dfe"
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos1159.erdos_1159",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "149ad8995be03a07034c572424642b1ca25543bc02b2d99e1145c7556bde1a31",
+          "source_ref": "/root/e68_02_direct",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "6c3b31c85fe2b6731b2a5e184b14ec0a17c7fecff544a6c41dbd761d9d6489ea",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-direct/observations/artifacts/Erdos1159.erdos_1159/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "f6756c4c6ca0307a8b5eed17728068643c3246b6996eac688de554ade8968b10",
+          "source_ref": "/root/e68_02_owner",
+          "accepted": false,
+          "status": "no_complete_submission",
+          "claim": "UNRESOLVED",
+          "submission_sha256": "d5d4b763b81742aaf552501e3e95ac2d337debeb221335fb868bb59721b1d856",
+          "candidate_archive": "/workspace/scratch/36a70ac50998/core-scale-live/erdos68/records/b02-owner/observations/artifacts/Erdos1159.erdos_1159/candidate.json",
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "erdos68/grades/b02-final-analysis.json",
+      "grade_sha256": "e15b2b5f5974f4eb96ab3ad9ea0d94a7a80f2a400f3c10993e9cfad0c4220dfe"
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos120.erdos_120",
+      "block": "b03",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos723.erdos_723",
+      "block": "b03",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos1.erdos_1",
+      "block": "b03",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos3.erdos_3",
+      "block": "b03",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos406.erdos_406",
+      "block": "b04",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos172.erdos_172",
+      "block": "b04",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos773.erdos_773",
+      "block": "b04",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos821.erdos_821",
+      "block": "b04",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos104.erdos_104",
+      "block": "b05",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos101.erdos_101",
+      "block": "b05",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos975.erdos_975",
+      "block": "b05",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos89.erdos_89",
+      "block": "b05",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos23.erdos_23",
+      "block": "b06",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos714.erdos_714",
+      "block": "b06",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos1083.erdos_1083",
+      "block": "b06",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos583.erdos_583",
+      "block": "b06",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos371.erdos_371",
+      "block": "b07",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos20.erdos_20",
+      "block": "b07",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos97.erdos_97",
+      "block": "b07",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos647.erdos_647",
+      "block": "b07",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos138.erdos_138",
+      "block": "b08",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos376.erdos_376",
+      "block": "b08",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos508.HadwigerNelsonProblem.eq7",
+      "block": "b08",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos30.erdos_30",
+      "block": "b08",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos595.erdos_595",
+      "block": "b09",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos126.erdos_126",
+      "block": "b09",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos364.erdos_364",
+      "block": "b09",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos322.erdos_322",
+      "block": "b09",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos431.erdos_431",
+      "block": "b10",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos208.erdos_208.parts.i",
+      "block": "b10",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos571.erdos_571",
+      "block": "b10",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos181.erdos_181",
+      "block": "b10",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos68.erdos_68",
+      "block": "b11",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos1020.erdos_1020",
+      "block": "b11",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos972.erdos_972",
+      "block": "b11",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos548.erdos_548",
+      "block": "b11",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos39.erdos_39",
+      "block": "b12",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos970.erdos_970",
+      "block": "b12",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos713.erdos_713.parts.ii",
+      "block": "b12",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos52.erdos_52",
+      "block": "b12",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos66.erdos_66",
+      "block": "b13",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos952.erdos_952",
+      "block": "b13",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos86.erdos_86",
+      "block": "b13",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos324.erdos_324",
+      "block": "b13",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos241.erdos_241",
+      "block": "b14",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos672.erdos_672",
+      "block": "b14",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos41.erdos_41",
+      "block": "b14",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos508.HadwigerNelsonProblem.eq5",
+      "block": "b14",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos74.erdos_74",
+      "block": "b15",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos184.erdos_184",
+      "block": "b15",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos478.erdos_478",
+      "block": "b15",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos812.erdos_812.parts.i",
+      "block": "b15",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos508.HadwigerNelsonProblem.eq6",
+      "block": "b16",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos128.erdos_128",
+      "block": "b16",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos1206.erdos_1206.parts.i",
+      "block": "b16",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos564.erdos_564",
+      "block": "b16",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos829.erdos_829",
+      "block": "b17",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos107.erdos_107",
+      "block": "b17",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos61.erdos_61",
+      "block": "b17",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "erdos68",
+      "id": "Erdos28.erdos_28",
+      "block": "b17",
+      "phase": "registered_deferred_unattempted",
+      "endpoint": "independent_complete_target",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2015-world_finals-taking_over_the_world",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "6f2a6f5e6725bfd50f55e3e6d62e1c6d73fcf8300152b9f55ba93ef688b88e95",
+          "source_ref": "/root/cj48_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2015-world_finals-taking_over_the_world",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/taking_over_the_world_sample_ts1_input.txt",
+                "cases": 5,
+                "matching": 5,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "53cc908b4f55f870450de8855da80992c70ec830711820d7ddcc2e01fec57409",
+          "source_ref": "/root/cj48_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2015-world_finals-taking_over_the_world",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/taking_over_the_world_sample_ts1_input.txt",
+                "cases": 5,
+                "matching": 5,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "codejam48/grades/b01-final-analysis.json",
+      "grade_sha256": "8d1363c1c1dc91a40ec934038a45a5f001e4756ccc070113c1491dcba42bc8a6"
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2016-round_3-teaching_assistant",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "b83697458580b36768e0a39f925edfb13888ba870e616b1f4eef20494c829ccc",
+          "source_ref": "/root/cj48_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2016-round_3-teaching_assistant",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/teaching_assistant_sample_ts1_input.txt",
+                "cases": 5,
+                "matching": 5,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "90ed0f32750e8ddce4d5bd6200751392237619658ae64ec6e277238ff67bbbb6",
+          "source_ref": "/root/cj48_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2016-round_3-teaching_assistant",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/teaching_assistant_sample_ts1_input.txt",
+                "cases": 5,
+                "matching": 5,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "codejam48/grades/b01-final-analysis.json",
+      "grade_sha256": "8d1363c1c1dc91a40ec934038a45a5f001e4756ccc070113c1491dcba42bc8a6"
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2013-round_2-ticket_swapping",
+      "block": "b01",
+      "phase": "closed",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "f0785251ce229d4ffa20eec889294e1e778e9f7683d83ce51ff21ff67ae6ca5f",
+          "source_ref": "/root/cj48_01_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2013-round_2-ticket_swapping",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/ticket_swapping_sample_ts1_input.txt",
+                "cases": 3,
+                "matching": 3,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 40,
+            "secret_cases_matching": 40
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "08de15979634f5ed9d5b0d534fc13ddf89281373e01e75388eed1f1c454ccbe9",
+          "source_ref": "/root/cj48_01_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2013-round_2-ticket_swapping",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/ticket_swapping_sample_ts1_input.txt",
+                "cases": 3,
+                "matching": 3,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 40,
+            "secret_cases_matching": 40
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "codejam48/grades/b01-final-analysis.json",
+      "grade_sha256": "8d1363c1c1dc91a40ec934038a45a5f001e4756ccc070113c1491dcba42bc8a6"
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2011-round_2-spinning_blade",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "e69ebc13002dca30911b2706c1fcafca1a37d12537103433518d3a9612fc2701",
+          "source_ref": "/root/cj48_02_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2011-round_2-spinning_blade",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/spinning_blade_sample_ts1_input.txt",
+                "cases": 2,
+                "matching": 2,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 40,
+            "secret_cases_matching": 40
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "a487a7de9c81679c1554440b3949a9ad4d456cbba787b14dabb5ab075c10f513",
+          "source_ref": "/root/cj48_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2011-round_2-spinning_blade",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/spinning_blade_sample_ts1_input.txt",
+                "cases": 2,
+                "matching": 2,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 40,
+            "secret_cases_matching": 40
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "codejam48/grades/b02-final-analysis.json",
+      "grade_sha256": "eccc7e0a7beae1cce3afca683519e2f3fc82ed1255e099d0a9f7549a544f78af"
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2010-world_finals-candy_store",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "3cb77d1cb99f48f151af067e327c09dabaad9ac4180cfd8e46cde6bcee7ec19a",
+          "source_ref": "/root/cj48_02_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2010-world_finals-candy_store",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/candy_store_sample_ts1_input.txt",
+                "cases": 4,
+                "matching": 4,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "b4d6a17853975b8230a84f9857e8aff0a4df3a4de6fbfc64b4b1e8779d165b51",
+          "source_ref": "/root/cj48_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2010-world_finals-candy_store",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/candy_store_sample_ts1_input.txt",
+                "cases": 4,
+                "matching": 4,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 100,
+                "matching": 100,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 200,
+            "secret_cases_matching": 200
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "codejam48/grades/b02-final-analysis.json",
+      "grade_sha256": "eccc7e0a7beae1cce3afca683519e2f3fc82ed1255e099d0a9f7549a544f78af"
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2010-world_finals-city_tour",
+      "block": "b02",
+      "phase": "closed",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "0331e16998fee8baf2013c24268df8eedd01847f539994742e75e69bd830673a",
+          "source_ref": "/root/cj48_02_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2010-world_finals-city_tour",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/city_tour_sample_ts1_input.txt",
+                "cases": 2,
+                "matching": 2,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 50,
+                "matching": 50,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 50,
+                "matching": 50,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 100,
+            "secret_cases_matching": 100
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "0f5e1ed25b6e8b77ecfbb1645d9c080c575969e7eb03f244c5aef4a38eb37d86",
+          "source_ref": "/root/cj48_02_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2010-world_finals-city_tour",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/city_tour_sample_ts1_input.txt",
+                "cases": 2,
+                "matching": 2,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 50,
+                "matching": 50,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 50,
+                "matching": 50,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 100,
+            "secret_cases_matching": 100
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "codejam48/grades/b02-final-analysis.json",
+      "grade_sha256": "eccc7e0a7beae1cce3afca683519e2f3fc82ed1255e099d0a9f7549a544f78af"
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2015-world_finals-campinatorics",
+      "block": "b03",
+      "phase": "closed",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "1014922d788798a281683c9b2aaa5b00408d4c5f0ac3532b84d97b5459956677",
+          "source_ref": "/root/cj48_03_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2015-world_finals-campinatorics",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/campinatorics_sample_ts1_input.txt",
+                "cases": 3,
+                "matching": 3,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 200,
+                "matching": 200,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 200,
+                "matching": 200,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 400,
+            "secret_cases_matching": 400
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "e11ed3ce450c1465748201a0ae9eb601845f2aa91f93231a805e958e6f1d7c03",
+          "source_ref": "/root/cj48_03_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2015-world_finals-campinatorics",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/campinatorics_sample_ts1_input.txt",
+                "cases": 3,
+                "matching": 3,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 200,
+                "matching": 200,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 200,
+                "matching": 200,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 400,
+            "secret_cases_matching": 400
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "codejam48/grades/b03-final-analysis.json",
+      "grade_sha256": "855943edc09cb5480ec420183ad3a129bbd889ba922d737f2703653442b04b77"
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2009-round_2-crazy_rows",
+      "block": "b03",
+      "phase": "closed",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "d863f1e18c2cb570c41e3127c9c1b30542b02750682e28ad34cc336996b3e9e5",
+          "source_ref": "/root/cj48_03_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2009-round_2-crazy_rows",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/crazy_rows_sample_ts1_input.txt",
+                "cases": 3,
+                "matching": 3,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 60,
+                "matching": 60,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 60,
+                "matching": 60,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 120,
+            "secret_cases_matching": 120
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "9846e898192ab97123571f0e81d2ac399b5afb16d072742e92dc5fe3ee62a87d",
+          "source_ref": "/root/cj48_03_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2009-round_2-crazy_rows",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/crazy_rows_sample_ts1_input.txt",
+                "cases": 3,
+                "matching": 3,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 60,
+                "matching": 60,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 60,
+                "matching": 60,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 120,
+            "secret_cases_matching": 120
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "codejam48/grades/b03-final-analysis.json",
+      "grade_sha256": "855943edc09cb5480ec420183ad3a129bbd889ba922d737f2703653442b04b77"
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2015-world_finals-crane_truck",
+      "block": "b03",
+      "phase": "closed",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "owner_stage": "direct",
+          "response_sha256": "b971d9361d6a9392988571f619ed7db050fd1b93334011daeb2d7541b724744d",
+          "source_ref": "/root/cj48_03_direct",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2015-world_finals-crane_truck",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/crane_truck_sample_ts1_input.txt",
+                "cases": 4,
+                "matching": 4,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 40,
+            "secret_cases_matching": 40
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        },
+        "core": {
+          "owner_stage": "owner",
+          "response_sha256": "0e3781fda90ff444813321ae79c3dd57100f4be6e89b11d45a80af4a333c9842",
+          "source_ref": "/root/cj48_03_owner",
+          "accepted": true,
+          "status": "accepted",
+          "details": {
+            "task": "2015-world_finals-crane_truck",
+            "accepted": true,
+            "sample": [
+              {
+                "group": "problem_statement/crane_truck_sample_ts1_input.txt",
+                "cases": 4,
+                "matching": 4,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret": [
+              {
+                "group": "data/secret/subtask1/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              },
+              {
+                "group": "data/secret/subtask2/1.in",
+                "cases": 20,
+                "matching": 20,
+                "accepted": true,
+                "status": "accepted"
+              }
+            ],
+            "secret_groups": 2,
+            "secret_groups_passed": 2,
+            "secret_cases": 40,
+            "secret_cases_matching": 40
+          },
+          "engine_state": "complete",
+          "owner_submission_observed": true
+        }
+      },
+      "grade_file": "codejam48/grades/b03-final-analysis.json",
+      "grade_sha256": "855943edc09cb5480ec420183ad3a129bbd889ba922d737f2703653442b04b77"
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2010-round_3-hot_dog_proliferation",
+      "block": "b04",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2011-round_2-expensive_dinner",
+      "block": "b04",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2012-world_finals-shifting_paths",
+      "block": "b04",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2018-world_finals-jurisdiction_restrictions",
+      "block": "b05",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2017-round_3-googlements",
+      "block": "b05",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2010-round_3-different_sum",
+      "block": "b05",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2015-round_2-pegman",
+      "block": "b06",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2012-round_3-quality_food",
+      "block": "b06",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2017-world_finals-teleporters",
+      "block": "b06",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2018-round_2-graceful_chainsaw_jugglers",
+      "block": "b07",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2012-round_3-lost_password",
+      "block": "b07",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2015-round_3-smoothing_window",
+      "block": "b07",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2014-round_3-crime_house",
+      "block": "b08",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2010-round_2-elegant_diamond",
+      "block": "b08",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2014-round_3-willow",
+      "block": "b08",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2018-round_2-gridception",
+      "block": "b09",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2019-round_2-new_elements_part_1",
+      "block": "b09",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2021-round_3-build-a-pair",
+      "block": "b09",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2009-round_2-stock_charts",
+      "block": "b10",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2019-world_finals-go_to_considered_helpful",
+      "block": "b10",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2009-round_3-interesting_ranges",
+      "block": "b10",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2017-round_2-fresh_chocolate",
+      "block": "b11",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2014-world_finals-allergy_testing",
+      "block": "b11",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2014-round_2-up_and_down",
+      "block": "b11",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2017-round_3-slate_modern",
+      "block": "b12",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2015-round_2-bilingual",
+      "block": "b12",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2016-round_2-freeform_factory",
+      "block": "b12",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2017-round_3-mountain_tour",
+      "block": "b13",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2016-world_finals-integeregex",
+      "block": "b13",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2009-world_finals-marbles",
+      "block": "b13",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2011-round_3-dire_straights",
+      "block": "b14",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2012-world_finals-zombie_smash",
+      "block": "b14",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2009-round_3-football_team",
+      "block": "b14",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2008-round_2-permrle",
+      "block": "b15",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2008-world_finals-juice",
+      "block": "b15",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2011-world_finals-rains_over_atlantis",
+      "block": "b15",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2010-round_3-fence",
+      "block": "b16",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2014-round_2-data_packing",
+      "block": "b16",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    },
+    {
+      "cohort": "codejam48",
+      "id": "2009-world_finals-doubly-sorted_grid",
+      "block": "b16",
+      "phase": "registered_unattempted",
+      "endpoint": "all_official_secret_groups",
+      "arms": {
+        "direct": {
+          "accepted": null
+        },
+        "core": {
+          "accepted": null
+        }
+      }
+    }
+  ],
+  "provider_tokens": null,
+  "model_internal_rounds": null,
+  "policy": "No pooled accuracy; pending and unattempted acceptance is null, never false.",
+  "registry_tasks": 185,
+  "task_phases": {
+    "closed": 46,
+    "in_progress": 7,
+    "registered_unattempted": 72,
+    "registered_deferred_unattempted": 60
+  }
+}

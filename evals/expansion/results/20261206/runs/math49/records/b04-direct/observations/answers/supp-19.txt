@@ -1,0 +1,88 @@
+The first such (n) is (1748). A center is ((9,5)/26) and the squared radius is (378250/26^2). The six boundary points are
+[
+(-23,4), (-21,-10), (-14,19), (5,-23), (23,7), (24,0).
+]
+Their six lists of squared distances to the other five points are all distinct. Any isometry preserving these points fixes each individually, which excludes a reflection.
+
+Here is an exact finite verification of optimality, strength, and minimality. Let (d_j(u)) be the distance from (u) to its (j)-th nearest lattice point, counting ties with multiplicity. The supremal (n)-circle radius is (max_u d_{n+1}(u)). Indeed (d_{n+1}) is continuous and periodic, and centers with distinct distances are dense, giving (n)-circles approaching that maximum. Attainment occurs exactly when a maximizing circle has precisely (n) points strictly inside. By lattice symmetries one can maximize on (0le yle xle 1/2). Every maximizing circle has at least three boundary lattice points. With only one or two, translate the center slightly along a common direction making both boundary distances strictly increase (a perpendicular works for opposite radii). This increases the order statistic. Three points on a circle determine its center.
+
+For (nle1749), all maximizing radii are less than 25. The unit squares around the strictly interior points of a radius-(r) circle cover the open disk of radius (r-sqrt{2}/2) if this is positive, so (pi(r-sqrt{2}/2)^2le n) at a maximizer. Every relevant boundary point therefore has distance less than 26 from the coordinate origin.
+
+The code below is a reproducible enumeration. If a circle has (j) interior and (m) boundary points, it contributes its radius to the maxima for indices (j,dots,j+m-1), and witnesses attainment only at (j). Ties for the greatest radius combine the attainment and asymmetry flags by disjunction. There are 122 strong indices through 1748 inclusive, and the list of those with an asymmetric maximizer is ([1748]).
+
+```python
+from itertools import combinations
+from math import gcd, isqrt
+from fractions import Fraction
+
+N = 1749
+best = [Fraction(-1)] * (N+1)
+att = [False] * (N+1)
+asym = [False] * (N+1)
+pts = [(x,y) for x in range(-25,27) for y in range(-25,27)
+       if x*x+y*y <= 26**2]
+
+def reflection(B, S):
+    # B contains radius vectors scaled to integral coordinates.
+    # Given the image of p, the only possible reflection is
+    # complex multiplication by p*image(p)/S after conjugation.
+    p,q = next(iter(B))
+    for x,y in B:
+        h,k = p*x-q*y, p*y+q*x
+        if all(((h*a+k*b) % S == 0 and (k*a-h*b) % S == 0 and
+                ((h*a+k*b)//S, (k*a-h*b)//S) in B) for a,b in B):
+            return True
+    return False
+
+for i,(a,b) in enumerate(pts):
+    cand = []
+    for x,y in pts[i+1:]:
+        h,k = x-a,y-b
+        L = x*x+y*y-a*a-b*b
+        # The perpendicular bisector must meet the center triangle.
+        if min(0,h,h+k) <= L <= max(0,h,h+k):
+            cand.append((x,y,h,k,L))
+    for (x,y,h,k,L),(u,v,l,m,M) in combinations(cand,2):
+        D,X,Y = 2*(h*m-k*l), L*m-k*M, h*M-L*l
+        if D < 0:
+            D,X,Y = -D,-X,-Y
+        if not (D and 0 <= 2*Y <= 2*X <= D):
+            continue
+        g = gcd(D,gcd(X,Y))
+        D,X,Y = D//g,X//g,Y//g
+        S = (D*a-X)**2+(D*b-Y)**2
+        if S > 625*D*D:
+            continue
+        j, B = 0, set()
+        for t in range(-25,27):
+            dx = D*t-X
+            z = S-dx*dx
+            if z < 0:
+                continue
+            s = isqrt(z)
+            if s*s == z:
+                for dy in {-s,s}:
+                    if (dy+Y) % D == 0:
+                        B.add((dx,dy))
+                s -= 1
+            if s >= 0:
+                j += (Y+s)//D + (s-Y)//D + 1
+        if j > N:
+            continue
+        triple = [(D*a-X,D*b-Y),(D*x-X,D*y-Y),(D*u-X,D*v-Y)]
+        if sorted(B)[:3] != triple:
+            continue
+        R = Fraction(S,D*D)
+        for n in range(j,min(N+1,j+len(B))):
+            if R > best[n]:
+                best[n],att[n],asym[n] = R,False,False
+            if R == best[n] and n == j:
+                att[n] = True
+                asym[n] |= not reflection(B,S)
+
+strong = [n for n in range(N) if att[n] and not att[n+1]]
+print(len(strong), [n for n in strong if asym[n]])
+assert best[1748] == best[1749] == Fraction(378250,26**2)
+```
+
+FINAL: 1748

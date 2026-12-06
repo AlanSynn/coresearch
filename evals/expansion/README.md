@@ -20,3 +20,14 @@ Use the frozen block's `initial_order`; the example is not a replacement for its
 `--direct-only` creates a distinct fresh-model follow-up run. Do not substitute retries for original outcomes. Keep the primary score, missing observations, within-batch dependence, exact response bytes and extra-resource follow-ups explicit. User-supplied task grants and host permissions persist; this runner does not change global host configuration or provide adversarial filesystem isolation.
 
 The included native preflight is read-only and generated no inference. It found routes but required subscription authentication. Actual session-hosted assignments are recorded independently of that unavailable transport.
+
+## Campaign aggregation
+
+`progress.py` reports dispatched packets and deadlines. `aggregate.py` reports paired outcomes only after both initial arms and all applicable continuation stages close. It retains every primary registered ID, leaves pending acceptance as `null`, and preserves prospectively deferred tasks as `registered_deferred_unattempted`. Each completed row references its immutable grade and plan digest. The endpoints remain separate; integer agreement, certificates, program tests and complete theorems do not form one accuracy.
+
+```sh
+python -B evals/expansion/aggregate.py /path/to/campaign-root \
+  --output /path/to/new-primary-aggregate.json
+```
+
+The aggregate requires the final per-block grade before accepting a block as closed. Calibration, selected standalone retries and longer frontier runs remain separate protocols. Observed worker seconds include host and observation overhead and do not estimate provider tokens or compute. A sealed assignment can contain late or missing responses, so assignment counts are not counts of timely submissions.

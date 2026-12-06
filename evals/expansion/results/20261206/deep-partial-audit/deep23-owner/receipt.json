@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-06T05:55:52.551923+00:00",
+  "finished_at": "2026-12-06T05:56:07.699342+00:00",
+  "source": "deep23/records/b01-owner/candidate-source/Erdos23.erdos_23/candidate.json",
+  "source_sha256": "c70a805b9dd9050e9ff6178141e1f4f582a4bf29e3b89c3e3433c0f8cf56a348",
+  "submitted_spec_sha256": "f753c7b2acd322e4132f8e1e03cff3446a4fe989a4db59caf4c0c40bb9a752b5",
+  "audit_sha256": "6fd1c52285dc0479f7e10869c2a7ec517c1e3f337965fd42e446b25d1c79cd45",
+  "returncode": 0,
+  "reported_axioms": [
+    "'Erdos23.bound_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos23.bound_of_twelfth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos23.bound_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos23.bound_of_high_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos23.bound_of_pentagon_map' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos23.bipartization_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos23.blowup_triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos23.blowup_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos23.blowup_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos23.reduce_to_middle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos23.erdos_23' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+    "'Erdos23.erdos_23.disproof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  ],
+  "complete_target_credit": false,
+  "scope": "Independent local kernel replay of sealed auxiliary declarations. Not Comparator verification; not novelty or completeness evidence."
+}

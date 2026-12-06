@@ -1,0 +1,5 @@
+FINAL: Implemented paired reporting in report.py. Each task and arm uses its earliest non-invalid attempt. An early timeout excludes the pair even if a later retry completes. Only two selected completions contribute a right-minus-left delta, and an empty set of pairs has mean_delta=None.
+
+The implementation validates every row, checks repeated attempt IDs for whole-dictionary equality, and emits pairs and exclusions in declared task order.
+
+All 4,096 paired histories with three attempts per arm and four possibilities per attempt (absent, invalid, timeout, completed) matched independent chronological selection. Each history was tested with duplicate rows in two different input orders, for 8,192 reports. Directed checks also covered conflicting duplicates, invalid scores on later retries, exact output fields, input preservation, and finite scores beyond floating-point precision or range.

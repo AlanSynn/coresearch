@@ -1,0 +1,68 @@
+{
+  "batch": "b03-owner",
+  "source_ref": "/root/cj48_03_owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T05:47:35.241644+00:00",
+  "finished_at": "2026-12-06T05:57:13.273676+00:00",
+  "deadline_at": "2026-12-06T06:03:35.241644+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 578.032032,
+  "observed_elapsed_seconds": 578.032032,
+  "assignment_sha256": "36f9f013abc45615e7aae7e7745f041ab707a581345eeb137247d2d43db4bc9f",
+  "packet_sha256": "5e8381751011a78f68f1e1fa9559b907d4d38c9bd2b802e17d3f514d2b060d53",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "2015-world_finals-campinatorics": {
+      "response_file": "answers/2015-world_finals-campinatorics.txt",
+      "response_sha256": "e11ed3ce450c1465748201a0ae9eb601845f2aa91f93231a805e958e6f1d7c03",
+      "artifacts": [
+        {
+          "file": "artifacts/2015-world_finals-campinatorics/candidate.json",
+          "bytes": 1664,
+          "sha256": "07322c20053ac03baa71b730eae6fe4238726ea713e9fdbafa4028e4d19530af",
+          "source_mtime_ns": 1796536633209917056,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1310,
+      "response_mtime_ns": 1796536135236897255,
+      "reason": null
+    },
+    "2009-round_2-crazy_rows": {
+      "response_file": "answers/2009-round_2-crazy_rows.txt",
+      "response_sha256": "9846e898192ab97123571f0e81d2ac399b5afb16d072742e92dc5fe3ee62a87d",
+      "artifacts": [
+        {
+          "file": "artifacts/2009-round_2-crazy_rows/candidate.json",
+          "bytes": 855,
+          "sha256": "697ac10b34c5bae99876c7f510f45611f487565603c84da3d4702934e426443f",
+          "source_mtime_ns": 1796536633210354911,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1341,
+      "response_mtime_ns": 1796536176401483047,
+      "reason": null
+    },
+    "2015-world_finals-crane_truck": {
+      "response_file": "answers/2015-world_finals-crane_truck.txt",
+      "response_sha256": "0e3781fda90ff444813321ae79c3dd57100f4be6e89b11d45a80af4a333c9842",
+      "artifacts": [
+        {
+          "file": "artifacts/2015-world_finals-crane_truck/candidate.json",
+          "bytes": 7719,
+          "sha256": "780a316285386fbe58e221e1355bf7dc0b9bd063622057936b4ee18d2605f4dd",
+          "source_mtime_ns": 1796536633210767363,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 2373,
+      "response_mtime_ns": 1796536619498169522,
+      "reason": null
+    }
+  }
+}

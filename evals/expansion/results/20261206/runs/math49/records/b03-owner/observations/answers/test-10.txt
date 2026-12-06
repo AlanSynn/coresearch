@@ -1,0 +1,29 @@
+A normalization preserving symmetry gives a finite enumeration using just 27 points. First negate the matrix if its initial diagonal entry is negative. Multiply row and column \(i\) by \(H_{1i}\). The first row and column are now positive. In the remaining core let \(A\) indicate the positive entries. Then \(A\) is symmetric with row sums 13 and pairwise row intersections 6: two distinct rows of the original matrix agree in 14 positions. Conversely these conditions reconstruct a symmetric Hadamard matrix. Also \(\operatorname{tr} H=0\), since its eigenvalues are \(\pm\sqrt{28}\) and its trace is integral. Thus \(A\) has exactly 13 loops.
+
+Here is exact enumeration pseudocode. It reduces equivalent prefix choices and tests *independent* signed permutations at the last step. Rows are sets, and the point set is \(P=\{0,\ldots,26\}\). The fixed loop set is \(L=\{0,\ldots,12\}\), achievable by simultaneous permutation. Start with the empty row dictionary \(D\) and an empty list of graphs.
+
+```
+visit(D):
+    if len(D) == 27:
+        reconstruct normalized H from D
+        make a two-colored graph with vertices (row,i,s) and (col,j,t),
+          i,j = 0,...,27 and s,t in {-1,1}; color by row or col
+        join (row,i,s) to (col,j,t) exactly if H[i,j] == s*t
+        if no stored graph is color-preservingly isomorphic, store the graph
+        return
+    group points u outside dom(D) by (u in L, (u in D[i] for i in dom(D)))
+    select a smallest nonempty group, breaking ties by its least element
+    v = least element of that group
+    F = {i in dom(D) : v in D[i]}
+    if v in L: add v to F
+    remove v from its group
+    for each tuple of counts c[G] between 0 and |G| for the remaining groups:
+        if |F| + sum(c) != 13: continue
+        S = F union the c[G] least elements of each G
+        if every |S intersect D[i]| equals 6: visit(D extended by v -> S)
+```
+
+Permuting points within each prefix group fixing \(v\) preserves all prior assignments and loop memberships. Therefore selecting least elements for each count cannot lose a completion up to simultaneous permutation. The signed graph test then takes the intended coarser equivalence: within each color the two signs of a given index are each other's unique complementary neighborhoods. Distinct indices have orthogonal sign vectors, so no other complement is possible. Thus a color-preserving isomorphism acts by exactly the two allowed signed permutations, and conversely every such equivalence induces an isomorphism. The length of the final list is therefore the requested number. I have not evaluated that length.
+
+CHECK: Execute the normalized design enumeration with a color-preserving graph canonicalizer and tally its distinct final certificates.
+FINAL: undetermined

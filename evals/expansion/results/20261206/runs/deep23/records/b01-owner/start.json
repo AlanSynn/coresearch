@@ -1,0 +1,10 @@
+{
+  "source_ref": "/root/deep23_owner",
+  "model": "gpt-6.2-astra",
+  "effort": "max",
+  "route_evidence": "operator attested explicit fresh collaboration model/effort assignment",
+  "launch_message_sha256": "cc6e0decf53d83881e186d72a54b0f0dc87a5cf99fb4fe25e4652a771dc350e1",
+  "at": "2026-12-06T05:19:31.244642+00:00",
+  "deadline_at": "2026-12-06T06:19:31.244642+00:00",
+  "basis": "operator pre-dispatch clock marker"
+}

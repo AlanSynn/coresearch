@@ -1,0 +1,29 @@
+{
+  "archived_at": "2026-12-06T06:02:04.340482+00:00",
+  "source_run": "/workspace/scratch/36a70ac50998/core-scale-live/deep23",
+  "sealed_or_empty_packets": [
+    "b01-owner"
+  ],
+  "provider_tokens": null,
+  "files": {
+    "plan.json": "ea064837228494b07e0ffd2f80d8757d0f91b00dda3a78f6ee4b4c35107b9f62",
+    "plan.sha256": "17801669cf60404afaa630592e8866ab36159ad415b202b8367386898b58d6aa",
+    "questions.jsonl": "b3bd2688d43600a533bb14e5817f386eb84a9b3a40c9fba14f9ffbe5c162855d",
+    "records/b01-owner/assignment.txt": "62e7a9eb79b8f4c2a869f88c37435f529642d633f1e0cdaa2efeab484cabf06d",
+    "records/b01-owner/launch-message.txt": "cc6e0decf53d83881e186d72a54b0f0dc87a5cf99fb4fe25e4652a771dc350e1",
+    "records/b01-owner/observations/answers/Erdos23.erdos_23.txt": "11e4a78390720fbfae279300d4cd4a7a9bef9e29d76a94a1a798e4b48c83d2ab",
+    "records/b01-owner/observations/artifacts/Erdos23.erdos_23/candidate.json": "c70a805b9dd9050e9ff6178141e1f4f582a4bf29e3b89c3e3433c0f8cf56a348",
+    "records/b01-owner/observations/seal.json": "9d7067718381c0d5444d431290fb23ecdc6febb1f9a6236c0bf90b8e27f9439a",
+    "records/b01-owner/packet.json": "bf5efccf73e1df773af04f5ddb8072911a5a616e2ed01ff87c4dc459e4a3d6e9",
+    "records/b01-owner/seal.json": "9d7067718381c0d5444d431290fb23ecdc6febb1f9a6236c0bf90b8e27f9439a",
+    "records/b01-owner/short-launch.txt": "cc6e0decf53d83881e186d72a54b0f0dc87a5cf99fb4fe25e4652a771dc350e1",
+    "records/b01-owner/start.json": "6d90b679653594186f2802b0ae09d5144975608af60067bafe4d70735184ce2e",
+    "snapshots/checkpoint-03/archive.json": "86615b60f25f372f7f418469817b9eee79fb99935794f70e6fc5af6a84a08c0c",
+    "snapshots/checkpoint-03/core.json": "165319a83e08cc07ab71776b417da2e9365d02bc81549e7a48dc360d818c0775",
+    "snapshots/checkpoint-03/direct.json": "c1dfdfe8e717418194c7be71cdb3b3f8e75c01cbc5f689c18931dd9dc2f58acf",
+    "snapshots/checkpoint-03/summary.json": "797053f817a5270ab15ddf2900d9b1e154e1bac56fc5144f303563fefced9667",
+    "snapshots/checkpoint-04/core.json": "2e6e3fbc71f3934a5d87e1603f3c55d2acf7aabc9594f37d4698db8d70c3701d",
+    "snapshots/checkpoint-04/direct.json": "c1dfdfe8e717418194c7be71cdb3b3f8e75c01cbc5f689c18931dd9dc2f58acf",
+    "snapshots/checkpoint-04/summary.json": "c17e0e5fcbeda6908d9cd076394a6f19b9f7f88fd147ba3f94fa69d5a9ab2b51"
+  }
+}

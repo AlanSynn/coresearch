@@ -1,0 +1,121 @@
+{
+  "planned_items": 1,
+  "planned_blocks": 1,
+  "planned_initial_arms": 2,
+  "plan_sha256": "ea064837228494b07e0ffd2f80d8757d0f91b00dda3a78f6ee4b4c35107b9f62",
+  "source_hashes_match_current_checkout": true,
+  "host_invocations_started": 2,
+  "core_logical_reservations": 2,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "per_item_worker_seconds": null,
+  "worker_occupancy_basis": "operator launch/return markers, including unseparated host overhead",
+  "statuses": {
+    "direct": {
+      "state": "active",
+      "items": {
+        "active": 1
+      },
+      "requests": {
+        "ready": 1
+      },
+      "calls_reserved": 0,
+      "config": {
+        "domain": "general",
+        "driver": "gpt-6.2-sol",
+        "driver_effort": "max",
+        "effort": "max",
+        "max_calls": 1,
+        "max_probes": 0,
+        "mode": "direct",
+        "owner": "gpt-6.2-astra",
+        "policy": "v3",
+        "review": "adaptive"
+      }
+    },
+    "adaptive": {
+      "state": "active",
+      "items": {
+        "active": 1
+      },
+      "requests": {
+        "completed": 1,
+        "dispatched": 1
+      },
+      "calls_reserved": 2,
+      "config": {
+        "domain": "general",
+        "driver": "gpt-6.2-sol",
+        "driver_effort": "max",
+        "effort": "max",
+        "max_calls": 3,
+        "max_probes": 1,
+        "mode": "research",
+        "owner": "gpt-6.2-astra",
+        "policy": "v3",
+        "review": "adaptive"
+      }
+    }
+  },
+  "block_arms": [
+    {
+      "block": "b01",
+      "arm": "direct",
+      "host_invocations_started": 0,
+      "observed_occupancy_seconds": 0,
+      "between_invocation_gap_seconds": 0,
+      "provider_queue_seconds": null
+    },
+    {
+      "block": "b01",
+      "arm": "core",
+      "host_invocations_started": 2,
+      "observed_occupancy_seconds": null,
+      "between_invocation_gap_seconds": 5.954224,
+      "provider_queue_seconds": null
+    }
+  ],
+  "packets": [
+    {
+      "id": "b01-direct",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    },
+    {
+      "id": "b01-owner",
+      "stage": "sealed",
+      "host_invocations_started": 1,
+      "logical_requests": 1,
+      "available_seconds": 3600.0,
+      "packet_sha256": "a8e24889d2ba55f174b127f9eb6c46d6867db10a01615b63a75107f5d98bf7f4",
+      "assignment_sha256": "62e7a9eb79b8f4c2a869f88c37435f529642d633f1e0cdaa2efeab484cabf06d",
+      "source_ref": "/root/deep23_owner",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "started_at": "2026-12-06T05:19:31.244642+00:00",
+      "outcome": "returned",
+      "finished_at": "2026-12-06T05:50:55.846422+00:00",
+      "observed_occupancy_seconds": 1884.60178,
+      "accepted_item_responses": 1,
+      "item_reasons": {}
+    },
+    {
+      "id": "b01-driver",
+      "stage": "host_dispatch_marked",
+      "host_invocations_started": 1,
+      "logical_requests": 1,
+      "available_seconds": 1715.39822,
+      "packet_sha256": "93b3da581594821548cae31f1ef732efe573324fc2c95619dd7d31b063c61f2c",
+      "assignment_sha256": "8ed749e77dd10784e4d178e29a2fb1e1c338bab880ade2117df16582055a74ac",
+      "source_ref": "/root/deep23_driver",
+      "model": "gpt-6.2-sol",
+      "effort": "max",
+      "started_at": "2026-12-06T05:51:01.800646+00:00"
+    },
+    {
+      "id": "b01-revisit",
+      "stage": "unreserved",
+      "host_invocations_started": 0
+    }
+  ]
+}

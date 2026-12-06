@@ -1,0 +1,7 @@
+Each arrangement corresponds to a unique ordered pair of permutations. Mark the cells containing 1 or 3 as the first permutation, and the cells containing 2 or 3 as the second. The row and column rules give each permutation exactly one mark per row and column. Conversely, summing the first permutation matrix and twice the second recovers the camp. A three-member tent occurs exactly where the permutations agree.
+
+With the first permutation fixed, exactly k agreements can occur in C(N,k) D(N-k) ways, where D(m) counts derangements. The normalized count of arrangements with k agreements is therefore D(N-k)/((N-k)! k!), as a fraction of all (N!)² arrangements. The implementation precomputes factorials, inverse factorials, and D(m)/m! = ∑_{j=0}^m (-1)^j/j! by inclusion-exclusion. It sums the shorter of k ≥ X and its complement and scales by (N!)² modulo 1,000,000,007.
+
+For M = max N, preprocessing takes O(M) time and space. Each case takes O(1 + min(X, N-X+1)) time. All three sample outputs matched. Direct enumeration of valid matrices for N = 1 through 4 agreed at every X. A generated 200-case file with distinct N from 999,801 to 1,000,000 and X = floor(N/2) finished locally in 5.2 seconds.
+
+FINAL: Implemented solution.py for the full published limits of 200 cases and N up to 1,000,000.

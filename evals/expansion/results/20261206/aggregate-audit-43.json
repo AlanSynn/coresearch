@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-06T05:57:10.483880+00:00",
+  "checks": [
+    "185 distinct registry rows",
+    "43 closed paired tasks",
+    "60 explicitly unattempted deferred",
+    "pending acceptance null",
+    "closed counts independently crosschecked",
+    "three frozen production sources unchanged"
+  ],
+  "aggregate_sha256": "7f4f6825fd230284d892302a7c11d0425580601229b621d6cf3d90667a6ff63a"
+}

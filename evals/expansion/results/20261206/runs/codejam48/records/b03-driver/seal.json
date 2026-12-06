@@ -1,0 +1,36 @@
+{
+  "batch": "b03-driver",
+  "source_ref": "/root/cj48_03_driver",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "outcome": "returned",
+  "started_at": "2026-12-06T05:57:16.424696+00:00",
+  "finished_at": "2026-12-06T05:59:32.093321+00:00",
+  "deadline_at": "2026-12-06T06:03:38.392664+00:00",
+  "end_basis": "operator seal clock marker",
+  "observed_occupancy_seconds": 135.668625,
+  "observed_elapsed_seconds": 135.668625,
+  "assignment_sha256": "377cd94f953ea6f4a4ef74ba58cab1b66ee272599b72aa7ba2ad952bb39dba70",
+  "packet_sha256": "0a60bc987af4668f06742ab1df1fc70c75b33e4468005dc3c22cafea2ce2ebbe",
+  "delivery_note_sha256": null,
+  "provider_tokens": null,
+  "backend_round_trips": null,
+  "items": {
+    "2015-world_finals-crane_truck": {
+      "response_file": "answers/2015-world_finals-crane_truck.txt",
+      "response_sha256": "b8f29919418276bdb3ef50d5cb6710368243ce6452bbc47f59f593df375775c3",
+      "artifacts": [
+        {
+          "file": "artifacts/2015-world_finals-crane_truck/candidate.json",
+          "bytes": 7719,
+          "sha256": "780a316285386fbe58e221e1355bf7dc0b9bd063622057936b4ee18d2605f4dd",
+          "source_mtime_ns": 1796536772022031692,
+          "cutoff_basis": "operator-supplied file; replay/cutoff evidence external"
+        }
+      ],
+      "response_bytes": 1832,
+      "response_mtime_ns": 1796536761669838143,
+      "reason": null
+    }
+  }
+}

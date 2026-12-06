@@ -1,0 +1,18 @@
+{
+  "primary_score_unchanged": true,
+  "scope": "late responses retained for timing diagnosis, never substituted into primary outcome",
+  "rows": [
+    {
+      "id": "test-10",
+      "primary_exclusion": "solver_deadline",
+      "secondary_grade": "correct_integer",
+      "response_sha256": "7d2cf842f83b4247197f87976f531f423a0110f7734f4b2797fc8bdeebce4476"
+    },
+    {
+      "id": "supp-24",
+      "primary_exclusion": "solver_deadline",
+      "secondary_grade": "correct_integer",
+      "response_sha256": "169b901c63db5e2e46b99517ceede92b84827595a6ecfb2a727b3d7a434b67d4"
+    }
+  ]
+}

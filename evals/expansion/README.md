@@ -31,3 +31,26 @@ python -B evals/expansion/aggregate.py /path/to/campaign-root \
 ```
 
 The aggregate requires the final per-block grade before accepting a block as closed. Calibration, selected standalone retries and longer frontier runs remain separate protocols. Observed worker seconds include host and observation overhead and do not estimate provider tokens or compute. A sealed assignment can contain late or missing responses, so assignment counts are not counts of timely submissions.
+
+## Interim per-run analysis
+
+`analyze.py` retains every selected registered row and reports its execution `phase`.
+Closure follows the session receipts (sealed initial and sealed or explicitly
+empty continuation stages), not just the engine's item state: a requested
+continuation may be left active in the ledger after the shared allowance is
+exhausted. A closed arm with no timely submission is still unsuccessful.
+For an open arm, `accepted` is null and `status` is its execution phase;
+an available sealed owner grade is retained under `provisional` rather than
+scored as a final result. A closed arm can be graded before its partner closes,
+but `paired` contains only closed comparisons with determinate grades.
+`phases` counts execution phases, and `verification_pending_pairs` counts
+closed comparisons awaiting independent Comparator acceptance separately.
+A `requires_comparator` submission has null acceptance, not a verified
+success or a rejection. Campaign aggregation interprets legacy grades with
+that status the same way without rewriting them. Direct-only diagnostics
+have no paired comparisons.
+
+With `--snapshot`, packet phases and eligible sealed responses come from
+the archived snapshot's summary, not later receipts. The prospective deferral
+manifest is matched to the run and frozen plan digest, as of that snapshot.
+Use a new output filename; never replace frozen grades.

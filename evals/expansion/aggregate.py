@@ -20,6 +20,18 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def pair_outcome(arms):
+    """Classify a closed comparison; pending verification is not a rejection."""
+    outcomes = [arms[a] for a in ('direct', 'core')]
+    # Historical immutable grades encoded requires_comparator as false.
+    if any(o['status'] == 'requires_comparator' for o in outcomes):
+        return 'verification_pending'
+    d, c = (o['accepted'] for o in outcomes)
+    if type(d) is not bool or type(c) is not bool:
+        raise ValueError('closed pair lacks determinate grades')
+    return 'both' if d and c else 'direct_only' if d else 'core_only' if c else 'neither'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -76,17 +88,24 @@ def main():
                 row = {"cohort": name, "id": item, "block": block["id"], "phase": phase,
                        "endpoint": ENDPOINTS[name], "arms": {a: {"accepted": None} for a in statuses}}
                 if closed:
-                    row["arms"] = grade_rows[item]["arms"]
+                    grade_row = grade_rows[item]
+                    if grade_row.get("phase", "closed") != "closed":
+                        raise ValueError(f"closed block has an interim grade: {name}/{item}")
+                    row["arms"] = {arm: dict(outcome) for arm, outcome in grade_row["arms"].items()}
+                    for outcome in row["arms"].values():
+                        if outcome["status"] == "requires_comparator":
+                            outcome["accepted"] = None
                     row["grade_file"] = str(source.relative_to(root))
                     row["grade_sha256"] = sha(source)
                     for arm, outcome in row["arms"].items():
                         statuses[arm][outcome["status"]] += 1
-                    d, c = (row["arms"][a]["accepted"] for a in ["direct", "core"])
-                    paired["both" if d and c else "direct_only" if d else "core_only" if c else "neither"] += 1
+                    paired[pair_outcome(row["arms"])] += 1
                 output["rows"].append(row)
+        pending_verification = paired.pop("verification_pending", 0)
         output["cohorts"][name] = {"endpoint": ENDPOINTS[name], "registered_tasks": len(plan["items"]),
                                    "phases": dict(phases), "closed_outcomes": {k: dict(v) for k, v in statuses.items()},
-                                   "closed_pair_discordances": dict(paired), "host_invocations": dict(host),
+                                   "closed_pair_discordances": dict(paired), "verification_pending_pairs": pending_verification,
+                                   "host_invocations": dict(host),
                                    "all_sealed_observed_worker_seconds": occupancy}
     output["registry_tasks"] = len(output["rows"])
     output["task_phases"] = dict(Counter(r["phase"] for r in output["rows"]))

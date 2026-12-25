@@ -1,15 +1,11 @@
-# Coresearch development
+# Coresearch
 
-Python 3.10+ and the standard library only. The installable, self-contained
-payload is `skills/coresearch/`; this file is not installed into research projects.
+Every coding agent I use should work toward the same thing, the research contribution, and need as little instruction as possible to do so. This repository is that instruction: one short text, `host/core.md`, which all of them read through a link, so an edit is live everywhere at once.
 
-`scripts/coresearch.py` installs skills, creates `research/brief.md`, and, only
-through its `host` command, renders `host/` into the user's global agent files.
-Evaluate a change to `host/` with `evals/host-policy` before installing it; that
-evaluation uses live accounts and is not part of the unit tests. Name every model
-it uses; Fable and Astra need the user's grant (`evals/host-policy/grants.py`),
-which only the user makes, so ask for it and never create or work around one.
+Do not:
 
-Local validation: `python3 -B -m unittest discover -s tests -v`.
-Tests use disposable directories and mocked network boundaries, with no account
-or production access. These checks and corrections need no intermediate approval.
+- add process. The evaluations, validators, review steps, templates and per-host rules were removed on purpose.
+- write into `host/core.md` what a model works out by itself, or a line so vague that nobody can tell whether it was followed. It holds purpose, preferences and boundaries.
+- turn a skill into advice on method. A skill is for a tool or a fact about my environment that a model cannot know.
+- break `host install` or `host check`: my dotfiles run them on every machine.
+- put anything private here. The repository is public.

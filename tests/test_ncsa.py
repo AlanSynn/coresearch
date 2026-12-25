@@ -16,7 +16,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("ncsa_under_test", ROOT / "skills/coresearch/scripts/ncsa.py")
+spec = importlib.util.spec_from_file_location("ncsa_under_test", ROOT / "skills/ncsa/scripts/ncsa.py")
 ncsa = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ncsa)
 
@@ -31,7 +31,7 @@ def cli(*args, path=None, cwd=None):
     environment = dict(os.environ)
     if path is not None:
         environment["PATH"] = str(path) + os.pathsep + environment["PATH"]
-    return subprocess.run([sys.executable, "-B", str(ROOT / "skills/coresearch/scripts/ncsa.py"), *map(str, args)],
+    return subprocess.run([sys.executable, "-B", str(ROOT / "skills/ncsa/scripts/ncsa.py"), *map(str, args)],
                           cwd=cwd, env=environment, input="", capture_output=True, text=True, timeout=30)
 
 

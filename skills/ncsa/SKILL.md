@@ -1,3 +1,8 @@
+---
+name: ncsa
+description: "GPU runs on NCSA Delta: staging, submission, result retrieval and storage audit with the ncsa helper."
+---
+
 # NCSA Delta runs
 
 Operate the user's authorized NCSA Delta allocation with `scripts/ncsa.py`
@@ -40,8 +45,8 @@ and is `artifacts/` when the repository already uses that convention. There is
 no destination override. Each fetch writes a receipt at
 `<results_dir>/fetched/<run_id>.json` (run ID, remote root, manifest hash, git
 sha, verified file count) and prints the exact `git add`/`commit`/`push`
-commands. Close out in the same session: an unfetched or uncommitted result is
-an unfinished experiment. Path parity: pace records its receipts at
+commands. Until it is fetched, a result exists only on
+the cluster. Path parity: pace records its receipts at
 `runs/fetched/<run_id>.json`, while ncsa receipts live inside the repository's
 configured `results_dir` — grep the right path per cluster.
 
@@ -54,5 +59,5 @@ exit status, provenance, and experiment gates are checked separately.
 read-only POSIX snippet classifying `/work/hdd/<account>/<user>/*` and
 `/projects/<account>/<user>/*` as REGISTERED, INTERNAL, or ORPHAN with size and
 mtime. Run it inside the interactive Duo session and paste the output back to
-`ncsa.py audit --parse`; no non-interactive SSH is assumed. Use it before
-staging new runs and after finishing with a project.
+`ncsa.py audit --parse`; no non-interactive SSH is assumed. It helps when
+storage fills up or a project ends.

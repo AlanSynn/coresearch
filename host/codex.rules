@@ -1,12 +1,25 @@
-# Managed by coresearch (host/codex.rules). The shared instructions ask for confirmation before these actions;
-# this file makes Codex enforce it.
+# Managed by coresearch (host/codex.rules). Codex pushes without asking, as the shared text says, and asks before what
+# cannot be undone. A rule matches a command from its first word, so a force flag in any other place is up to the text.
 
 prefix_rule(
     pattern = ["git", "push"],
-    decision = "prompt",
-    justification = "Pushing publishes work; confirm with the user first.",
-    match = ["git push", "git push origin main", "git push --force-with-lease"],
+    decision = "allow",
+    match = ["git push", "git push origin main"],
     not_match = ["git pull", "git status"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease"]],
+    decision = "prompt",
+    justification = "A force push rewrites published history; confirm with the user first.",
+    match = ["git push --force", "git push -f origin main", "git push --force-with-lease origin main"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", "origin", "main", ["--force", "-f", "--force-with-lease"]],
+    decision = "prompt",
+    justification = "A force push rewrites published history; confirm with the user first.",
+    match = ["git push origin main --force"],
 )
 
 prefix_rule(

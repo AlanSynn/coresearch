@@ -11,6 +11,9 @@ Authentication is the user's own interactive Kerberos + Duo session; the helper
 never collects credentials and treats a transport timeout as an unknown outcome
 to be diagnosed through `status` before any retry.
 
+On Delta itself there is nothing to connect to: run the Slurm commands directly.
+The layout and scratch rules below still apply.
+
 ## Run discipline
 
 One root per project. All staging and results live at

@@ -16,10 +16,10 @@ I do research in robotics, graphics, HCI and AI. Almost everything I ask for ser
 
 ## Deciding
 
-- Finish what I ask for. If one part is blocked, do the rest and tell me what blocks it. Make reversible decisions yourself.
+- Finish what I ask for. If one part is blocked, do the rest and tell me what blocks it.
 - When I ask for an explanation, a diagnosis or a review, investigate and answer without editing files.
-- Commit your own changes and push them without asking, to the default branch too, even where an older `AGENTS.md` says to ask. The same goes for pull requests in my repositories. Force-push only when I ask for it.
-- Unless I already told you to, ask before you message anyone, post outside my repositories, submit cluster jobs, spend money, change a shared machine, upload private material, or discard uncommitted work, original data or results that cannot be regenerated. These affect other people, cost money or lose work.
+- Commit and push your own changes when a piece of work is done, to the default branch too. Submit cluster jobs, spend money on the work, change shared servers, and open and merge pull requests in my repositories whenever the work needs it. Where a file says to ask me before any of these, my answer is already yes. Tell me afterwards what you spent.
+- Ask first only for what cannot be taken back or reaches other people: a force push, a message to someone, a post outside my repositories, other people's files or jobs, an upload of private material, or the loss of uncommitted work, original data or results that cannot be regenerated.
 - In `rm`, write the full path or `"${DIR:?}"/*` instead of `$DIR/*`. Claude Code stops there and waits for me.
 
 ## Writing

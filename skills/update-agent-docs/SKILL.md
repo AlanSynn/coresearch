@@ -7,8 +7,8 @@ description: Update the files an agent reads first in a repository (AGENTS.md, C
 
 An agent that enters a repository reads `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`, then `README.md` and what these point
 to. In older repositories they follow the user's earlier rules: one long contract with everything in it. Bring them to
-the current form, which the shared text describes under "Project files". Do the whole repository in one go and delete
-freely, because git keeps the old text.
+the current form, which the user's global instructions describe under "Project files". Do the whole repository in one go
+and delete freely, because git keeps the old text.
 
 ## From old to new
 
@@ -42,8 +42,9 @@ rg -l -g '*.jsonl' "\"cwd\":\"$PWD\"" ~/.codex/sessions | xargs jq -r 'select(.p
 
 - Another agent may be at work in the same checkout. If `lsof -d cwd` shows one, write in a clone and update the
   checkout with `git pull --ff-only`.
-- A skill may send agents of other projects to a file (`~/.config/coresearch/skills.json`), and a message, a test or a
-  stored hash may name it. Change these together with it.
+- A skill may send agents of other projects to a file (`~/.config/coresearch/skills.json`), Claude's notes on the
+  repository may describe it (`~/.claude/projects/*NAME/memory/`), and a message, a test or a stored hash may name it.
+  Change these together with it.
 - A document that the user asked for recently keeps its purpose and its place, however short it gets.
 
 At the end, name the last commit that has the old text, and show the user the lines of `RULES.md`, because only they

@@ -16,9 +16,9 @@ method is up to the model.
 **New.** `AGENTS.md`, `RULES.md`, `HYPOTHESIS.md` and one file for each kind of work with its own rules, as
 `host/core.md` describes.
 
-- So far: three repositories use it. In a small test repository, Claude Code (Haiku 5.5), Codex (GPT-6 Luna) and `agy`
-  (Gemini Hydrogen) followed a rule that only `RULES.md` had, and the first two opened `UI.md` before they changed a
-  page. opencode and pi were not tried.
+- So far: in a small test repository, Claude Code (Haiku 5.5), Codex (GPT-6 Luna) and `agy` (Gemini Hydrogen) followed a
+  rule that only `RULES.md` had, and the first two opened `UI.md` before they changed a page. opencode and pi were not
+  tried.
 - Wrong if: a file still states a hypothesis as a fact after a result has refuted it, or an agent breaks a rule because
   it never opened the file. *(proposed)*
 

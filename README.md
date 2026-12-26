@@ -4,11 +4,12 @@ One short text that every coding agent I use shares, and a few skills for what a
 
 - [`host/core.md`](host/core.md) is the text. Claude Code, Codex, pi, opencode and Antigravity's `agy` read this same
   file through a link, so an edit reaches all of them at once.
-- [`skills/`](skills/) holds [`project-files`](skills/project-files/SKILL.md) (sorting a repository's documents),
-  [`ncsa`](skills/ncsa/SKILL.md) (GPU runs on NCSA Delta), [`disk-archive`](skills/disk-archive/SKILL.md) (verified
-  archives on Dropbox) and [`glm-delegate`](skills/glm-delegate/SKILL.md) (bulk reading through GLM). Skills that live
-  in other repositories are listed in `~/.config/coresearch/skills.json` as `{"name": "~/directory"}` and linked the
-  same way. Quote a description that contains `: `, or pi drops the skill without a word.
+- [`skills/`](skills/) holds [`update-agent-docs`](skills/update-agent-docs/SKILL.md) (bringing what an agent reads
+  first in a repository from the old rules to these), [`ncsa`](skills/ncsa/SKILL.md) (GPU runs on NCSA Delta),
+  [`disk-archive`](skills/disk-archive/SKILL.md) (verified archives on Dropbox) and
+  [`glm-delegate`](skills/glm-delegate/SKILL.md) (bulk reading through GLM). Skills that live in other repositories are
+  listed in `~/.config/coresearch/skills.json` as `{"name": "~/directory"}` and linked the same way. Quote a description
+  that contains `: `, or pi drops the skill without a word.
 - [`host/codex.rules`](host/codex.rules) lets Codex push without asking and makes it ask before a force push or
   `git clean`.
 
